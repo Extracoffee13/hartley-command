@@ -4203,3 +4203,15 @@ lesson: Agent output earns trust when a machine checker signs off, not when the 
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-11-28
+decision: Re-ran the 24h AI/agent scan for The Construct; earlier 2026-11-28 items kept, one new item added.
+outcome: Added Swiss NCSC confirmation of AI-agent attacks breaching critical-infrastructure targets (maybe); prior items unchanged: MCP reference servers v2.6.0 (yes), TACT-Bench (yes), Storm-0940 agentic attack (maybe), Google Cogentic (maybe)
+lesson: Agent-driven intrusions are now officially confirmed in the wild, so guardrails must live at the tool and permission layer, not in prompts; The Construct should cap which tools any outside-facing conversation can unlock.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~
