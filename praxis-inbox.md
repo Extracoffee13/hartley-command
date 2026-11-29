@@ -4215,3 +4215,27 @@ lesson: Agent-driven intrusions are now officially confirmed in the wild, so gua
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-11-26
+decision: Scanned the last 24h of the AI/agent ecosystem for The Construct.
+outcome: Google Workspace MCP servers and the gwscli tool go GA (Nov  (yes); Claude: artifacts can now be installed as desktop apps on Ma (yes); Amazon Ads MCP Server will accept the stateless MCP protocol (maybe); Agent infrastructure money: Exa, Linq, Parallel Web Systems  (maybe); OpenAI rolls GPT-6.2 Sol into ChatGPT for Plus, Pro, Busines (maybe)
+lesson: The platforms are making MCP the official, and soon the only sanctioned, way for agents in: Google will require agents to use Workspace MCP instead of REST from Feb 1, and Amazon Ads is already moving to stateless MCP. The Construct should treat any runner still calling a REST API or scraping a site as a dated item and migrate it to the platform's own MCP server first.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-11-29
+decision: Scanned the last 24h of the AI/agent ecosystem for The Construct.
+outcome: Flagged TrojanPony fake Claude Code skills installing MopsStealer (yes), Adobe AI shoppers +68% Black Friday conversion (yes), Podqi 18% of AI shopping answers on fake sites (maybe), AutoPI prompt-injection red teaming vs Haiku 5.5 (maybe)
+lesson: Fake skills now carry real malware, and three scanners passed one of them: a skill's popularity or a green scan is not trust. The Construct should install skills only from the original author, pinned to a commit, and treat any 'improved' fork as untrusted code.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~

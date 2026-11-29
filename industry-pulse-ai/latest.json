@@ -1,51 +1,44 @@
 {
-  "generated": "2026-11-28T18:51:54+00:00",
-  "latest_date": "2026-11-28",
+  "generated": "2026-11-29T10:53:35+00:00",
+  "latest_date": "2026-11-29",
   "title": "Industry Pulse — AI / Agent Ecosystem",
   "bullets": [
     {
       "n": 1,
-      "title": "MCP reference servers v2.6.0 (Nov 27) patches 8 more flaws in the Git, Fetch, Memory and Filesystem sample servers; the worst lets Git LFS run programs named in repo settings through the read-only git_status tool",
-      "summary": "Fixed versions are Git 2026.11.27, Fetch 2026.11.27, Memory 2.2.2 and Filesystem (Windows) 2.4.1; the release finishes two fixes the Nov 11 v2.4.0 release left open, and the mixed date/semver numbering means a generic npm/pip update can silently keep a vulnerable version (single secondary report; the Nov 17 upgrade guide documents the same version-pin trap).",
+      "title": "AIR's 'TrojanPony' report (Nov 26, widely covered Nov 29): fake 'improved' copies of popular Claude Code skills install the MopsStealer password stealer on Windows",
+      "summary": "Running since July, the campaign posted look-alike copies of skills such as ponytail, agents-council and andrej-karpathy-skills on GitHub and skills.sh (AIR counted 413 forks and 487 affected repositories on Nov 26); a renamed, validly signed Notepad++ updater side-loads a malicious libcurl.dll that adds Defender exclusions and installs MopsStealer. One copy was still listed on skills.sh on Nov 29 with PASS results from three scanners; the originals are not affected.",
       "tag": "yes",
-      "how": "The Construct: a sweep of the connected folders found the reference servers only in a graphify test fixture, so check the Claude desktop and Hermes MCP launch configs directly and pin any mcp-server-git/fetch/memory/filesystem entry to an explicit fixed version, never 'latest'. PRAGMA: 'pin your MCP servers and re-test out-of-scope reads' is a five-minute client audit item.",
-      "url": "https://aimatter.in/2026/11/27/mcp-servers-release-patches-8-security-flaws/"
+      "how": "The Construct: a sweep of the connected folders found none of the named skills and no gup.xml + libcurl.dll pattern, and the Mac fleet is not the stated target (Windows only), but any Windows box or worker that pulls skills should be checked under ~/.claude/skills and ~/.claude/plugins. Rule going forward: install skills only from the original author's repo, pinned to a commit, never from 'improved' forks; AIR's SkillTotal plugin can block Unsafe skills before install. PRAGMA: 'skills are a supply chain' is now a live incident, not just a paper.",
+      "url": "https://www.notebookcheck.net/Fake-Claude-Code-skills-install-a-Windows-password-stealer.1462721.0.html"
     },
     {
       "n": 2,
-      "title": "arXiv 2611.31756 TACT-Bench (Nov 24): multi-turn, adaptive conversational attacks push tool-use agents into failures far more than single-shot ones, and current defenses barely help",
-      "summary": "Across six assistant models the adaptive attacker raised the attack-induced failure rate 17.5% over four baselines, a trust-building variant added another 17.0%, and the two tested defenses cut failures only 8.4-9.4% (preprint, code on GitHub).",
+      "title": "Adobe: AI-referred shoppers converted 68% better than other traffic on Black Friday 2026 (reported Nov 28-29)",
+      "summary": "Adobe's Black Friday read-out says visitors who arrived from AI assistants converted 68% better than non-AI traffic (single figure from secondary coverage; the full Adobe numbers were not read).",
       "tag": "yes",
-      "how": "The Construct and Brand 9 Signs: any agent that talks to outsiders over several turns (B9 customer email, Vector logo designer, partner chat) needs hard limits on which tools a conversation can unlock, not just a prompt-level refusal. PRAGMA: run TACT-Bench-style multi-turn red-team scripts in client agent audits.",
-      "url": "https://arxiv.org/abs/2611.31756"
+      "how": "Brand 9 Signs: AI-assistant referrals are now the best-converting traffic, which raises the value of AI-visibility work (answer pages, structured product data, ChatGPT shopping feeds) relative to more paid clicks. PRAGMA: a fresh, citable number for the 'be findable by agents' pitch.",
+      "url": "https://www.cmswire.com/digital-experience/who-won-black-friday-conversions-ai-in-a-landslide/"
     },
     {
       "n": 3,
-      "title": "Agentic attacks keep landing through trusted vendor apps: Storm-0940 used the ARTEX multi-agent framework and a compromised ConnectWise app identity to hit 2,250+ Microsoft 365 tenants (Oct 22 report; further Microsoft coverage Nov 26)",
-      "summary": "The agents signed in through already-consented vendor app identities with no user sign-in, ran about 2,900 attempts per minute and reached privileged cloud access in under three hours in some tenants; Microsoft says to search tenants by app ID, keep affected connections off and preserve Entra/SIEM logs.",
+      "title": "CBS / Podqi test (Nov 29): more than 18% of ChatGPT, Gemini and Perplexity brand-shopping answers drew on a fake, infringing or invalid website",
+      "summary": "A test of brand-shopping questions found nearly one in five AI answers relied on look-alike or invalid sites (secondary report via a daily digest; the original CBS piece was not read).",
       "tag": "maybe",
-      "how": "Brand 9 Signs / The Construct: review which third-party apps hold OAuth access to the B9 Google Workspace and Microsoft accounts and drop any that are unused. PRAGMA: 'your vendor integrations are now an AI-speed attack surface' is a concrete talking point for operator clients.",
-      "url": "https://www.csoonline.com/article/4239028/china-linked-hackers-used-agentic-ai-in-attack-on-2-250-microsoft-365-tenants.html"
+      "how": "Brand 9 Signs: periodically ask the major assistants for Brand 9 Signs and its key products and check that answers point to the real domain, not copycats or stale listings. PRAGMA: brand safety inside AI answers is an audit line item for clients.",
+      "url": "https://dailyaicaffeinenobs.substack.com/p/todays-real-ai-news-29-nov-26"
     },
     {
       "n": 4,
-      "title": "Google Research's Cogentic, a Gemini 4 multi-agent system, posted six AI-written math papers on Nov 25, including a claimed proven L[1/3] integer-factoring bound with Lean 4 proofs",
-      "summary": "Google says Cogentic produced the proofs from a single prompt with no further human help and that each README reports a Lean 4 proof using only Mathlib; full formalizations come in a companion submission, and no outside mathematician has verified the results yet (no developer access mentioned).",
+      "title": "arXiv 2611.24313 AutoPI (Nov 18): taxonomy-guided, training-free red teaming finds working prompt injections in all six attack classes, even against Claude Haiku 5.5",
+      "summary": "Using a prompt-injection taxonomy (PIAtlas) on AgentDojo, AutoPI broke Qwen3.6-35B with more than 90% of techniques and, against Claude Haiku 5.5 (the most robust target tested), reached 20-50% higher attack success and 25-400% more class coverage than recent adaptive red teamers (preprint).",
       "tag": "maybe",
-      "how": "The Construct: the pattern worth copying is not the math but the machine-checked gate; pair every agent claim with an automatic checker (a test, a render diff, a schema validator) before it is reported done. PRAGMA: 'agents plus a verifier' is the credible story for clients; treat the headline claims as unreviewed until outside checks land.",
-      "url": "https://www.rdworldonline.com/google-cogentic-ai-integer-factoring-bounds-lean-proofs/"
-    },
-    {
-      "n": 5,
-      "title": "Switzerland's National Cyber Security Centre confirms AI agents were used in five recent attacks; four breached systems, including two of three critical-infrastructure targets (Nov 27-28)",
-      "summary": "No major disruption was reported and victims and attackers are unnamed; the agency's tally changed from its Nov 24 advisory (which said every known attack compromised systems) without explanation, so treat the exact numbers as provisional.",
-      "tag": "maybe",
-      "how": "The Construct: a government now confirms agent-driven intrusions succeed in the wild, which strengthens today's case for tool-level limits and pinned MCP servers over prompt-only guardrails. PRAGMA: a citable, official data point for client risk briefings on agent security.",
-      "url": "https://superpowerdaily.com/posts/switzerland-confirms-ai-agent-breaches-at-critical-infrastructure-operators"
+      "how": "The Construct: even the most robust small model tested is injectable, so agents that read outside content (email, web pages, supplier PDFs) should not hold send/pay/delete tools in the same run without a separate check. PRAGMA: a coverage-style red-team checklist for client agent audits.",
+      "url": "https://arxiv.org/abs/2611.24313"
     }
   ],
-  "praxis_lesson": "A green update is not a patched system: MCP's own reference servers mix date and semantic version numbers, so a routine update can leave the vulnerable build running. The Construct should pin every MCP server to an explicit fixed version and prove the fix with an out-of-scope read test, and treat multi-turn chats with outsiders as an attack path that only tool-level limits close.",
+  "praxis_lesson": "Fake skills now carry real malware, and three scanners passed one of them: a skill's popularity or a green scan is not trust. The Construct should install skills only from the original author, pinned to a commit, and treat any 'improved' fork as untrusted code.",
   "history": [
+    "2026-11-29",
     "2026-11-28",
     "2026-11-27",
     "2026-11-26",
@@ -58,7 +51,6 @@
     "2026-11-19",
     "2026-11-18",
     "2026-11-17",
-    "2026-11-16",
-    "2026-11-15"
+    "2026-11-16"
   ]
 }
