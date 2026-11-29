@@ -4239,3 +4239,15 @@ lesson: Fake skills now carry real malware, and three scanners passed one of the
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-11-29
+decision: Re-ran the 24h AI/agent scan for The Construct; earlier 2026-11-29 items kept, one new item added.
+outcome: Added Stripe Black Friday AI-agent transactions +36% record (yes); prior items unchanged: TrojanPony fake Claude Code skills (yes), Adobe AI shoppers +68% (yes), Podqi 18% fake-site answers (maybe), AutoPI prompt injection (maybe)
+lesson: Fake skills now carry real malware, and three scanners passed one of them: a skill's popularity or a green scan is not trust. The Construct should install skills only from the original author, pinned to a commit, and treat any 'improved' fork as untrusted code.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~
