@@ -4275,3 +4275,15 @@ lesson: The cheapest agent run is one that does not re-think a solved task: reco
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-11-30
+decision: Re-ran the 24h AI/agent scan for The Construct; replaced the weakest item with a new MCP server launch.
+outcome: Added Viddo AI remote MCP server, 76 video/image/audio models (yes); dropped Ace Waves $10M (maybe); kept Gemini 4 Carbon/Argon price doubles Dec 1 (yes), SkillCache capsules (yes), OS-Omni macOS/iOS gap (yes), Mistral Managed Agents (maybe)
+lesson: The cheapest agent run is one that does not re-think a solved task: record the first good run of a daily skill as a fixed recipe and replay it, and re-check model prices on every routing rule, because a model's cost can double overnight.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~
