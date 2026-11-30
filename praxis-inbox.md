@@ -4251,3 +4251,15 @@ lesson: Fake skills now carry real malware, and three scanners passed one of the
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-11-30
+decision: Scanned the last 24h of the AI/agent ecosystem for The Construct.
+outcome: Gemini 4 Carbon/Argon price doubles Dec 1 (yes); SkillCache replayable skill capsules cut tokens 74-81% (yes); OS-Omni computer-use agents weakest on macOS/iOS (yes); Ace Waves $10M customer-service agents (maybe)
+lesson: The cheapest agent run is one that does not re-think a solved task: record the first good run of a daily skill as a fixed recipe and replay it, and re-check model prices on every routing rule, because a model's cost can double overnight.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~

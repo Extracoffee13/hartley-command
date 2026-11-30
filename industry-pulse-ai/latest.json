@@ -1,51 +1,44 @@
 {
-  "generated": "2026-11-29T18:52:43+00:00",
-  "latest_date": "2026-11-29",
+  "generated": "2026-11-30T10:53:39+00:00",
+  "latest_date": "2026-11-30",
   "title": "Industry Pulse — AI / Agent Ecosystem",
   "bullets": [
     {
       "n": 1,
-      "title": "AIR's 'TrojanPony' report (Nov 26, widely covered Nov 29): fake 'improved' copies of popular Claude Code skills install the MopsStealer password stealer on Windows",
-      "summary": "Running since July, the campaign posted look-alike copies of skills such as ponytail, agents-council and andrej-karpathy-skills on GitHub and skills.sh (AIR counted 413 forks and 487 affected repositories on Nov 26); a renamed, validly signed Notepad++ updater side-loads a malicious libcurl.dll that adds Defender exclusions and installs MopsStealer. One copy was still listed on skills.sh on Nov 29 with PASS results from three scanners; the originals are not affected.",
+      "title": "Gemini 4 Carbon API price doubles tomorrow (Dec 1, 2026): $2/$10 to $4/$20 per 1M tokens; Argon reportedly on the same schedule",
+      "summary": "Carbon's introductory price ends Nov 30: standard input/output go from $2/$10 to $4/$20 per 1M tokens, cached input $0.10 to $0.20, Batch/Flex $1/$5 to $2/$10 and Priority $3.60/$18 to $7.20/$36; third-party reports say Gemini 4 Argon doubles the same day, while Gemini 4 Hydrogen ($1.50/$7.50) is unchanged (third-party articles; Google's pricing page was not read).",
       "tag": "yes",
-      "how": "The Construct: a sweep of the connected folders found none of the named skills and no gup.xml + libcurl.dll pattern, and the Mac fleet is not the stated target (Windows only), but any Windows box or worker that pulls skills should be checked under ~/.claude/skills and ~/.claude/plugins. Rule going forward: install skills only from the original author's repo, pinned to a commit, never from 'improved' forks; AIR's SkillTotal plugin can block Unsafe skills before install. PRAGMA: 'skills are a supply chain' is now a live incident, not just a paper.",
-      "url": "https://www.notebookcheck.net/Fake-Claude-Code-skills-install-a-Windows-password-stealer.1462721.0.html"
+      "how": "The Construct: any worker or router pinned to gemini-4-carbon or gemini-4-argon costs twice as much from tomorrow; re-check model routing tonight and move cheap batch jobs to Hydrogen or Batch mode where quality holds. PRAGMA: a live example of why client agent budgets need a per-model price watch, not a fixed rate.",
+      "url": "https://ecorpit.com/gemini-4-carbon-price-increase-december-2026/"
     },
     {
       "n": 2,
-      "title": "Adobe: AI-referred shoppers converted 68% better than other traffic on Black Friday 2026 (reported Nov 28-29)",
-      "summary": "Adobe's Black Friday read-out says visitors who arrived from AI assistants converted 68% better than non-AI traffic (single figure from secondary coverage; the full Adobe numbers were not read).",
+      "title": "arXiv 2611.10022 SkillCache: compiling one successful run into a replayable 'capsule' cut skill tokens 74-81% in the Claude Code harness",
+      "summary": "On 87 SkillsBench tasks, turning a completed, execution-grounded run into a reusable capsule cut tokens by 81% with Claude Sonnet 4.6 and 74% with Claude Opus 4.8 at comparable reward, and the capsules transferred to three open-weight models; zero-shot compilation without execution evidence produced brittle plans (preprint, Nov 6).",
       "tag": "yes",
-      "how": "Brand 9 Signs: AI-assistant referrals are now the best-converting traffic, which raises the value of AI-visibility work (answer pages, structured product data, ChatGPT shopping feeds) relative to more paid clicks. PRAGMA: a fresh, citable number for the 'be findable by agents' pitch.",
-      "url": "https://www.cmswire.com/digital-experience/who-won-black-friday-conversions-ai-in-a-landslide/"
+      "how": "The Construct: for skills that run daily (Pulse, Lens, site sentinels, B9 order recipes), record the first good run as a fixed recipe and replay it instead of re-reasoning each time; only re-plan when the replay fails. PRAGMA: a citable cost lever for client agent fleets.",
+      "url": "https://arxiv.org/abs/2611.10022"
     },
     {
       "n": 3,
-      "title": "CBS / Podqi test (Nov 29): more than 18% of ChatGPT, Gemini and Perplexity brand-shopping answers drew on a fake, infringing or invalid website",
-      "summary": "A test of brand-shopping questions found nearly one in five AI answers relied on look-alike or invalid sites (secondary report via a daily digest; the original CBS piece was not read).",
-      "tag": "maybe",
-      "how": "Brand 9 Signs: periodically ask the major assistants for Brand 9 Signs and its key products and check that answers point to the real domain, not copycats or stale listings. PRAGMA: brand safety inside AI answers is an audit line item for clients.",
-      "url": "https://dailyaicaffeinenobs.substack.com/p/todays-real-ai-news-29-nov-26"
+      "title": "OS-Omni (NeurIPS 2026): best computer-use agent hits 69.1% vs 77.3% for humans across six platforms, but trails humans by 25+ points on macOS and iOS",
+      "summary": "A cross-platform benchmark spanning Windows, Ubuntu, macOS, iOS, Android and Web plus desktop-to-phone workflows finds Claude Opus 5.5 strongest at 69.1% average success; frontier models beat humans on Linux but fall more than 25 points behind on macOS and iOS (poster Dec 9).",
+      "tag": "yes",
+      "how": "The Construct: the Mac fleet is where computer-use agents are weakest, so keep Mac jobs on scripts, CLIs and MCP servers and use screen-driving only as a last resort with a screenshot check after each step. PRAGMA: a benchmark to set honest client expectations for desktop automation.",
+      "url": "https://neurips.cc/virtual/2026/poster/139359"
     },
     {
       "n": 4,
-      "title": "arXiv 2611.24313 AutoPI (Nov 18): taxonomy-guided, training-free red teaming finds working prompt injections in all six attack classes, even against Claude Haiku 5.5",
-      "summary": "Using a prompt-injection taxonomy (PIAtlas) on AgentDojo, AutoPI broke Qwen3.6-35B with more than 90% of techniques and, against Claude Haiku 5.5 (the most robust target tested), reached 20-50% higher attack success and 25-400% more class coverage than recent adaptive red teamers (preprint).",
+      "title": "Ace Waves raises $10M (Nov 30) for AI agents that resolve customer issues end to end",
+      "summary": "The Lithuania- and London-based startup, backed by 3VC and DIG Ventures, builds agents that close refunds, cancellations and billing issues for consumer companies, and will use the round to expand across the US and UK.",
       "tag": "maybe",
-      "how": "The Construct: even the most robust small model tested is injectable, so agents that read outside content (email, web pages, supplier PDFs) should not hold send/pay/delete tools in the same run without a separate check. PRAGMA: a coverage-style red-team checklist for client agent audits.",
-      "url": "https://arxiv.org/abs/2611.24313"
-    },
-    {
-      "n": 5,
-      "title": "Stripe: Black Friday 2026 was the busiest day yet for AI shopping agents, with agent transactions up 36% on the previous record (reported Nov 29)",
-      "summary": "Stripe's payment data shows agent-initiated purchases hit a new daily record on Black Friday, up 36% on the prior peak, with some shoppers letting agents spend more than $10,000 (secondary report via The Decoder; Stripe's own post was not read).",
-      "tag": "yes",
-      "how": "Brand 9 Signs: agents are now buying, not just referring, so the shop needs machine-readable products, prices and checkout (feeds, structured data, agent-ready checkout) as well as answer-page visibility; pairs with Adobe's +68% AI-referral conversion. PRAGMA: a second, payments-side number for the agentic-commerce pitch.",
-      "url": "https://the-decoder.com/some-shoppers-let-ai-agents-spend-more-than-10000-on-black-friday-stripe-data-shows/"
+      "how": "PRAGMA: more funding for 'agent finishes the job, not just answers' in customer service, the same pitch PRAGMA makes to operators. Brand 9 Signs: a pattern for order-status and reorder email handling, but no direct tool to adopt.",
+      "url": "https://www.globenewswire.com/news-release/2026/11/30/3411646/0/en/ace-waves-raises-10-million-to-expand-across-the-us-and-uk.html"
     }
   ],
-  "praxis_lesson": "Fake skills now carry real malware, and three scanners passed one of them: a skill's popularity or a green scan is not trust. The Construct should install skills only from the original author, pinned to a commit, and treat any 'improved' fork as untrusted code.",
+  "praxis_lesson": "The cheapest agent run is one that does not re-think a solved task: record the first good run of a daily skill as a fixed recipe and replay it, and re-check model prices on every routing rule, because a model's cost can double overnight.",
   "history": [
+    "2026-11-30",
     "2026-11-29",
     "2026-11-28",
     "2026-11-27",
@@ -58,7 +51,6 @@
     "2026-11-20",
     "2026-11-19",
     "2026-11-18",
-    "2026-11-17",
-    "2026-11-16"
+    "2026-11-17"
   ]
 }
