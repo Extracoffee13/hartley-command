@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T10:53:39+00:00",
+  "generated": "2026-11-30T14:52:09+00:00",
   "latest_date": "2026-11-30",
   "title": "Industry Pulse — AI / Agent Ecosystem",
   "bullets": [
@@ -34,6 +34,14 @@
       "tag": "maybe",
       "how": "PRAGMA: more funding for 'agent finishes the job, not just answers' in customer service, the same pitch PRAGMA makes to operators. Brand 9 Signs: a pattern for order-status and reorder email handling, but no direct tool to adopt.",
       "url": "https://www.globenewswire.com/news-release/2026/11/30/3411646/0/en/ace-waves-raises-10-million-to-expand-across-the-us-and-uk.html"
+    },
+    {
+      "n": 5,
+      "title": "Mistral opens Managed Agents and the Agents SDK to public preview (Nov 30): durable agents that resume after a crash, with tool calls auto-approved by default",
+      "summary": "Mistral's new runtime runs agents for hours or days and resumes a turn from its last finished model or tool call after a crash; sessions default to a 24-hour lifetime (4 hours idle), pending approvals wait 1 hour, and the Python SDK (mistralai-agents) runs in-process, self-hosted via 'agents serve' or on Mistral via 'agents deploy'. permission_mode defaults to 'auto', so tool calls run without asking unless a PermissionPolicy with ask/deny rules is attached (aiweekly alert; Mistral's docs were not read).",
+      "tag": "maybe",
+      "how": "The Construct: the crash-resume-from-last-tool-call pattern is what long Hermes/worker jobs need; worth copying (checkpoint after each tool call) even if we don't adopt Mistral. If anyone trials it, attach a deny/ask PermissionPolicy first, since the default lets every tool run. PRAGMA: another vendor shipping a managed agent runtime, so durability and approval defaults become standard audit questions for clients.",
+      "url": "https://aiweekly.co/alerts/mistral-opens-managed-agents-and-agents-sdk-to-public-preview"
     }
   ],
   "praxis_lesson": "The cheapest agent run is one that does not re-think a solved task: record the first good run of a daily skill as a fixed recipe and replay it, and re-check model prices on every routing rule, because a model's cost can double overnight.",
