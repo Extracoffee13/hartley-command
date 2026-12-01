@@ -4300,3 +4300,16 @@ lesson: When the platform you run on changes underneath you (a default switch, a
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-01
+decision: Re-ran the 24h AI/agent scan for The Construct; replaced the Nov 3 arXiv survey with two new items.
+outcome: Added Anthropic next-model pre-training delayed to January + 14-day hold (maybe), Kernel $60M Series B agent cloud browsers (maybe); kept Claude Team combined chat+tasks / Cowork retires Feb 1 2027 (yes), Claude projects coordinator + parallel threads Team default Dec 9 (yes), MCP Tasks + Elicitation GA and Skills over MCP beta (yes)
+lesson: When the platform you run on changes underneath you (a default switch, a retirement date, a delayed model), the first job is an inventory of everything that depends on it and a check that each one still runs, before adopting the new features or waiting on the next model.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~
