@@ -1,51 +1,44 @@
 {
-  "generated": "2026-11-30T18:52:11+00:00",
-  "latest_date": "2026-11-30",
+  "generated": "2026-12-01T10:52:08+00:00",
+  "latest_date": "2026-12-01",
   "title": "Industry Pulse — AI / Agent Ecosystem",
   "bullets": [
     {
       "n": 1,
-      "title": "Gemini 4 Carbon API price doubles tomorrow (Dec 1, 2026): $2/$10 to $4/$20 per 1M tokens; Argon reportedly on the same schedule",
-      "summary": "Carbon's introductory price ends Nov 30: standard input/output go from $2/$10 to $4/$20 per 1M tokens, cached input $0.10 to $0.20, Batch/Flex $1/$5 to $2/$10 and Priority $3.60/$18 to $7.20/$36; third-party reports say Gemini 4 Argon doubles the same day, while Gemini 4 Hydrogen ($1.50/$7.50) is unchanged (third-party articles; Google's pricing page was not read).",
+      "title": "Anthropic switches eligible Claude Team orgs today (Dec 1) to one combined chat + long-task experience; the separate Cowork experience retires Feb 1, 2027",
+      "summary": "Owners can choose 'Keep disabled', but that only postpones it: standalone Cowork is scheduled to retire Feb 1, 2027. Auto-activation needs cloud code execution and file creation enabled; zero-data-retention orgs are excluded; each cloud task gets an isolated VM whose environment expires 30 days after creation; work past a member's allowance can bill at standard rates if usage credits are on (third-party summary of a Claude Help Center notice; Anthropic's page was not read).",
       "tag": "yes",
-      "how": "The Construct: any worker or router pinned to gemini-4-carbon or gemini-4-argon costs twice as much from tomorrow; re-check model routing tonight and move cheap batch jobs to Hydrogen or Batch mode where quality holds. PRAGMA: a live example of why client agent budgets need a per-model price watch, not a fixed rate.",
-      "url": "https://ecorpit.com/gemini-4-carbon-price-increase-december-2026/"
+      "how": "The Construct: Pulse, Lens and the other scheduled routines run in Cowork, so inventory every scheduled task and confirm each still fires after the switch, and plan the move off standalone Cowork before Feb 1. Watch the 30-day environment expiry for anything that keeps state in the cloud workspace, and check the usage-credit spending limit. PRAGMA: a live migration checklist to offer Team-plan clients.",
+      "url": "https://superpowerdaily.com/posts/anthropic-sets-december-1-default-switch-to-combined-claude-chat-and-tasks-for-team-plans"
     },
     {
       "n": 2,
-      "title": "arXiv 2611.10022 SkillCache: compiling one successful run into a replayable 'capsule' cut skill tokens 74-81% in the Claude Code harness",
-      "summary": "On 87 SkillsBench tasks, turning a completed, execution-grounded run into a reusable capsule cut tokens by 81% with Claude Sonnet 4.6 and 74% with Claude Opus 4.8 at comparable reward, and the capsules transferred to three open-weight models; zero-shot compilation without execution evidence produced brittle plans (preprint, Nov 6).",
+      "title": "Claude projects rebuilt for Team/Enterprise (beta): a coordinator chat splits each request into parallel cloud threads that keep running after the laptop closes; Team default-on Dec 9",
+      "summary": "New projects open with a coordinator chat that fans a request out into parallel threads; cloud threads inherit project instructions and memory. Eligible Team orgs are turned on by default Dec 9 unless owners pick 'Keep disabled'; HIPAA-ready, zero-data-retention and customer-managed-key setups are excluded, and existing projects become 'classic projects' that only their creator can upgrade (StartupHub, Dec 1).",
       "tag": "yes",
-      "how": "The Construct: for skills that run daily (Pulse, Lens, site sentinels, B9 order recipes), record the first good run as a fixed recipe and replay it instead of re-reasoning each time; only re-plan when the replay fails. PRAGMA: a citable cost lever for client agent fleets.",
-      "url": "https://arxiv.org/abs/2611.10022"
+      "how": "The Construct: a native coordinator + parallel workers pattern, close to what Hermes does by hand; trial one B9 workstream (e.g. shop SEO flywheel) as a new-style project and compare against the Hermes queue before Dec 9. Upgrade the Atlas/Lennar projects deliberately, since only the creator can. PRAGMA: a vendor-built orchestration layer clients will ask about.",
+      "url": "https://www.startuphub.ai/ai-news/artificial-intelligence/2026/anthropic-puts-claude-projects-to-work-in-parallel"
     },
     {
       "n": 3,
-      "title": "OS-Omni (NeurIPS 2026): best computer-use agent hits 69.1% vs 77.3% for humans across six platforms, but trails humans by 25+ points on macOS and iOS",
-      "summary": "A cross-platform benchmark spanning Windows, Ubuntu, macOS, iOS, Android and Web plus desktop-to-phone workflows finds Claude Opus 5.5 strongest at 69.1% average success; frontier models beat humans on Linux but fall more than 25 points behind on macOS and iOS (poster Dec 9).",
+      "title": "MCP Tasks and Elicitation reported generally available (Nov 24); Skills over MCP enters public beta, said to cut context use by over 85%",
+      "summary": "Per a third-party report, Anthropic made MCP Tasks (long-running, pollable tool jobs) and Elicitation (servers asking the user for input mid-call) GA and launched Skills delivered over MCP in public beta; it cites 10,000+ MCP connectors and 700M monthly SDK downloads, and says Team admins must enable Skills over MCP by hand. The article is inconsistent on which plans have Tasks GA (Pro/Max/Ultra confirmed, Team/Enterprise 'in progress'); figures are vendor-reported and not checked against Anthropic.",
       "tag": "yes",
-      "how": "The Construct: the Mac fleet is where computer-use agents are weakest, so keep Mac jobs on scripts, CLIs and MCP servers and use screen-driving only as a last resort with a screenshot check after each step. PRAGMA: a benchmark to set honest client expectations for desktop automation.",
-      "url": "https://neurips.cc/virtual/2026/poster/139359"
+      "how": "The Construct: long renders and B9 partner-order jobs can become MCP Tasks instead of blocking calls or polling scripts; serving the B9 skill library over MCP would keep it in one canonical place for every surface. Check whether the Team admin toggle is needed. PRAGMA: Skills-over-MCP is a packaging format for selling operator playbooks.",
+      "url": "https://emergent.sh/news/anthropic-mcp-tasks-ga-skills-beta-launch"
     },
     {
       "n": 4,
-      "title": "Viddo AI launches a remote MCP server (Nov 30) exposing 76 video, image and audio models (Veo 3.1, Sora 2 Pro, Kling 4.0, Seedance, GPT Image 2.6, Nano Banana 2.1, Suno) to Claude, Claude Code, ChatGPT and Cursor",
-      "summary": "Company press release: one Streamable HTTP endpoint (mcp.viddo.ai/mcp) with browser OAuth (no API key), a credit balance shared with the web app, and a cost-estimate step before each job; 48 video, 14 image and 14 audio models, with quoted prices such as Veo 3.1 Lite from $0.0575 and Seedance 2.0 from $0.345 per video (company claims, not independently verified).",
-      "tag": "yes",
-      "how": "Brand 9 Signs: one connector could cover the social-content flywheel's video, image and voice needs across many models, with a price check before spending credits. The Construct: trial it next to Higgsfield on a small credit budget and compare cost and quality per clip before routing any jobs to it. PRAGMA: an example of aggregator MCP servers replacing one integration per model vendor.",
-      "url": "https://www.globenewswire.com/news-release/2026/11/30/3411637/0/en/viddo-ai-launches-remote-mcp-server-putting-76-video-image-and-audio-models-inside-chatgpt-claude-cursor-and-gemini.html"
-    },
-    {
-      "n": 5,
-      "title": "Mistral opens Managed Agents and the Agents SDK to public preview (Nov 30): durable agents that resume after a crash, with tool calls auto-approved by default",
-      "summary": "Mistral's new runtime runs agents for hours or days and resumes a turn from its last finished model or tool call after a crash; sessions default to a 24-hour lifetime (4 hours idle), pending approvals wait 1 hour, and the Python SDK (mistralai-agents) runs in-process, self-hosted via 'agents serve' or on Mistral via 'agents deploy'. permission_mode defaults to 'auto', so tool calls run without asking unless a PermissionPolicy with ask/deny rules is attached (aiweekly alert; Mistral's docs were not read).",
+      "title": "arXiv 2611.23260: lifecycle survey of software engineering for LLM agents (355 papers, five stages from requirements to maintenance)",
+      "summary": "Ge et al. organise agent engineering into requirements, architecture and design, implementation and integration, testing and assurance, and maintenance and evolution, drawing on a core set of 355 papers; it is a literature survey, not a new system (submitted Nov 3).",
       "tag": "maybe",
-      "how": "The Construct: the crash-resume-from-last-tool-call pattern is what long Hermes/worker jobs need; worth copying (checkpoint after each tool call) even if we don't adopt Mistral. If anyone trials it, attach a deny/ask PermissionPolicy first, since the default lets every tool run. PRAGMA: another vendor shipping a managed agent runtime, so durability and approval defaults become standard audit questions for clients.",
-      "url": "https://aiweekly.co/alerts/mistral-opens-managed-agents-and-agents-sdk-to-public-preview"
+      "how": "The Construct: use the five stages as a checklist; testing/assurance and maintenance are where our daily routines are thinnest (few regression checks when a skill changes). PRAGMA: a citable framework for structuring client agent-build engagements.",
+      "url": "https://arxiv.org/abs/2611.23260"
     }
   ],
-  "praxis_lesson": "The cheapest agent run is one that does not re-think a solved task: record the first good run of a daily skill as a fixed recipe and replay it, and re-check model prices on every routing rule, because a model's cost can double overnight.",
+  "praxis_lesson": "When the platform you run on changes underneath you (a default switch, a retirement date), the first job is an inventory of everything that depends on it and a check that each one still runs, before adopting the new features.",
   "history": [
+    "2026-12-01",
     "2026-11-30",
     "2026-11-29",
     "2026-11-28",
@@ -58,7 +51,6 @@
     "2026-11-21",
     "2026-11-20",
     "2026-11-19",
-    "2026-11-18",
-    "2026-11-17"
+    "2026-11-18"
   ]
 }

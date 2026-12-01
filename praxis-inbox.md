@@ -4287,3 +4287,16 @@ lesson: The cheapest agent run is one that does not re-think a solved task: reco
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-01
+decision: Scanned the last 24h of the AI/agent ecosystem for The Construct.
+outcome: Flagged Claude Team combined chat+tasks switch Dec 1 / Cowork retires Feb 1 2027 (yes), Claude projects coordinator + parallel threads, Team default Dec 9 (yes), MCP Tasks + Elicitation GA and Skills over MCP beta (yes), arXiv 2611.23260 agent SE lifecycle survey (maybe)
+lesson: When the platform you run on changes underneath you (a default switch, a retirement date), the first job is an inventory of everything that depends on it and a check that each one still runs, before adopting the new features.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~
