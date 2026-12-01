@@ -4313,3 +4313,16 @@ lesson: When the platform you run on changes underneath you (a default switch, a
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-01
+decision: Scanned the last 24h of the AI/agent ecosystem for The Construct.
+outcome: Added Viddo AI remote MCP server with 76 video/image/audio models (yes) and Mint Security $35M agent-security round (maybe); kept Claude Team combined chat+tasks / Cowork retires Feb 1 2027 (yes), MCP Tasks + Elicitation GA and Skills over MCP beta (yes), Claude projects coordinator + parallel threads Team default Dec 9 (yes); dropped Anthropic next-model delay and Kernel $60M from the top five
+lesson: When a new connector promises one door to many models, adopt it only behind the same gate as the old one: quote the cost, check access, and compare it head-to-head with what is already installed before it touches real work.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~
