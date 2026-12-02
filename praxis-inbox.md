@@ -4326,3 +4326,16 @@ lesson: When a new connector promises one door to many models, adopt it only beh
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-02
+decision: Scanned the last 24h of the AI/agent ecosystem for The Construct.
+outcome: Flagged Claude Code 2.1.333-334 --allowedTools multi-value launch change + REVIEW.md + per-agent stop (yes), Canva Craft/Brush models + MCP GA parity (yes), Amazon Ads MCP stateless spec 2026-07-28 opt-in Dec 8 (maybe), Cursor plugin spec with SKILL.md + mcp.json (maybe), OpenAI GPT-6.2 Cyber via AWS Daybreak (no)
+lesson: A CLI update can break a scheduled job without touching its code: a changed flag-parsing rule stops the launch before the agent ever runs. Every auto-updating tool a routine calls needs a pinned version or a weekly check of its changelog against the exact flags our jobs pass.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~

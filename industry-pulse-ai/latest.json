@@ -1,51 +1,52 @@
 {
-  "generated": "2026-12-01T18:51:11+00:00",
-  "latest_date": "2026-12-01",
+  "generated": "2026-12-02T10:52:20+00:00",
+  "latest_date": "2026-12-02",
   "title": "Industry Pulse — AI / Agent Ecosystem",
   "bullets": [
     {
       "n": 1,
-      "title": "Anthropic switches eligible Claude Team orgs today (Dec 1) to one combined chat + long-task experience; the separate Cowork experience retires Feb 1, 2027",
-      "summary": "Owners can choose 'Keep disabled', but that only postpones it: standalone Cowork is scheduled to retire Feb 1, 2027. Auto-activation needs cloud code execution and file creation enabled; zero-data-retention orgs are excluded; each cloud task gets an isolated VM whose environment expires 30 days after creation; work past a member's allowance can bill at standard rates if usage credits are on (third-party summary of a Claude Help Center notice; Anthropic's page was not read).",
+      "title": "Claude Code 2.1.333–2.1.334: --allowedTools / --tools given as several values may now stop a launch; REVIEW.md in /code-review; stop one agent in a workflow; auto-compact near 400K",
+      "summary": "2.1.333 (Nov 30) changes tool-list parsing (pass one value, e.g. --allowedTools \"Read,Edit,Write\"), fixes claude -p losing the end of piped output and several memory/CPU leaks, adds REVIEW.md support and lets one workflow agent be stopped while others run; 2.1.334 (Dec 1) sets auto-compact near 400K on most 1M-context models and adds a /model search box.",
       "tag": "yes",
-      "how": "The Construct: Pulse, Lens and the other scheduled routines run in Cowork, so inventory every scheduled task and confirm each still fires after the switch, and plan the move off standalone Cowork before Feb 1. Watch the 30-day environment expiry for anything that keeps state in the cloud workspace, and check the usage-credit spending limit. PRAGMA: a live migration checklist to offer Team-plan clients.",
-      "url": "https://superpowerdaily.com/posts/anthropic-sets-december-1-default-switch-to-combined-claude-chat-and-tasks-for-team-plans"
+      "how": "The Construct: grep every launchd job, Hermes runner and wrapper that calls claude for space-separated --allowedTools/--tools values and collapse them into one quoted value before an auto-update stops a scheduled run; the claude -p piped-output fix matters for runners that parse headless output. Add REVIEW.md to the B9 site repos.",
+      "url": "https://code.claude.com/docs/en/changelog"
     },
     {
       "n": 2,
-      "title": "Viddo AI launches a remote MCP server exposing 76 video, image and audio models (Veo 3.1, Kling 4.0, Seedance 2.5, GPT Image 2.6, Suno, MiniMax Speech) to Claude, Claude Code, ChatGPT, Cursor and Gemini",
-      "summary": "Announced Nov 30 (press release): one Streamable-HTTP endpoint (mcp.viddo.ai/mcp) with browser OAuth and per-client revocable tokens, so no API keys; agents can check the credit balance and quote a job's cost before it is billed; 48 video, 14 image and 14 audio models, credits shared with the web app (vendor-reported pricing, e.g. Veo 3.1 Lite from ~$0.06/video).",
+      "title": "Canva ships its own models, Craft (image generation, ~3¢/image) and Brush (design editing), and says its MCP server is GA with feature parity to the app",
+      "summary": "Craft plans the layout before rendering and is in Dream Lab globally with a preview image API; Brush is on Canva AI Pro; Canva says MCP/API access matches its user-facing products, including video generation paired with outside models such as Seedance 2.5 (Latent Space, Nov 30).",
       "tag": "yes",
-      "how": "Brand 9 Signs: one connector for sign-reveal videos, product renders and voiceovers across many models, with cost quoting before spend; benchmark against the Higgsfield connector already in the stack on price per clip and quality before adding it. The Construct: the quote-before-bill pattern is the gate every media agent should follow. PRAGMA: a single media-generation MCP to recommend to clients.",
-      "url": "https://www.globenewswire.com/news-release/2026/11/30/3411637/0/en/viddo-ai-launches-remote-mcp-server-putting-76-video-image-and-audio-models-inside-chatgpt-claude-cursor-and-gemini.html"
+      "how": "Brand 9 Signs: the Canva connector is already installed, so test Craft for sign mockups and social graphics against Higgsfield on cost and print legibility before adding anything new; Brush's MCP exposure is not stated. PRAGMA: a design vendor offering its own models over MCP is a pattern to show clients.",
+      "url": "https://latent.space/p/canva/"
     },
     {
       "n": 3,
-      "title": "MCP Tasks and Elicitation reported generally available (Nov 24); Skills over MCP enters public beta, said to cut context use by over 85%",
-      "summary": "Per a third-party report, Anthropic made MCP Tasks (long-running, pollable tool jobs) and Elicitation (servers asking the user for input mid-call) GA and launched Skills delivered over MCP in public beta; it cites 10,000+ MCP connectors and 700M monthly SDK downloads, and says Team admins must enable Skills over MCP by hand. The article is inconsistent on which plans have Tasks GA (Pro/Max/Ultra confirmed, Team/Enterprise 'in progress'); figures are vendor-reported and not checked against Anthropic.",
-      "tag": "yes",
-      "how": "The Construct: long renders and B9 partner-order jobs can become MCP Tasks instead of blocking calls or polling scripts; serving the B9 skill library over MCP would keep it in one canonical place for every surface. Check whether the Team admin toggle is needed. PRAGMA: Skills-over-MCP is a packaging format for selling operator playbooks.",
-      "url": "https://emergent.sh/news/anthropic-mcp-tasks-ga-skills-beta-launch"
+      "title": "Amazon Ads MCP Server adds optional support for the stateless MCP spec version 2026-07-28 on Dec 8",
+      "summary": "The new version drops the handshake and session-ID header so each request stands alone, and adds Mcp-Method/Mcp-Name headers and a server/discover call; existing clients are not upgraded and older versions keep working with no announced end date.",
+      "tag": "maybe",
+      "how": "The Construct: no action now; when building our own MCP servers (B9 partner orders, shop data), target the stateless version so they scale behind a plain load balancer. Brand 9 Signs: relevant only if Amazon Ads becomes a channel.",
+      "url": "https://ppc.land/ai-agents-linked-to-amazon-ads-get-an-optional-upgrade-on-december-8/"
     },
     {
       "n": 4,
-      "title": "Claude projects rebuilt for Team/Enterprise (beta): a coordinator chat splits each request into parallel cloud threads that keep running after the laptop closes; Team default-on Dec 9",
-      "summary": "New projects open with a coordinator chat that fans a request out into parallel threads; cloud threads inherit project instructions and memory. Eligible Team orgs are turned on by default Dec 9 unless owners pick 'Keep disabled'; HIPAA-ready, zero-data-retention and customer-managed-key setups are excluded, and existing projects become 'classic projects' that only their creator can upgrade (StartupHub, Dec 1).",
-      "tag": "yes",
-      "how": "The Construct: a native coordinator + parallel workers pattern, close to what Hermes does by hand; trial one B9 workstream (e.g. shop SEO flywheel) as a new-style project and compare against the Hermes queue before Dec 9. Upgrade the Atlas/Lennar projects deliberately, since only the creator can. PRAGMA: a vendor-built orchestration layer clients will ask about.",
-      "url": "https://www.startuphub.ai/ai-news/artificial-intelligence/2026/anthropic-puts-claude-projects-to-work-in-parallel"
+      "title": "Cursor publishes its plugin spec: one directory bundles skills (SKILL.md), rules and an mcp.json of MCP servers under a plugin.json manifest",
+      "summary": "Official plugins cover SaaS connectors (MCP-backed) and skill/workflow bundles; the repo also has a .claude-plugin directory beside the Cursor one, though cross-compatibility is not documented.",
+      "tag": "maybe",
+      "how": "The Construct: SKILL.md is now shared across vendors, so keep the B9 skill library plain (frontmatter + instructions, no vendor-only hooks) to stay portable. PRAGMA: package operator playbooks once as skills + MCP config and ship to whichever coding tool a client uses.",
+      "url": "https://github.com/cursor/plugins"
     },
     {
       "n": 5,
-      "title": "Mint Security raises $35M (Accel, Dell Technologies Capital, Picture Capital) to find, monitor and block risky actions by a company's AI agents",
-      "summary": "Announced Dec 1: the platform inventories the AI agents running across devices, SaaS and cloud, shows what each can access, watches activity, and lets security teams set rules that block risky actions in real time (TNW).",
-      "tag": "maybe",
-      "how": "The Construct: a reminder that Hermes, Pulse, Lens and the B9 runners need one inventory of what each agent can reach (sign-ins, Signs365, GBP, Stripe) and a block list for risky actions; build that list ourselves before buying a tool. PRAGMA: agent-security is now a funded category clients will ask about; fold an agent-access audit into the operator offer.",
-      "url": "https://thenextweb.com/news/mint-security-35m-ai-agent-security-stealth"
+      "title": "OpenAI announces GPT-6.2 Cyber with AWS (Dec 1): no release date or benchmarks; GPT-6 Cyber/Sol/Luna via the Daybreak program on Bedrock, up to $25M in AWS credits",
+      "summary": "Access needs Daybreak enrollment in supported AWS regions; JPMorgan, Robinhood and Notion are named users; credits up to $50K per eligible essential-services customer through Mar 31, 2027.",
+      "tag": "no",
+      "how": "Gated to vetted enterprises; note only as a sign that OpenAI and Anthropic (Mythos 5.2 in AWS GovCloud, Nov 30) both route their most capable models through verified-access programs.",
+      "url": "https://cybersecuritynews.com/openai-releases-gpt-6-2-cyber/"
     }
   ],
-  "praxis_lesson": "When a new connector promises one door to many models, adopt it only behind the same gate as the old one: quote the cost, check access, and compare it head-to-head with what is already installed before it touches real work.",
+  "praxis_lesson": "A CLI update can break a scheduled job without touching its code: a changed flag-parsing rule stops the launch before the agent ever runs. Every auto-updating tool a routine calls needs a pinned version or a weekly check of its changelog against the exact flags our jobs pass.",
   "history": [
+    "2026-12-02",
     "2026-12-01",
     "2026-11-30",
     "2026-11-29",
@@ -58,7 +59,6 @@
     "2026-11-22",
     "2026-11-21",
     "2026-11-20",
-    "2026-11-19",
-    "2026-11-18"
+    "2026-11-19"
   ]
 }
