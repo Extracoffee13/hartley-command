@@ -4339,3 +4339,16 @@ lesson: A CLI update can break a scheduled job without touching its code: a chan
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-03
+decision: Scanned the last 24h of the AI/agent ecosystem for The Construct.
+outcome: Flagged Claude Code 2.1.335 headless first-start plugin load change + Interrupt hook + mcp add --web (yes), Ora $75M agent-readiness platform + free score (yes), Salesforce/OpenAI ChatGPTforce on Salesforce MCP + MuleSoft MCP Bridge (maybe), Claude Managed Agents preview on Bedrock + on-prem AI Factories (maybe)
+lesson: Agents now read the web as a second audience, and the cost of a page built only for humans shows up as tokens and failed tasks. Measure agent-readiness of anything we sell through (the B9 shop first) the same way we measure SEO: a baseline score, a weekly re-check, and fixes logged against it.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~

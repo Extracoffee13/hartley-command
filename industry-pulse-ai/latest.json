@@ -1,51 +1,44 @@
 {
-  "generated": "2026-12-02T10:52:20+00:00",
-  "latest_date": "2026-12-02",
+  "generated": "2026-12-03T10:51:54+00:00",
+  "latest_date": "2026-12-03",
   "title": "Industry Pulse — AI / Agent Ecosystem",
   "bullets": [
     {
       "n": 1,
-      "title": "Claude Code 2.1.333–2.1.334: --allowedTools / --tools given as several values may now stop a launch; REVIEW.md in /code-review; stop one agent in a workflow; auto-compact near 400K",
-      "summary": "2.1.333 (Nov 30) changes tool-list parsing (pass one value, e.g. --allowedTools \"Read,Edit,Write\"), fixes claude -p losing the end of piped output and several memory/CPU leaks, adds REVIEW.md support and lets one workflow agent be stopped while others run; 2.1.334 (Dec 1) sets auto-compact near 400K on most 1M-context models and adds a /model search box.",
+      "title": "Claude Code 2.1.335 (Dec 3): plugins fetched on a headless first start may not load until the next start; new Interrupt hook; claude mcp add --web; short-lived MCP OAuth tokens no longer refresh every request",
+      "summary": "Today's release changes headless (-p / Agent SDK) first starts so freshly fetched plugins may only load on a later start, fixes claude -p losing a running command's result on SIGTERM, adds an Interrupt hook that reports who stopped a turn, adds claude mcp add --web to register a remote MCP server as a claude.ai connector, and stops local MCP servers in Enterprise-managed orgs when 'Allow local MCP servers' is off unless allowlisted.",
       "tag": "yes",
-      "how": "The Construct: grep every launchd job, Hermes runner and wrapper that calls claude for space-separated --allowedTools/--tools values and collapse them into one quoted value before an auto-update stops a scheduled run; the claude -p piped-output fix matters for runners that parse headless output. Add REVIEW.md to the B9 site repos.",
+      "how": "The Construct: any launchd/Hermes job that runs claude -p on a fresh machine or clean profile should do one warm-up start (or SDK reload) so plugins/skills are loaded before the real run; wire the Interrupt hook into the runners' logs to tell system kills from human stops; use claude mcp add --web to publish our own remote MCP servers as connectors.",
       "url": "https://code.claude.com/docs/en/changelog"
     },
     {
       "n": 2,
-      "title": "Canva ships its own models, Craft (image generation, ~3¢/image) and Brush (design editing), and says its MCP server is GA with feature parity to the app",
-      "summary": "Craft plans the layout before rendering and is in Dream Lab globally with a preview image API; Brush is on Canva AI Pro; Canva says MCP/API access matches its user-facing products, including video generation paired with outside models such as Seedance 2.5 (Latent Space, Nov 30).",
+      "title": "Ora emerges with $75M (Sequoia, Index, Bessemer; $435M valuation) to make websites usable by AI agents, plus a free agent-readiness score",
+      "summary": "Ora's agents run on a business's site to find where AI agents fail to get information or finish tasks, fix it without a rebuild and monitor agent traffic; MongoDB reports +25% agent recommendations and +270% agent conversions, and Ora says agents burn up to 45x more tokens on human-designed sites. Co-founded by Tavily's Assaf Elovic and Shopify's former agentic-commerce head (MCP Apps co-creator).",
       "tag": "yes",
-      "how": "Brand 9 Signs: the Canva connector is already installed, so test Craft for sign mockups and social graphics against Higgsfield on cost and print legibility before adding anything new; Brush's MCP exposure is not stated. PRAGMA: a design vendor offering its own models over MCP is a pattern to show clients.",
-      "url": "https://latent.space/p/canva/"
+      "how": "Brand 9 Signs: run brand9signs.com/shop/ through Ora's free readiness score as a baseline for the ChatGPT-shopping and AI-shelf work and track it weekly. PRAGMA: 'agent-readiness audit' is a sellable operator service, and the scored before/after is the proof.",
+      "url": "https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents/"
     },
     {
       "n": 3,
-      "title": "Amazon Ads MCP Server adds optional support for the stateless MCP spec version 2026-07-28 on Dec 8",
-      "summary": "The new version drops the handshake and session-ID header so each request stands alone, and adds Mcp-Method/Mcp-Name headers and a server/discover call; existing clients are not upgraded and older versions keep working with no announced end date.",
+      "title": "Salesforce + OpenAI launch ChatGPTforce (Dec 2): Salesforce's new MCP server powers the Salesforce-in-ChatGPT plugin, MuleSoft MCP Bridge turns existing APIs into MCP, and OpenAI 'dots' agents work between chats",
+      "summary": "Pipeline review, meeting prep, record updates by voice, quotes routed for approval, ad campaigns from CRM data and Tableau publishing are available now in ChatGPT; voice in Slackbot comes early 2027; no pricing given.",
       "tag": "maybe",
-      "how": "The Construct: no action now; when building our own MCP servers (B9 partner orders, shop data), target the stateless version so they scale behind a plain load balancer. Brand 9 Signs: relevant only if Amazon Ads becomes a channel.",
-      "url": "https://ppc.land/ai-agents-linked-to-amazon-ads-get-an-optional-upgrade-on-december-8/"
+      "how": "PRAGMA: the CRM-inside-the-assistant pattern (MCP server + an API-to-MCP bridge + proactive agents) is the reference architecture to pitch clients; the MuleSoft bridge idea maps to wrapping B9's partner/shop APIs as MCP. Brand 9 Signs is not on Salesforce, so no direct action.",
+      "url": "https://www.salesforce.com/news/press-releases/2026/12/02/chatgptforce-announcement/"
     },
     {
       "n": 4,
-      "title": "Cursor publishes its plugin spec: one directory bundles skills (SKILL.md), rules and an mcp.json of MCP servers under a plugin.json manifest",
-      "summary": "Official plugins cover SaaS connectors (MCP-backed) and skill/workflow bundles; the repo also has a .claude-plugin directory beside the Cursor one, though cross-compatibility is not documented.",
+      "title": "Claude Managed Agents enters preview on Amazon Bedrock in 14 regions (no surcharge during preview), and AWS will run Claude in customer data centers via AI Factories",
+      "summary": "Managed Agents on Bedrock bills at Bedrock Claude rates plus AWS resources with IAM access control; the on-prem option names Opus, Sonnet, Haiku and Fable but needs a contracted, thousands-of-GPU site with roughly 9-12 months of setup, so it targets banks, chipmakers and governments.",
       "tag": "maybe",
-      "how": "The Construct: SKILL.md is now shared across vendors, so keep the B9 skill library plain (frontmatter + instructions, no vendor-only hooks) to stay portable. PRAGMA: package operator playbooks once as skills + MCP config and ship to whichever coding tool a client uses.",
-      "url": "https://github.com/cursor/plugins"
-    },
-    {
-      "n": 5,
-      "title": "OpenAI announces GPT-6.2 Cyber with AWS (Dec 1): no release date or benchmarks; GPT-6 Cyber/Sol/Luna via the Daybreak program on Bedrock, up to $25M in AWS credits",
-      "summary": "Access needs Daybreak enrollment in supported AWS regions; JPMorgan, Robinhood and Notion are named users; credits up to $50K per eligible essential-services customer through Mar 31, 2027.",
-      "tag": "no",
-      "how": "Gated to vetted enterprises; note only as a sign that OpenAI and Anthropic (Mythos 5.2 in AWS GovCloud, Nov 30) both route their most capable models through verified-access programs.",
-      "url": "https://cybersecuritynews.com/openai-releases-gpt-6-2-cyber/"
+      "how": "The Construct: Managed Agents on Bedrock is a second home for long-running agents if we ever need AWS billing/IAM; on-prem is not relevant. PRAGMA: useful talking point for regulated clients asking where Claude can run.",
+      "url": "https://pasqualepillitteri.it/en/news/38734/claude-on-premises-aws-ai-factories"
     }
   ],
-  "praxis_lesson": "A CLI update can break a scheduled job without touching its code: a changed flag-parsing rule stops the launch before the agent ever runs. Every auto-updating tool a routine calls needs a pinned version or a weekly check of its changelog against the exact flags our jobs pass.",
+  "praxis_lesson": "Agents now read the web as a second audience, and the cost of a page built only for humans shows up as tokens and failed tasks. Measure agent-readiness of anything we sell through (the B9 shop first) the same way we measure SEO: a baseline score, a weekly re-check, and fixes logged against it.",
   "history": [
+    "2026-12-03",
     "2026-12-02",
     "2026-12-01",
     "2026-11-30",
@@ -58,7 +51,6 @@
     "2026-11-23",
     "2026-11-22",
     "2026-11-21",
-    "2026-11-20",
-    "2026-11-19"
+    "2026-11-20"
   ]
 }
