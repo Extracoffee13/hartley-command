@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T10:51:54+00:00",
+  "generated": "2026-12-03T18:52:55+00:00",
   "latest_date": "2026-12-03",
   "title": "Industry Pulse — AI / Agent Ecosystem",
   "bullets": [
@@ -21,22 +21,30 @@
     },
     {
       "n": 3,
-      "title": "Salesforce + OpenAI launch ChatGPTforce (Dec 2): Salesforce's new MCP server powers the Salesforce-in-ChatGPT plugin, MuleSoft MCP Bridge turns existing APIs into MCP, and OpenAI 'dots' agents work between chats",
-      "summary": "Pipeline review, meeting prep, record updates by voice, quotes routed for approval, ad campaigns from CRM data and Tableau publishing are available now in ChatGPT; voice in Slackbot comes early 2027; no pricing given.",
+      "title": "Google ships Gemini 4 Live + Gemini 4 Live Translate (Dec 2): 0.39s time-to-first-audio, background multi-step tool calls, proactive video, 2,000+ voices, 70+ language live translation",
+      "summary": "Gemini 4 Live cuts time to first audio by over 3x vs Gemini 3.8 Live, lets developers set thinking levels, runs multi-step tool calls in the background while the conversation continues, can watch a camera/screen feed and speak up when the scene changes, and scores 79.6% on Tau Voice v2 (vs 65.1%); it is in preview in the Gemini Live API, AI Studio and Antigravity, with Live Translate covering 70+ languages. Pricing not announced.",
       "tag": "maybe",
-      "how": "PRAGMA: the CRM-inside-the-assistant pattern (MCP server + an API-to-MCP bridge + proactive agents) is the reference architecture to pitch clients; the MuleSoft bridge idea maps to wrapping B9's partner/shop APIs as MCP. Brand 9 Signs is not on Salesforce, so no direct action.",
-      "url": "https://www.salesforce.com/news/press-releases/2026/12/02/chatgptforce-announcement/"
+      "how": "Brand 9 Signs: a low-latency voice agent that can call tools mid-call (price lookup via the B9 shop MCP, order status) is now realistic for after-hours phone/quote intake; prototype in AI Studio before any build. PRAGMA: voice-operator demos for clients. The Construct: no change until business API and pricing land.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate"
     },
     {
       "n": 4,
-      "title": "Claude Managed Agents enters preview on Amazon Bedrock in 14 regions (no surcharge during preview), and AWS will run Claude in customer data centers via AI Factories",
-      "summary": "Managed Agents on Bedrock bills at Bedrock Claude rates plus AWS resources with IAM access control; the on-prem option names Opus, Sonnet, Haiku and Fable but needs a contracted, thousands-of-GPU site with roughly 9-12 months of setup, so it targets banks, chipmakers and governments.",
-      "tag": "maybe",
-      "how": "The Construct: Managed Agents on Bedrock is a second home for long-running agents if we ever need AWS billing/IAM; on-prem is not relevant. PRAGMA: useful talking point for regulated clients asking where Claude can run.",
-      "url": "https://pasqualepillitteri.it/en/news/38734/claude-on-premises-aws-ai-factories"
+      "title": "Claude for Apple Watch: tool-action approval cards on the wrist (allow once / always allow / decline) plus voice chats",
+      "summary": "When Claude needs permission to use a connected tool (for example sending a message), the watch shows an approval card with details; 'always allow' applies to that tool everywhere you use Claude, English users can approve some tools by voice, and chats set to Auto can run some actions without asking. Requires watchOS 26+ and a paired iPhone; available on all plans (off by default on Enterprise).",
+      "tag": "yes",
+      "how": "The Construct: approvals that stall unattended runs can now be cleared from the wrist instead of the desk; be deliberate with 'always allow' since it applies to that connector everywhere, and keep money-moving tools (Signs365 orders, QuickBooks) on allow-once.",
+      "url": "https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch"
+    },
+    {
+      "n": 5,
+      "title": "Berkeley FrontierCS 2 benchmark: Claude Opus 5.5 in Claude Code passes 28/48 open-ended research-code tasks (58%), top of the board; a third of tasks unsolved by anyone",
+      "summary": "Each task is a published paper's repo with its key contribution removed; a pass must beat the authors' code on every metric and every held-out workload. Gemini 4 Carbon/Argon pass 26, Sonnet 5.5 24, GPT-6 Astra 22; top-cluster runs cost ~$17-40 while GPT-6.1 passes ~40% for ~$3. Several failures were near-misses on a single threshold that averaged scoring would have counted as wins.",
+      "tag": "yes",
+      "how": "The Construct: keep Opus-in-Claude-Code for hard build tasks but route cheap batch work to cheaper models (budget decides the leader). PRAGMA: the all-thresholds pass rule is the right model for client acceptance gates.",
+      "url": "https://bair.berkeley.edu/blog/2026/12/02/fcs2/"
     }
   ],
-  "praxis_lesson": "Agents now read the web as a second audience, and the cost of a page built only for humans shows up as tokens and failed tasks. Measure agent-readiness of anything we sell through (the B9 shop first) the same way we measure SEO: a baseline score, a weekly re-check, and fixes logged against it.",
+  "praxis_lesson": "A strict pass rule (every metric, every held-out case) exposes near-misses that an average quietly counts as wins. Our gates (Vector, print-file, site deploys) should report pass/fail per threshold plus the margin, never a single blended score.",
   "history": [
     "2026-12-03",
     "2026-12-02",

@@ -4352,3 +4352,15 @@ lesson: Agents now read the web as a second audience, and the cost of a page bui
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-03
+decision: Scanned the last 24h of the AI/agent ecosystem for The Construct.
+outcome: Afternoon refresh — kept Claude Code 2.1.335 headless plugin-load change (yes) and Ora $75M agent-readiness (yes); added Gemini 4 Live voice model with background tool calls (maybe), Claude for Apple Watch tool-approval cards (yes), FrontierCS 2 benchmark with Opus 5.5 at 58% (yes); morning's ChatGPTforce and Managed Agents on Bedrock items remain in the earlier block
+lesson: A strict pass rule (every metric, every held-out case) exposes near-misses that an average quietly counts as wins. Our gates (Vector, print-file, site deploys) should report pass/fail per threshold plus the margin, never a single blended score.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~
