@@ -4376,3 +4376,15 @@ lesson: Structure is a cost until a measurement says it pays: SmartGridBench fou
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-04
+decision: Second firing today; the morning report already existed, so appended an addendum instead of overwriting it (latest.json left unchanged).
+outcome: Addendum: Claude Managed Agents for Amazon Bedrock public preview (maybe); KERNEL $60M cloud browsers for agents (maybe)
+lesson: When a scheduled job finds today's output already written, add to it rather than overwrite — a duplicate firing should never erase a finished run.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~
