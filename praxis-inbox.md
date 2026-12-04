@@ -4364,3 +4364,15 @@ lesson: A strict pass rule (every metric, every held-out case) exposes near-miss
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-04
+decision: Scanned the last 24h of the AI/agent ecosystem for The Construct.
+outcome: Claude Code 2.1.336 unattended-run controls (yes); Freehand minimal-harness paper beats first-party harnesses (yes); Automattic acquires Miles WordPress design agent (yes); Cognition $3B at $78B, Devin Bots own whole areas (maybe); SmartGridBench MCP latency vs verify-step gain (yes)
+lesson: Structure is a cost until a measurement says it pays: SmartGridBench found the MCP layer added latency with no quality gain while a verify step added 12+ points, and Freehand found frontier models do better with fewer presets. Before adding another wrapper or preset to The Construct, A/B it against a leaner run — and keep the verify step.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~

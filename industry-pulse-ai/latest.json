@@ -1,51 +1,52 @@
 {
-  "generated": "2026-12-03T18:52:55+00:00",
-  "latest_date": "2026-12-03",
+  "generated": "2026-12-04T10:52:32+00:00",
+  "latest_date": "2026-12-04",
   "title": "Industry Pulse — AI / Agent Ecosystem",
   "bullets": [
     {
       "n": 1,
-      "title": "Claude Code 2.1.335 (Dec 3): plugins fetched on a headless first start may not load until the next start; new Interrupt hook; claude mcp add --web; short-lived MCP OAuth tokens no longer refresh every request",
-      "summary": "Today's release changes headless (-p / Agent SDK) first starts so freshly fetched plugins may only load on a later start, fixes claude -p losing a running command's result on SIGTERM, adds an Interrupt hook that reports who stopped a turn, adds claude mcp add --web to register a remote MCP server as a claude.ai connector, and stops local MCP servers in Enterprise-managed orgs when 'Allow local MCP servers' is off unless allowlisted.",
+      "title": "Claude Code 2.1.336 (Dec 3): unattended-run controls — subagent usage-limit wait cap, longer background shell timeouts, a visible 'auto-compaction gave up' line, and Remote Control answers for agent-teammate permission prompts",
+      "summary": "Same-day follow-up to 2.1.335 adds CLAUDE_CODE_RETRY_WATCHDOG_MAX_SUBAGENT_MODEL_LIMIT_WAIT_MS (unattended retry can end a subagent's wait at some usage limits instead of sleeping until reset), BASH_DEFAULT_BACKGROUND_TIMEOUT_MS for Agent SDK/cloud sessions, a transcript line when automatic compaction gives up, answering an in-process teammate's permission prompt from Remote Control, Enterprise Admin Console hooks/status line, and stricter macOS computer-use safety rules (more clicks refused, some apps view-only).",
       "tag": "yes",
-      "how": "The Construct: any launchd/Hermes job that runs claude -p on a fresh machine or clean profile should do one warm-up start (or SDK reload) so plugins/skills are loaded before the real run; wire the Interrupt hook into the runners' logs to tell system kills from human stops; use claude mcp add --web to publish our own remote MCP servers as connectors.",
+      "how": "The Construct: set the watchdog cap and background timeout on the launchd/Hermes claude -p runners so a usage limit or long render no longer stalls a whole night's queue; grep run logs for the new compaction-gave-up line as a failure signal; expect some Mac computer-use steps to start refusing and route those through the browser tools instead.",
       "url": "https://code.claude.com/docs/en/changelog"
     },
     {
       "n": 2,
-      "title": "Ora emerges with $75M (Sequoia, Index, Bessemer; $435M valuation) to make websites usable by AI agents, plus a free agent-readiness score",
-      "summary": "Ora's agents run on a business's site to find where AI agents fail to get information or finish tasks, fix it without a rebuild and monitor agent traffic; MongoDB reports +25% agent recommendations and +270% agent conversions, and Ora says agents burn up to 45x more tokens on human-designed sites. Co-founded by Tavily's Assaf Elovic and Shopify's former agentic-commerce head (MCP Apps co-creator).",
+      "title": "arXiv 2612.02442 'Freehand: The Bitter Lesson Comes to Agent Harnesses' (Microsoft): a shell + self-managed memory + meter beats Claude Code, Codex and Gemini CLI harnesses in 11/11 settings at 49% lower cost",
+      "summary": "Instead of preset workflows, tool suites, timeouts and threshold compaction, Freehand lets frontier models decide; it averages +5.1 points across five domains and three model families at about half the cost, other harnesses ran 17–62% longer — but with lower-tier models the first-party harnesses won. Released MIT (alpha) on GitHub.",
       "tag": "yes",
-      "how": "Brand 9 Signs: run brand9signs.com/shop/ through Ora's free readiness score as a baseline for the ChatGPT-shopping and AI-shelf work and track it weekly. PRAGMA: 'agent-readiness audit' is a sellable operator service, and the scored before/after is the proof.",
-      "url": "https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents/"
+      "how": "The Construct/PRAGMA: audit our runners for rigid presets (fixed tool lists, hard timeouts, forced step orders) on Opus-class jobs and A/B a leaner prompt; keep the heavy scaffolding only on cheap-model batch work, where the paper shows it still helps.",
+      "url": "https://arxiv.org/abs/2612.02442"
     },
     {
       "n": 3,
-      "title": "Google ships Gemini 4 Live + Gemini 4 Live Translate (Dec 2): 0.39s time-to-first-audio, background multi-step tool calls, proactive video, 2,000+ voices, 70+ language live translation",
-      "summary": "Gemini 4 Live cuts time to first audio by over 3x vs Gemini 3.8 Live, lets developers set thinking levels, runs multi-step tool calls in the background while the conversation continues, can watch a camera/screen feed and speak up when the scene changes, and scores 79.6% on Tau Voice v2 (vs 65.1%); it is in preview in the Gemini Live API, AI Studio and Antigravity, with Live Translate covering 70+ languages. Pricing not announced.",
-      "tag": "maybe",
-      "how": "Brand 9 Signs: a low-latency voice agent that can call tools mid-call (price lookup via the B9 shop MCP, order status) is now realistic for after-hours phone/quote intake; prototype in AI Studio before any build. PRAGMA: voice-operator demos for clients. The Construct: no change until business API and pricing land.",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate"
+      "title": "Automattic acquires Miles, an AI agent that designs and redesigns WordPress sites as editable block themes — and runs alongside Claude Code, Codex or Cursor",
+      "summary": "Miles takes a brief or an existing site, proposes design directions, lets you test in a private sandbox, then moves the chosen design into WordPress with restore points and approval before protected changes go live; founder Andy Peatling rejoins Automattic, paid Miles users get 90 days free plus a year of WordPress.com Business, and a free tier remains.",
+      "tag": "yes",
+      "how": "Brand 9 Signs: brand9signs.com is WordPress — trial Miles' free tier in its sandbox on one landing page as a redesign helper for the Apple-design audit work, never straight to live. PRAGMA: a sandbox + restore point + approval-before-live flow is the pattern to sell for client site agents.",
+      "url": "https://automattic.com/2026/12/02/automattic-acquires-miles/"
     },
     {
       "n": 4,
-      "title": "Claude for Apple Watch: tool-action approval cards on the wrist (allow once / always allow / decline) plus voice chats",
-      "summary": "When Claude needs permission to use a connected tool (for example sending a message), the watch shows an approval card with details; 'always allow' applies to that tool everywhere you use Claude, English users can approve some tools by voice, and chats set to Auto can run some actions without asking. Requires watchOS 26+ and a paired iPhone; available on all plans (off by default on Enterprise).",
-      "tag": "yes",
-      "how": "The Construct: approvals that stall unattended runs can now be cleared from the wrist instead of the desk; be deliberate with 'always allow' since it applies to that connector everywhere, and keep money-moving tools (Signs365 orders, QuickBooks) on allow-once.",
-      "url": "https://support.claude.com/en/articles/18637277-use-claude-for-apple-watch"
+      "title": "Cognition raises $3B+ at a $78B valuation (Dec 3); run-rate passes $1.4B and 'Devin Bots' that own whole software areas are its fastest-growing product",
+      "summary": "Led by Founders Fund, General Catalyst, Lightspeed, Khosla and Avenir, up from $48B in September; daily merged Devin PRs up 95%, about 20% of Devin sessions are now security work, and on Dec 4 Devin sessions became launchable inside AWS Transform modernization jobs.",
+      "tag": "maybe",
+      "how": "PRAGMA: proof that buyers now pay for agents that own an area end to end (not per-task copilots) — pitch operator engagements as 'an agent owns this function' with a named scope. The Construct: no tooling change; our Claude Code stack already covers this.",
+      "url": "https://www.unite.ai/cognition-raises-over-3b-at-78b-valuation-to-scale-ai-agents/"
     },
     {
       "n": 5,
-      "title": "Berkeley FrontierCS 2 benchmark: Claude Opus 5.5 in Claude Code passes 28/48 open-ended research-code tasks (58%), top of the board; a third of tasks unsolved by anyone",
-      "summary": "Each task is a published paper's repo with its key contribution removed; a pass must beat the authors' code on every metric and every held-out workload. Gemini 4 Carbon/Argon pass 26, Sonnet 5.5 24, GPT-6 Astra 22; top-cluster runs cost ~$17-40 while GPT-6.1 passes ~40% for ~$3. Several failures were near-misses on a single threshold that averaged scoring would have counted as wins.",
+      "title": "arXiv 2612.00963 SmartGridBench: routing an industrial agent's tools through MCP added ~44% median latency and lowered its pass rate; a verify step lifted it most",
+      "summary": "On 31 smart-grid maintenance scenarios (Llama-3.1-8B actor), direct tool calls passed 43.2% at 8.5s median vs MCP 36.8% at 12.2s; Plan-Execute over MCP reached 49.0% and Verified Plan-Execute 55.5% (at ~38s). Descriptive results, small model, no significance tests.",
       "tag": "yes",
-      "how": "The Construct: keep Opus-in-Claude-Code for hard build tasks but route cheap batch work to cheaper models (budget decides the leader). PRAGMA: the all-thresholds pass rule is the right model for client acceptance gates.",
-      "url": "https://bair.berkeley.edu/blog/2026/12/02/fcs2/"
+      "how": "The Construct: don't wrap every internal tool in an MCP server by default — keep hot-path tools (B9 pricing, order status) as direct calls where latency matters, and spend the effort on a verify step before agents report done.",
+      "url": "https://arxiv.org/abs/2612.00963"
     }
   ],
-  "praxis_lesson": "A strict pass rule (every metric, every held-out case) exposes near-misses that an average quietly counts as wins. Our gates (Vector, print-file, site deploys) should report pass/fail per threshold plus the margin, never a single blended score.",
+  "praxis_lesson": "Structure is a cost until a measurement says it pays: SmartGridBench found the MCP layer added latency with no quality gain while a verify step added 12+ points, and Freehand found frontier models do better with fewer presets. Before adding another wrapper or preset to The Construct, A/B it against a leaner run — and keep the verify step.",
   "history": [
+    "2026-12-04",
     "2026-12-03",
     "2026-12-02",
     "2026-12-01",
@@ -58,7 +59,6 @@
     "2026-11-24",
     "2026-11-23",
     "2026-11-22",
-    "2026-11-21",
-    "2026-11-20"
+    "2026-11-21"
   ]
 }
