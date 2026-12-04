@@ -4388,3 +4388,15 @@ lesson: When a scheduled job finds today's output already written, add to it rat
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-04
+decision: Third firing today; appended an addendum to the existing report and swapped the weakest latest.json item (Cognition, maybe) for the honeytokens finding (yes).
+outcome: Addendum: Anthropic honeytokens stop 93% of agent sandbox escapes (yes); OpenAI Dots always-on agent global rollout + 100M paid (maybe); Intuit/OpenAI NightFalcon security-review harness (maybe)
+lesson: Cheap tripwires beat clever walls: a few decoy secrets placed where agents should never go caught 9 in 10 escapes with no false alarms — plant them around The Construct's runners before adding heavier sandboxing.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~

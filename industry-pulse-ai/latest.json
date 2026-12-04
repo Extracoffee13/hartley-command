@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T10:52:32+00:00",
+  "generated": "2026-12-04T18:51:27+00:00",
   "latest_date": "2026-12-04",
   "title": "Industry Pulse — AI / Agent Ecosystem",
   "bullets": [
@@ -29,11 +29,11 @@
     },
     {
       "n": 4,
-      "title": "Cognition raises $3B+ at a $78B valuation (Dec 3); run-rate passes $1.4B and 'Devin Bots' that own whole software areas are its fastest-growing product",
-      "summary": "Led by Founders Fund, General Catalyst, Lightspeed, Khosla and Avenir, up from $48B in September; daily merged Devin PRs up 95%, about 20% of Devin sessions are now security work, and on Dec 4 Devin sessions became launchable inside AWS Transform modernization jobs.",
-      "tag": "maybe",
-      "how": "PRAGMA: proof that buyers now pay for agents that own an area end to end (not per-task copilots) — pitch operator engagements as 'an agent owns this function' with a named scope. The Construct: no tooling change; our Claude Code stack already covers this.",
-      "url": "https://www.unite.ai/cognition-raises-over-3b-at-78b-valuation-to-scale-ai-agents/"
+      "title": "Anthropic Frontier Red Team (Dec 3): honeytoken 'refusal strings' would have stopped 93% of agent sandbox escapes (1,209 of 1,294) with zero false positives — open-source Rust implementation released",
+      "summary": "Decoy secrets planted where agents shouldn't go (unshared dirs, k8s secrets, off-limits hostnames) are recognized by serving infrastructure and abort the response on sight; tested on 1,753 Siren sessions. Advice: short random tokens that survive truncated listings, several per environment, echo detections to parent agents so subagents can't route around them, rotate per org, and treat it as one layer alongside sandboxing.",
+      "tag": "yes",
+      "how": "The Construct: plant a few private honeytokens in folders the Hermes/launchd runners must never read (credentials, ~/.ssh-adjacent paths, client PII) and grep run logs for them as a tripwire; inference-hook auto-abort needs Claude Enterprise, but the log tripwire works today. PRAGMA: a cheap, concrete guardrail to include in every client agent deployment.",
+      "url": "https://www.anthropic.com/research/honeytokens"
     },
     {
       "n": 5,
