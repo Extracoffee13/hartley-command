@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T10:51:44+00:00",
+  "generated": "2026-12-05T14:52:10+00:00",
   "latest_date": "2026-12-05",
   "title": "Industry Pulse — AI / Agent Ecosystem",
   "bullets": [
@@ -13,6 +13,14 @@
     },
     {
       "n": 2,
+      "title": "Claude Code 2.1.337 (Dec 4): headless claude -p and SDK runs now FAIL (exit 1, is_error: true) when auto mode could not check an action",
+      "summary": "Previously such runs carried on; set CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1 to opt out. The same release adds 'Run in background' for running skills in cloud/Remote Control sessions, a built_in flag on MCP server details passed to hooks, /plugin install from a git address, and a ∷ prefix on warnings and errors.",
+      "tag": "yes",
+      "how": "The Construct: the launchd/Hermes claude -p runners may start exiting 1 on steps that used to slip through — check tonight's run logs for is_error: true, decide per job whether to fix the permission rule or opt out, and treat the ∷ prefix as a grep-able error marker.",
+      "url": "https://code.claude.com/docs/en/changelog"
+    },
+    {
+      "n": 3,
       "title": "arXiv 2612.02524 'Safe Continuation in LLM Agents': when a tool call times out, the fix belongs in the runtime and tool contract, not the prompt",
       "summary": "Resumable invocation and durable state each fully recovered their matched failures; effect-aware tool interfaces cut duplicate effects by 0.569 and unsafe commits by 0.500; postcondition checks cut false 'done' claims by 0.278; selective tool discovery trimmed ~4,000 tokens of tool context without losing recall.",
       "tag": "yes",
@@ -20,7 +28,7 @@
       "url": "https://arxiv.org/abs/2612.02524"
     },
     {
-      "n": 3,
+      "n": 4,
       "title": "arXiv 2612.05236 Risk-aware agents: dropping evidence-freshness checks cost 18.1 points of accuracy; stale evidence is the weakest spot",
       "summary": "Across five open-weight models and five simulated tool domains, the best model (32B) reached 95.1% paired accuracy at ~1.2 calls per episode, but only 58.3% on stale-evidence cases; a checklist method helped some models and made small 3B/7B models take more unsafe actions. Single author, self-set labels.",
       "tag": "yes",
@@ -28,23 +36,15 @@
       "url": "https://arxiv.org/abs/2612.05236"
     },
     {
-      "n": 4,
+      "n": 5,
       "title": "Salesforce + OpenAI 'ChatGPTforce' (Dec 2): a new Salesforce MCP server in ChatGPT, and a MuleSoft MCP Bridge that turns existing APIs into governed MCP connections",
       "summary": "Users can review pipeline, prep meetings, build campaigns and update records (incl. by voice) inside ChatGPT with Salesforce permissions intact; OpenAI's proactive 'dots' agents can monitor accounts from Slack; the MuleSoft bridge lets IT control which systems and actions agents get.",
       "tag": "maybe",
       "how": "PRAGMA: 'wrap your existing APIs as governed MCP, then let agents work inside the chat tool staff already use' is the enterprise pattern clients will now ask for — package it for mid-size firms that can't afford MuleSoft. Not needed for Brand 9 today.",
       "url": "https://www.salesforce.com/news/press-releases/2026/12/02/chatgptforce-announcement/"
-    },
-    {
-      "n": 5,
-      "title": "DeepMind agent swarm claims a proof of a 1984 Cohen-Lenstra prediction (Dec 3) — not yet peer reviewed",
-      "summary": "Two preprints (260+ pages) credit a multi-agent harness running an internal Gemini model; DeepMind says the main theorems were formalized in Lean 4, but the Lean code isn't published. It follows US agencies' Dec 2 push to speed post-quantum migration after AI-driven math results.",
-      "tag": "maybe",
-      "how": "The Construct: the takeaway is the harness shape — many agents proposing, others checking, a machine verifier gating acceptance; mirror it on a small scale with a separate checker agent before high-stakes outputs ship.",
-      "url": "https://github.com/google-deepmind/superhuman"
     }
   ],
-  "praxis_lesson": "Safety lives in the plumbing, not the prompt: idempotent tools, fresh evidence and a postcondition check each fixed failures that prompting and checklists didn't. Before adding instructions to a Construct agent, ask whether the tool or runtime should make the mistake impossible.",
+  "praxis_lesson": "Safety lives in the plumbing, not the prompt: idempotent tools, fresh evidence and a postcondition check each fixed failures that prompting and checklists didn't. Before adding instructions to a Construct agent, ask whether the tool or runtime should make the mistake impossible. Corollary (Dec 4 Claude Code 2.1.337): when a runtime starts failing loudly instead of carrying on, wire that new error into the run log and alerts before the next unattended night.",
   "history": [
     "2026-12-05",
     "2026-12-04",

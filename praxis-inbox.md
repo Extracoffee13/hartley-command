@@ -4412,3 +4412,15 @@ lesson: Safety lives in the plumbing, not the prompt: idempotent tools, fresh ev
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-05
+decision: Second firing today; appended an addendum to the existing report and swapped the weakest latest.json item (DeepMind swarm, maybe) for Claude Code 2.1.337 (yes).
+outcome: Addendum: Claude Code 2.1.337 makes claude -p exit 1 on unchecked auto-mode actions (yes); Qwen4-35B-A3B cheap Apache-2.0 open model (maybe); AISI GPT-6.2 Astra cyber range 12/12 + NCSC patch-within-hours warning (yes)
+lesson: A safety default flipping from 'carry on' to 'stop and report' is good news only if someone reads the report: when a runtime starts failing loudly, wire its new error into the run log and alert before the next unattended night, or a stricter tool just becomes silent stalls.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~
