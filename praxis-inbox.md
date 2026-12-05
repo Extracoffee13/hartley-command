@@ -4424,3 +4424,15 @@ lesson: A safety default flipping from 'carry on' to 'stop and report' is good n
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-05
+decision: Third firing today; appended a third-scan addendum and swapped the ChatGPTforce item (maybe) in latest.json for Claude Code 'claude mcp add --web' (yes).
+outcome: Addendum: claude mcp add --web + 2.1.336 MCP startup-delay fix (yes); Cognition $3B+ at $78B, $1.4B run rate (maybe); F5 to buy Zenity ~$700M + Akamai Agent Security (yes)
+lesson: Money is now flowing to controlling agents as fast as to building them; keep one canonical registry of every Construct agent, the MCP servers it can reach and the credentials it holds — the same list you would sell a PRAGMA client.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~

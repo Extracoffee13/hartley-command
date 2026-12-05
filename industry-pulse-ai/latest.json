@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05T14:52:10+00:00",
+  "generated": "2026-12-05T18:51:38+00:00",
   "latest_date": "2026-12-05",
   "title": "Industry Pulse — AI / Agent Ecosystem",
   "bullets": [
@@ -37,14 +37,14 @@
     },
     {
       "n": 5,
-      "title": "Salesforce + OpenAI 'ChatGPTforce' (Dec 2): a new Salesforce MCP server in ChatGPT, and a MuleSoft MCP Bridge that turns existing APIs into governed MCP connections",
-      "summary": "Users can review pipeline, prep meetings, build campaigns and update records (incl. by voice) inside ChatGPT with Salesforce permissions intact; OpenAI's proactive 'dots' agents can monitor accounts from Slack; the MuleSoft bridge lets IT control which systems and actions agents get.",
-      "tag": "maybe",
-      "how": "PRAGMA: 'wrap your existing APIs as governed MCP, then let agents work inside the chat tool staff already use' is the enterprise pattern clients will now ask for — package it for mid-size firms that can't afford MuleSoft. Not needed for Brand 9 today.",
-      "url": "https://www.salesforce.com/news/press-releases/2026/12/02/chatgptforce-announcement/"
+      "title": "Claude Code 2.1.335: `claude mcp add --web` registers a remote MCP server as a claude.ai connector from the terminal; 2.1.336 fixes up-to-25s MCP tool delays",
+      "summary": "One command puts a remote MCP server into the account's claude.ai connectors (paid plans), so the same server appears in claude.ai, cloud sessions and Claude Code; 2.1.336 fixes HTTP MCP tools taking up to 25s to appear, and 2.1.337 fixes MCP-served skills vanishing when the server rate-limits at startup.",
+      "tag": "yes",
+      "how": "The Construct: register the internal remote MCP servers once with --web so scheduled cloud runs and chat get the same tools as the Mac; update runners before blaming a server for slow or missing tools at startup.",
+      "url": "https://code.claude.com/docs/en/changelog"
     }
   ],
-  "praxis_lesson": "Safety lives in the plumbing, not the prompt: idempotent tools, fresh evidence and a postcondition check each fixed failures that prompting and checklists didn't. Before adding instructions to a Construct agent, ask whether the tool or runtime should make the mistake impossible. Corollary (Dec 4 Claude Code 2.1.337): when a runtime starts failing loudly instead of carrying on, wire that new error into the run log and alerts before the next unattended night.",
+  "praxis_lesson": "Safety lives in the plumbing, not the prompt: idempotent tools, fresh evidence and a postcondition check each fixed failures that prompting and checklists didn't. Before adding instructions to a Construct agent, ask whether the tool or runtime should make the mistake impossible. Corollary (Dec 4 Claude Code 2.1.337): when a runtime starts failing loudly instead of carrying on, wire that new error into the run log and alerts before the next unattended night. Corollary (third scan): money now flows to controlling agents as fast as to building them (F5/Zenity ~$700M, Akamai Agent Security, beside Cognition's $78B) — keep one canonical registry of every Construct agent, its MCP servers and credentials.",
   "history": [
     "2026-12-05",
     "2026-12-04",
