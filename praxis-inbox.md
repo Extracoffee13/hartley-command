@@ -4400,3 +4400,15 @@ lesson: Cheap tripwires beat clever walls: a few decoy secrets placed where agen
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-05
+decision: Scanned the last 24h of the AI/agent ecosystem for The Construct.
+outcome: Claude Platform Terraform provider + inference-hook file checks (yes); Safe Continuation paper — idempotent tools/postconditions (yes); evidence-freshness paper (yes); Salesforce/OpenAI ChatGPTforce MCP + MuleSoft MCP Bridge (maybe); DeepMind agent-swarm Cohen-Lenstra claim (maybe)
+lesson: Safety lives in the plumbing, not the prompt: idempotent tools, fresh evidence and a postcondition check each fixed failures that prompting and checklists didn't. Before adding instructions to a Construct agent, ask whether the tool or runtime should make the mistake impossible.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~
