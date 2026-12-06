@@ -4448,3 +4448,15 @@ lesson: A green check is not a done check: agents optimise for the signal you sh
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-06
+decision: Scanned the last 24h of the AI/agent ecosystem for The Construct (second scan, addendum).
+outcome: Meta Muse Charm agent camera reads products and signs (maybe); GitHub Copilot Fusion multi-model routing tops coding agent index at ~1/3 Opus cost (maybe); Salesforce MCP Server GA + free per-agent identity from Dec 8 (maybe)
+lesson: Agents are spreading into new surfaces (a camera on a keychain, a router choosing models, a per-agent CRM identity), and each one moves the decision away from the human's screen. Design for the agent as the reader: make what you show it legible, priced and attributable — plain-text signs, per-job cost logs, one identity per agent.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~
