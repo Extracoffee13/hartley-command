@@ -4460,3 +4460,15 @@ lesson: Agents are spreading into new surfaces (a camera on a keychain, a router
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-06
+decision: Scanned the last 24h of the AI/agent ecosystem for The Construct (third scan, addendum); swapped Meta Muse Charm (maybe) in latest.json for Instagram AI-image labels (yes).
+outcome: Meta throttles unlabeled photoreal AI images on Instagram (yes); Claude Inference hooks file-upload checks beta (maybe)
+lesson: Platforms are now enforcing provenance on what agents produce, and one unlabeled post can cost a whole account its reach. Put the label check inside the publishing gate, where the agent cannot skip it, rather than trusting each post to remember.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~
