@@ -4496,3 +4496,15 @@ lesson: The protocol under our agents is shifting from long sessions to stateles
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-07
+decision: Scanned the last 24h of the AI/agent ecosystem for The Construct (third scan, 14:05 ET addendum); latest.json now leads with the Pipedream breach and adds CodeV.
+outcome: Pipedream breach takes its integration platform offline, end users' static API keys stolen, Perplexity connectors disabled (yes); Anything vibe-coding builder shuts down Jan 4 (maybe); arXiv CodeV proxy-then-render video agents (maybe)
+lesson: A connector hub is a single key ring: when Pipedream was breached, every static key parked there became the attacker's, and the only defence was how fast each owner could rotate. Keep The Construct's credentials first-party and OAuth-scoped where possible, record where every static key lives, and make 'rotate in under an hour' a tested drill.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~
