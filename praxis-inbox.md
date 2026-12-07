@@ -4472,3 +4472,15 @@ lesson: Platforms are now enforcing provenance on what agents produce, and one u
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-07
+decision: Scanned the last 24h of the AI/agent ecosystem for The Construct.
+outcome: signageOS MCP server for digital-signage fleets (yes); Claude Code 2.1.337 background skill runs + git plugin install (yes); F5 buys agent-security startup Zenity ~$700M (maybe); year-end model race rumors incl. Claude 5.6 2M context (maybe, unconfirmed)
+lesson: Agent tools now carry the approval step inside the tool itself: signageOS lets an agent see every screen freely but reboot only after a human says yes. Build The Construct's write tools the same way — reading is free, changing the world needs a named approval — so autonomy grows without growing risk.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~
