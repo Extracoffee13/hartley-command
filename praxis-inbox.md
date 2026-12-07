@@ -4484,3 +4484,15 @@ lesson: Agent tools now carry the approval step inside the tool itself: signageO
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-07
+decision: Scanned the last 24h of the AI/agent ecosystem for The Construct (second scan, addendum); added Amazon Ads MCP stateless upgrade (maybe) as item 5 in latest.json.
+outcome: Amazon Ads MCP supports stateless MCP 2026-07-28 from Dec 8, opt-in (maybe); AWS runs Claude on-prem via AI Factories + Claude Managed Agents on Bedrock preview (maybe); Cognition raises $3B+ at $78B (no)
+lesson: The protocol under our agents is shifting from long sessions to stateless calls, and the platforms are making the switch opt-in rather than forced. Upgrade on our schedule, not theirs: pin each MCP client's protocol version in one config, test the new version on one agent first, and only then roll it out.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~
