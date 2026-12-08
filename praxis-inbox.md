@@ -4532,3 +4532,15 @@ lesson: Agent spend is now governed per run, not per invoice: AWS's kit stops an
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-08
+decision: Scanned the last 24h of the AI/agent ecosystem for The Construct (third scan, 13:50 ET addendum); latest.json now leads with Formal and keeps AWS Agent Tokenomics.
+outcome: Formal $35M network-layer agent access control (yes); Concept $18M proactive 'Operator' agent (maybe); Lambent occupancy/real-estate MCP server (maybe); Salesforce free agent identity + scoped access from Dec 8 (maybe)
+lesson: Agent governance is moving out of the prompt and into identity and the network: Formal polices the agent's own traffic, Salesforce gives every agent its own registered identity and scope. Give each Construct scheduled task its own allowlist of hosts and actions, logged per run, instead of letting it inherit Bobby's full sessions.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~
