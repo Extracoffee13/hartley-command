@@ -1,10 +1,18 @@
 {
-  "generated": "2026-12-08T10:52:10+00:00",
+  "generated": "2026-12-08T14:51:34+00:00",
   "latest_date": "2026-12-08",
   "title": "Industry Pulse — AI / Agent Ecosystem",
   "bullets": [
     {
       "n": 1,
+      "title": "AWS open-sources an Agent Tokenomics Framework: per-agent budgets, cost attribution and switchable savings patterns (Dec 7)",
+      "summary": "Apache 2.0 reference kit for Bedrock AgentCore (awslabs/agent-tokenomics-framework): per-user daily/monthly quotas, per-agent and per-session budget ceilings that stop a run cleanly, spend tagged by user/session/agent, toggleable prompt-cache placement, context trimming and model routing by step complexity, plus an A/B harness that compares tokens and cost per session.",
+      "tag": "yes",
+      "how": "The Construct: copy the pattern, not the AWS stack — tag every scheduled task and agent run with a cost line, give each a per-run ceiling that stops it cleanly, and A/B one change (e.g. cheaper model for fill-in steps) before rolling it out. PRAGMA: a ready 'agent cost control' checklist for operator clients.",
+      "url": "https://aws.amazon.com/blogs/opensource/introducing-agent-tokenomics-framework-govern-and-optimize-agentic-ai-costs-on-amazon-bedrock-agentcore/"
+    },
+    {
+      "n": 2,
       "title": "arXiv 2612.01715: giving agents a skill isn't the same as them using it — only 43.4% of runs even read the SKILL.md",
       "summary": "Across 87 tasks and four model families, adding skills lifted pass rate from 32.2% to 42.0%, but only 43.4% of with-skill runs read SKILL.md and 9.2% ran the bundled code; a plain instruction to read the skill added 18.4 points over the package alone, and only Claude showed a statistically clear gain.",
       "tag": "yes",
@@ -12,7 +20,7 @@
       "url": "https://arxiv.org/abs/2612.01715"
     },
     {
-      "n": 2,
+      "n": 3,
       "title": "arXiv 2612.07398 SkillRSI: compile repeated tasks into reusable 'prefabs' instead of re-planning skills every run",
       "summary": "Successful skill-guided runs are compiled into one fill-in-the-slots prefab per task type; it beat existing methods on ALFWorld, ScienceWorld, WebShop and MedCalc-Bench with fewer steps, improves itself by recompiling without retraining, and prefabs from a strong model transfer to smaller ones.",
       "tag": "yes",
@@ -20,31 +28,23 @@
       "url": "https://arxiv.org/abs/2612.07398"
     },
     {
-      "n": 3,
-      "title": "ElevenLabs Flows adds video editing: multitrack timeline, a Flows Agent that builds the edit from a description, and Voice Design",
-      "summary": "Published Dec 7: a Studio node puts a multi-track timeline on the Flows canvas (trim, arrange, export), the Flows Agent assembles and edits the timeline in one pass from instructions, and Voice Design creates a reusable character voice from a text prompt or image; MCP/API access for these features isn't stated.",
-      "tag": "maybe",
-      "how": "Brand 9 Signs: test for short product and install videos with one consistent brand voice; keep it a manual tool until an API or MCP route exists, since our social flywheel needs agent-callable steps.",
-      "url": "https://elevenlabs.io/blog/whats-new-in-flows"
-    },
-    {
       "n": 4,
-      "title": "Anthropic and OpenAI jointly disclose weaknesses their unreleased models found in some internet cryptography (Dec 5)",
-      "summary": "Both labs independently found weaknesses in the maths under 'some of the cryptography that protects the internet' (algorithms not named); NIST's post-quantum standards are not affected, there is no immediate public threat, and both are moving their own systems to post-quantum cryptography by H1 2027.",
+      "title": "Cursor makes Cloud Agents multiplayer in Slack, Teams, Linear, GitHub and Jira — team service accounts, in-thread approvals (Dec 7)",
+      "summary": "Teammates can steer a running agent in its thread, the agent posts live status and asks the right person for approval in-thread; agents now run under a team-owned account so the creator's personal secrets, files and skills are no longer loaded, and the person steering supplies auth and is billed.",
       "tag": "maybe",
-      "how": "PRAGMA: frame for operator clients — AI is now finding security flaws faster than vendors patch, so keep a list of what holds keys and certificates and track vendors' post-quantum plans. The Construct: no action today beyond watching for named algorithms and vendor advisories.",
-      "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+      "how": "The Construct: the same split we need — agents run under a shared service identity, never Bobby's personal keys, and approvals land in the thread where the work is. If we move coding agents to Cursor, move any personal-skill workflows to team-level config first.",
+      "url": "https://cursor.com/changelog/multiplayer-slack"
     },
     {
       "n": 5,
-      "title": "Cohere releases Transcribe 2 and a Nano model — open-source (Apache 2.0) speech recognition in 14 languages",
-      "summary": "Released Dec 7; Cohere reports a 4.39% word error rate across seven English test sets for Transcribe 2, with a smaller Nano version for lighter hardware.",
+      "title": "viktor.com raises $100M Series B at $2B (DST Global) and launches Viktor Jobs — whole outcomes run over weeks (Dec 7)",
+      "summary": "The 'AI employee' that lives in team chat now takes an entire outcome (e.g. sell out a launch event), plans it, does the work and pulls in teammates over days or weeks, asking for approval before irreversible steps such as spending money or sending anything outside the company.",
       "tag": "maybe",
-      "how": "The Construct / Brand 9 Signs: a free, self-hostable option to transcribe customer calls and voicemails into order notes on the Mac, with no per-minute fees or audio leaving the machine — worth a test against current transcription.",
-      "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/"
+      "how": "PRAGMA: the market is pricing outcome-level agents with approval gates at $2B — position our operator offer as 'outcomes with named approvals', not task bots. The Construct: no change; our scheduled tasks already follow read-free / approve-to-change.",
+      "url": "https://thenextweb.com/news/viktor-ai-employee-100m-series-b-2b-valuation-dst-global"
     }
   ],
-  "praxis_lesson": "Installing a skill isn't the same as an agent using it: in the new audit fewer than half of runs even opened the SKILL.md, and one plain 'read this skill first' line added 18 points. Make every Construct task prompt name the skills it must load, and measure which skills each run actually opened.",
+  "praxis_lesson": "Agent spend is now governed per run, not per invoice: AWS's kit stops any agent that hits its own budget and tags every token to a user, session and agent. Give each Construct scheduled task a cost line and a ceiling, and test one savings change against a baseline before rolling it out.",
   "history": [
     "2026-12-08",
     "2026-12-07",

@@ -4520,3 +4520,15 @@ lesson: Installing a skill isn't the same as an agent using it: in the new audit
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-08
+decision: Scanned the last 24h of the AI/agent ecosystem for The Construct (second scan, 09:50 ET addendum); latest.json now leads with AWS Agent Tokenomics and adds Cursor and Viktor.
+outcome: AWS open-source Agent Tokenomics Framework, per-agent budgets and cost attribution (yes); Cursor multiplayer Cloud Agents with team service accounts (maybe); viktor.com $100M at $2B + Viktor Jobs (maybe)
+lesson: Agent spend is now governed per run, not per invoice: AWS's kit stops any agent that hits its own budget and tags every token to a user, session and agent. Give each Construct scheduled task a cost line and a ceiling, and test one savings change against a baseline before rolling it out.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~
