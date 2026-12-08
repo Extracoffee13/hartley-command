@@ -1,51 +1,52 @@
 {
-  "generated": "2026-12-07T19:04:34+00:00",
-  "latest_date": "2026-12-07",
+  "generated": "2026-12-08T10:52:10+00:00",
+  "latest_date": "2026-12-08",
   "title": "Industry Pulse — AI / Agent Ecosystem",
   "bullets": [
     {
       "n": 1,
-      "title": "Pipedream takes its whole integration platform offline after a breach exposed end users' static API keys; Perplexity disables its Pipedream connectors",
-      "summary": "An attacker used a Workspace Invitation flaw (Dec 3) to join some customer workspaces, pull static API keys and call third-party systems as end users; Pipedream shut down APIs, Connect, workflows and integrations on Dec 4 with no restore date. Perplexity says some customers' Slack keys were reached, no sign OAuth tokens were hit, and static keys should be rotated now.",
+      "title": "arXiv 2612.01715: giving agents a skill isn't the same as them using it — only 43.4% of runs even read the SKILL.md",
+      "summary": "Across 87 tasks and four model families, adding skills lifted pass rate from 32.2% to 42.0%, but only 43.4% of with-skill runs read SKILL.md and 9.2% ran the bundled code; a plain instruction to read the skill added 18.4 points over the package alone, and only Claude showed a statistically clear gain.",
       "tag": "yes",
-      "how": "The Construct: our Hermes email-to-estimate-invoice skill allows a 'Pipedream-hosted Gmail/Outlook MCP' — confirm no agent routes through Pipedream, rotate any key that ever sat there, and prefer first-party OAuth connectors over static keys in third-party hubs. PRAGMA: a live case for the client agent-control sheet (which hub holds which key, who can revoke it within an hour).",
-      "url": "https://ai.info/news/pipedream-offline-api-key-breach"
+      "how": "The Construct: our skill library is only worth what agents actually load — put an explicit 'read skill X first' line in each scheduled-task prompt and agent brief, and log which skills each run opened so the registry tracks use, not just installs. PRAGMA: a ready talking point for clients buying 'skills' as a feature.",
+      "url": "https://arxiv.org/abs/2612.01715"
     },
     {
       "n": 2,
-      "title": "signageOS ships an MCP server (beta): Claude, ChatGPT, Claude Code and Cursor can now see and run digital-signage fleets",
-      "summary": "Agents can list offline displays with location, temperature, storage and Wi-Fi, pull live screenshots of any screen, reboot players and push firmware only after a human approves, and coding agents can build and publish new signage app versions; beta for existing customers, 30-day free trial for everyone else.",
+      "title": "arXiv 2612.07398 SkillRSI: compile repeated tasks into reusable 'prefabs' instead of re-planning skills every run",
+      "summary": "Successful skill-guided runs are compiled into one fill-in-the-slots prefab per task type; it beat existing methods on ALFWorld, ScienceWorld, WebShop and MedCalc-Bench with fewer steps, improves itself by recompiling without retraining, and prefabs from a strong model transfer to smaller ones.",
       "tag": "yes",
-      "how": "Brand 9 Signs: the first real signage-industry MCP layer — test it on the trial as the basis for a 'managed digital sign' offer (Construct agent watches client screens, screenshots them into a weekly report, flags offline players), and note its approve-before-reboot pattern for our own write tools.",
-      "url": "https://invidis.com/news/2026/12/device-management-signageos-puts-displays-in-the-chat-window/"
+      "how": "The Construct: our daily jobs (Pulse scan, Signs365 order runs, B9 social posts) are the same task type every time — save the winning run as a fixed recipe with slots and let cheaper models fill it, re-compiling only when a run fails.",
+      "url": "https://arxiv.org/abs/2612.07398"
     },
     {
       "n": 3,
-      "title": "Claude Code 2.1.337: 'Run in background' for running skills, plugin install from any git address, scheduled-task fixes",
-      "summary": "A running skill can now be sent to the background in Desktop, cloud and Remote Control sessions (frontmatter background:false keeps it in the conversation); /plugin install accepts a git@, https or owner/repo address and loads it immediately; recent releases also fix /loop tasks running twice after a fork and /schedule tasks shifting an hour at daylight-saving changes.",
-      "tag": "yes",
-      "how": "The Construct: mark long skills (render, publish, audit) as background-capable and keep short gate skills background:false; install internal plugins straight from their repos instead of manual copies; recheck any DST-shifted cloud schedules.",
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code/refs/heads/main/CHANGELOG.md"
+      "title": "ElevenLabs Flows adds video editing: multitrack timeline, a Flows Agent that builds the edit from a description, and Voice Design",
+      "summary": "Published Dec 7: a Studio node puts a multi-track timeline on the Flows canvas (trim, arrange, export), the Flows Agent assembles and edits the timeline in one pass from instructions, and Voice Design creates a reusable character voice from a text prompt or image; MCP/API access for these features isn't stated.",
+      "tag": "maybe",
+      "how": "Brand 9 Signs: test for short product and install videos with one consistent brand voice; keep it a manual tool until an API or MCP route exists, since our social flywheel needs agent-callable steps.",
+      "url": "https://elevenlabs.io/blog/whats-new-in-flows"
     },
     {
       "n": 4,
-      "title": "Amazon Ads MCP Server supports the new stateless MCP spec (2026-07-28) from Dec 8 — opt-in, nothing breaks",
-      "summary": "From Dec 8 clients can request MCP 2026-07-28, a stateless request/response core; endpoints, tools, auth and access controls are unchanged, existing connections keep working and no retirement date for older versions is set.",
+      "title": "Anthropic and OpenAI jointly disclose weaknesses their unreleased models found in some internet cryptography (Dec 5)",
+      "summary": "Both labs independently found weaknesses in the maths under 'some of the cryptography that protects the internet' (algorithms not named); NIST's post-quantum standards are not affected, there is no immediate public threat, and both are moving their own systems to post-quantum cryptography by H1 2027.",
       "tag": "maybe",
-      "how": "Brand 9 Signs / The Construct: no action now; when the ad-ops agent's SDK supports 2026-07-28, upgrade so retries and parallel calls stop depending on session state — pin the protocol version in one config and test on one agent first.",
-      "url": "https://martech.news/p/amazon-ads-mcp-protocol-update-december-2026"
+      "how": "PRAGMA: frame for operator clients — AI is now finding security flaws faster than vendors patch, so keep a list of what holds keys and certificates and track vendors' post-quantum plans. The Construct: no action today beyond watching for named algorithms and vendor advisories.",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography"
     },
     {
       "n": 5,
-      "title": "arXiv 2612.07890 'CodeV': plan the shot, write it as Three.js code, verify the cheap proxy, then render the video",
-      "summary": "Planning and coding agents build a Three.js proxy scene with exact camera and timing, a verifier loops fixes, then a fine-tuned model renders; 0.791 vs 0.778 for Seedance 2.5 on CodeVid-Bench at $4.5 vs $11.4 and 29 vs 92 minutes per video (scores judged by a model, not humans).",
+      "title": "Cohere releases Transcribe 2 and a Nano model — open-source (Apache 2.0) speech recognition in 14 languages",
+      "summary": "Released Dec 7; Cohere reports a 4.39% word error rate across seven English test sets for Transcribe 2, with a smaller Nano version for lighter hardware.",
       "tag": "maybe",
-      "how": "Brand 9 Signs / The Construct: lock layout, camera and timing for sign animations and product videos in a cheap deterministic proxy, verify it, then spend render credits once instead of re-rolling paid generations.",
-      "url": "https://arxiv.org/abs/2612.07890"
+      "how": "The Construct / Brand 9 Signs: a free, self-hostable option to transcribe customer calls and voicemails into order notes on the Mac, with no per-minute fees or audio leaving the machine — worth a test against current transcription.",
+      "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/"
     }
   ],
-  "praxis_lesson": "A connector hub is a single key ring: when Pipedream was breached, every static key parked there became the attacker's, and the only defence was how fast each owner could rotate. Keep The Construct's credentials first-party and OAuth-scoped where possible, record where every static key lives, and make 'rotate in under an hour' a tested drill.",
+  "praxis_lesson": "Installing a skill isn't the same as an agent using it: in the new audit fewer than half of runs even opened the SKILL.md, and one plain 'read this skill first' line added 18 points. Make every Construct task prompt name the skills it must load, and measure which skills each run actually opened.",
   "history": [
+    "2026-12-08",
     "2026-12-07",
     "2026-12-06",
     "2026-12-05",
@@ -58,7 +59,6 @@
     "2026-11-28",
     "2026-11-27",
     "2026-11-26",
-    "2026-11-25",
-    "2026-11-24"
+    "2026-11-25"
   ]
 }

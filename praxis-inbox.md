@@ -4508,3 +4508,15 @@ lesson: A connector hub is a single key ring: when Pipedream was breached, every
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-08
+decision: Scanned the last 24h of the AI/agent ecosystem for The Construct.
+outcome: arXiv skill-uptake audit, only 43.4% of runs read SKILL.md (yes); arXiv SkillRSI compile repeated tasks into prefabs (yes); ElevenLabs Flows video editing + agent (maybe); Anthropic/OpenAI joint cryptography disclosure (maybe); Cohere Transcribe 2 open-source ASR (maybe)
+lesson: Installing a skill isn't the same as an agent using it: in the new audit fewer than half of runs even opened the SKILL.md, and one plain 'read this skill first' line added 18 points. Make every Construct task prompt name the skills it must load, and measure which skills each run actually opened.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~
