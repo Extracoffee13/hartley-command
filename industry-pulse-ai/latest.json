@@ -1,10 +1,18 @@
 {
-  "generated": "2026-12-09T10:53:16+00:00",
+  "generated": "2026-12-09T14:52:43+00:00",
   "latest_date": "2026-12-09",
   "title": "Industry Pulse — AI / Agent Ecosystem",
   "bullets": [
     {
       "n": 1,
+      "title": "Claude Code 2.1.340 (Dec 8): accept-edits mode asks before every mv; scheduled/headless runs need a Bash(mv *) allow rule; background computer use on macOS 15+",
+      "summary": "Also adds lockedEffortLevel to managed settings and makes auto mode block flagged MCP browser/simulator actions even when a rule allows them; 44 fixes. 2.1.339 (Dec 7) added Haiku 5.5 on Bedrock/Vertex/Foundry.",
+      "tag": "yes",
+      "how": "The Construct: scheduled tasks and Hermes workers that move or rename files can now stall on an unanswered prompt. Add a scoped Bash(mv *) allow rule to those tasks today and check their next runs. Test background computer use on one non-customer Mac-runner job.",
+      "url": "https://code.claude.com/docs/en/changelog"
+    },
+    {
+      "n": 2,
       "title": "Google Nano Banana 3 (Dec 8): image model that returns SVG vector files, splits images into editable layers and makes transparent-background logos",
       "summary": "Object isolation by tap or prompt, background/object/text layer separation with the hidden parts filled in, transparent cutouts, legible and translatable text, recolor by hex code and restyle by font name, SVG output with editable text in the Gemini API (paid tier) and Google Flow, native 1K/2K with 4K/8K upscaling; also in AI Studio, Antigravity, Adobe, Figma Weave and Google Ads. No API price on Google's page.",
       "tag": "yes",
@@ -12,7 +20,7 @@
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
     },
     {
-      "n": 2,
+      "n": 3,
       "title": "arXiv 2612.12725 'What Makes an Agent Skill Effective?' (Dec 8): a skill lifted Claude Haiku 4.5 from 30.6% to 88.9% on SWE-bench Lite",
       "summary": "1,728-run ablation of skills built from four sections (procedure, examples, validation, recovery). Most of the gain came from telling the agent where to look; a weaker model with a skill beat a stronger one without; removing the procedure most delayed the first useful action; skills added nothing where the task already named the target.",
       "tag": "yes",
@@ -20,31 +28,23 @@
       "url": "https://arxiv.org/abs/2612.12725"
     },
     {
-      "n": 3,
-      "title": "OpenAI: ChatGPT Dots agents get their own @dotmail.com email addresses (Dec 8, Pro/Business/Enterprise)",
-      "summary": "Users can email tasks to a Dot, forward messages to it or cc it on threads, without connecting their own inbox; each Dot works on its own cloud computer. Plus support is 'coming soon'.",
-      "tag": "maybe",
-      "how": "The Construct: same direction as yesterday's lesson — agents get their own identity instead of borrowing Bobby's. Consider a dedicated intake address per Construct agent (e.g. orders/quotes) that forwards into the queue, so customers and vendors can cc an agent without it touching Bobby's Gmail. PRAGMA: 'agent inbox' is now a mainstream pattern to offer clients.",
-      "url": "https://www.macrumors.com/2026/12/08/chatgpt-dots-email-addresses/"
-    },
-    {
       "n": 4,
-      "title": "Perplexity ships six security 'Teammates' to Enterprise with human approval on consequential actions (Dec 8)",
-      "summary": "Triage, dependency, cloud, bug-bounty, compliance and questionnaire agents; a person must approve actions like merging code, locking a device or external communication; findings cross-checked by multiple models; each task sandboxed with its own network and credential controls; recommended rollout starts read-only on one connector.",
+      "title": "Redesigned Claude Projects switch on by default for Team plans today (Dec 9) unless an admin chose 'Keep disabled'",
+      "summary": "A coordinator chat splits work into parallel threads sharing project instructions and memory; old projects become 'classic' and only their creator can upgrade them; projects use plan limits faster; Enterprise stays off until an Owner enables it.",
       "tag": "maybe",
-      "how": "PRAGMA: a clean, citable rollout template for operator clients — read-only on one connector, verify cited evidence, then widen; named approval for anything external. The Construct: adopt the 'cross-check with a second model before acting' step for customer-facing sends and orders.",
-      "url": "https://www.unite.ai/perplexity-brings-security-teammates-to-enterprise-customers/"
+      "how": "The Construct: if on Team, parallel project threads share limits with the scheduled tasks. Watch usage this week; keep Atlas/Lennar as classic projects until upgraded on purpose.",
+      "url": "https://hello-ai.eu/en/claude-projects-team-enterprise-december-9/"
     },
     {
       "n": 5,
-      "title": "White Circle raises $60M Series A (DST Global, $500M valuation) for real-time guardrails on agent actions (Dec 8)",
-      "summary": "Paris startup whose models check prompts, model replies and agent actions against a customer's own policies as they happen; Lovable is the only named customer.",
-      "tag": "maybe",
-      "how": "PRAGMA: third agent-governance raise in two days (after Formal and Concept) — runtime action checks are becoming a budget line clients will expect us to address. The Construct: no purchase; keep the cheap version — a written policy per scheduled task checked before any send, order or payment.",
-      "url": "https://news.sulat.com/2026/12/09/white-circle-funding/"
+      "title": "Anthropic bars using Claude to research breaking widely used encryption (policy dated Dec 8)",
+      "summary": "Applies to Mythos 5.2, Opus 5.5 and Fable 5.2, including Cyber Verification Program users; covers standard and post-quantum algorithms and secure-protocol design; other crypto work is not blocked.",
+      "tag": "no",
+      "how": "No Construct, Brand 9 or PRAGMA workflow touches cryptanalysis; noted so a refused security question isn't mistaken for an outage.",
+      "url": "https://www.coindesk.com/tech/2026/12/09/anthropic-s-claude-can-no-longer-be-used-to-break-widely-used-encryption"
     }
   ],
-  "praxis_lesson": "Specifics beat smarts: a skill that tells the agent exactly where to look took a small model from 31% to 89%, and Nano Banana 3 matters to us only because it returns a concrete, checkable artifact (SVG). Feed Construct agents exact paths and targets, and judge new models by whether their output passes our existing gates, not by benchmarks.",
+  "praxis_lesson": "Unattended runs break on small permission changes, not big model news: one new prompt before mv can silently stall every scheduled task that files things. Read the Claude Code changelog for permission and approval changes each week, and give each scheduled task the exact allow rules it needs before the update reaches it.",
   "history": [
     "2026-12-09",
     "2026-12-08",

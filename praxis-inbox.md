@@ -4556,3 +4556,15 @@ lesson: Specifics beat smarts: a skill that tells the agent exactly where to loo
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-09
+decision: Scanned the last 24h of the AI/agent ecosystem for The Construct (second scan, 09:50 ET addendum); latest.json now leads with Claude Code 2.1.340 and keeps Nano Banana 3 and the skills paper.
+outcome: Claude Code 2.1.340 mv prompt in accept-edits, scheduled runs need Bash(mv *) allow rule, background computer use on macOS (yes); redesigned Claude Projects default-on for Team from Dec 9 (maybe); Claude usage limit on encryption-breaking research (no)
+lesson: Unattended runs break on small permission changes, not big model news: one new prompt before mv can silently stall every scheduled task that files things. Read the Claude Code changelog for permission and approval changes each week, and give each scheduled task the exact allow rules it needs before the update reaches it.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~
