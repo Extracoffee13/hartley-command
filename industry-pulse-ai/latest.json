@@ -1,10 +1,18 @@
 {
-  "generated": "2026-12-09T14:52:43+00:00",
+  "generated": "2026-12-09T18:51:53+00:00",
   "latest_date": "2026-12-09",
   "title": "Industry Pulse — AI / Agent Ecosystem",
   "bullets": [
     {
       "n": 1,
+      "title": "Google Gemini agent goes global (Dec 9): 'Minis' subagents with their own @agents email, Claude Opus 5.5/Sonnet 5.5 as model options, 300+ MCP connectors",
+      "summary": "Built on Gemini 4 Neon with Flash for simple steps; web, mobile, CLI, Slack and Workspace; built in for new Workspace Business customers, plus self-serve Team Standard/Premium plans (no prices given). Team minis get their own email, Calendar and Drive; the admin console offers least-privilege access, temporary VMs and required human approval before sensitive or external actions. OpenAI models arrive next week.",
+      "tag": "yes",
+      "how": "PRAGMA: Workspace clients can now switch agents on from the admin console. Write a short Gemini-agent rollout playbook: start read-only on one connector, give each mini its own identity, require approval for anything external. The Construct: third vendor this week to give agents their own email identity; Claude runs inside it, so no reason to migrate.",
+      "url": "https://siliconangle.com/2026/12/09/google-just-unleashed-gemini-agent-to-transform-the-way-people-get-work-done/"
+    },
+    {
+      "n": 2,
       "title": "Claude Code 2.1.340 (Dec 8): accept-edits mode asks before every mv; scheduled/headless runs need a Bash(mv *) allow rule; background computer use on macOS 15+",
       "summary": "Also adds lockedEffortLevel to managed settings and makes auto mode block flagged MCP browser/simulator actions even when a rule allows them; 44 fixes. 2.1.339 (Dec 7) added Haiku 5.5 on Bedrock/Vertex/Foundry.",
       "tag": "yes",
@@ -12,7 +20,7 @@
       "url": "https://code.claude.com/docs/en/changelog"
     },
     {
-      "n": 2,
+      "n": 3,
       "title": "Google Nano Banana 3 (Dec 8): image model that returns SVG vector files, splits images into editable layers and makes transparent-background logos",
       "summary": "Object isolation by tap or prompt, background/object/text layer separation with the hidden parts filled in, transparent cutouts, legible and translatable text, recolor by hex code and restyle by font name, SVG output with editable text in the Gemini API (paid tier) and Google Flow, native 1K/2K with 4K/8K upscaling; also in AI Studio, Antigravity, Adobe, Figma Weave and Google Ads. No API price on Google's page.",
       "tag": "yes",
@@ -20,7 +28,7 @@
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
     },
     {
-      "n": 3,
+      "n": 4,
       "title": "arXiv 2612.12725 'What Makes an Agent Skill Effective?' (Dec 8): a skill lifted Claude Haiku 4.5 from 30.6% to 88.9% on SWE-bench Lite",
       "summary": "1,728-run ablation of skills built from four sections (procedure, examples, validation, recovery). Most of the gain came from telling the agent where to look; a weaker model with a skill beat a stronger one without; removing the procedure most delayed the first useful action; skills added nothing where the task already named the target.",
       "tag": "yes",
@@ -28,23 +36,15 @@
       "url": "https://arxiv.org/abs/2612.12725"
     },
     {
-      "n": 4,
-      "title": "Redesigned Claude Projects switch on by default for Team plans today (Dec 9) unless an admin chose 'Keep disabled'",
-      "summary": "A coordinator chat splits work into parallel threads sharing project instructions and memory; old projects become 'classic' and only their creator can upgrade them; projects use plan limits faster; Enterprise stays off until an Owner enables it.",
-      "tag": "maybe",
-      "how": "The Construct: if on Team, parallel project threads share limits with the scheduled tasks. Watch usage this week; keep Atlas/Lennar as classic projects until upgraded on purpose.",
-      "url": "https://hello-ai.eu/en/claude-projects-team-enterprise-december-9/"
-    },
-    {
       "n": 5,
-      "title": "Anthropic bars using Claude to research breaking widely used encryption (policy dated Dec 8)",
-      "summary": "Applies to Mythos 5.2, Opus 5.5 and Fable 5.2, including Cyber Verification Program users; covers standard and post-quantum algorithms and secure-protocol design; other crypto work is not blocked.",
-      "tag": "no",
-      "how": "No Construct, Brand 9 or PRAGMA workflow touches cryptanalysis; noted so a refused security question isn't mistaken for an outage.",
-      "url": "https://www.coindesk.com/tech/2026/12/09/anthropic-s-claude-can-no-longer-be-used-to-break-widely-used-encryption"
+      "title": "Meta Muse Ember 1.1 (Dec 8): small subagent model at $0.07/$0.35 per 1M tokens, 30% cheaper than 1.0, free for the first week",
+      "summary": "Built to run steps handed down by a frontier planner. Meta reports 54% on Terminal-Bench 4.1-AA against Claude Haiku 5.5's 33.3% (vendor claim); no long-context surcharge over 200K tokens; available in Muse Code and the Meta Model API.",
+      "tag": "maybe",
+      "how": "The Construct: candidate cheap worker for high-volume Hermes subtasks (tagging, extraction, file triage). During the free week, run one non-customer worker on it and judge it against Haiku 5.5 on our own gates; customer-facing sends stay on Claude.",
+      "url": "https://siliconangle.com/2026/12/08/meta-launches-muse-ember-1-1-with-major-efficiency-improvements/"
     }
   ],
-  "praxis_lesson": "Unattended runs break on small permission changes, not big model news: one new prompt before mv can silently stall every scheduled task that files things. Read the Claude Code changelog for permission and approval changes each week, and give each scheduled task the exact allow rules it needs before the update reaches it.",
+  "praxis_lesson": "Every big vendor now ships the same shape: a frontier planner hands steps to cheap subagents, each subagent has its own identity, and a person approves anything external. The Construct already works this way, so our edge is the skills and gates, not the model. Keep investing there, and treat models as swappable parts that must pass our checks.",
   "history": [
     "2026-12-09",
     "2026-12-08",

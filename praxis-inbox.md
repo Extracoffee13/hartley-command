@@ -4568,3 +4568,15 @@ lesson: Unattended runs break on small permission changes, not big model news: o
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-09
+decision: Scanned the last 24h of the AI/agent ecosystem for The Construct (third scan, 13:50 ET addendum); latest.json now leads with the Gemini agent global rollout and adds Muse Ember 1.1.
+outcome: Google Gemini agent global with Minis subagents, @agents identities, Claude models and 300+ MCP connectors (yes); Meta Muse Ember 1.1 cheap subagent model (maybe); no Claude Code release after 2.1.340 and no new Anthropic release in the window
+lesson: Every big vendor now ships the same shape: a frontier planner hands steps to cheap subagents, each subagent has its own identity, and a person approves anything external. The Construct already works this way, so our edge is the skills and gates, not the model. Keep investing there, and treat models as swappable parts that must pass our checks.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~
