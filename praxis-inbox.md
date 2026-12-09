@@ -4544,3 +4544,15 @@ lesson: Agent governance is moving out of the prompt and into identity and the n
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-09
+decision: Scanned the last 24h of the AI/agent ecosystem for The Construct.
+outcome: Google Nano Banana 3 SVG/layers/transparent image model (yes); arXiv 2612.12725 what makes agent skills effective (yes); ChatGPT Dots @dotmail.com agent inboxes (maybe); Perplexity security Teammates with human approval (maybe); White Circle $60M agent-action guardrails (maybe); no new Anthropic release in the window
+lesson: Specifics beat smarts: a skill that tells the agent exactly where to look took a small model from 31% to 89%, and Nano Banana 3 matters to us only because it returns a concrete, checkable artifact (SVG). Feed Construct agents exact paths and targets, and judge new models by whether their output passes our existing gates, not by benchmarks.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~

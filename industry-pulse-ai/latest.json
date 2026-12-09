@@ -1,51 +1,52 @@
 {
-  "generated": "2026-12-08T18:51:33+00:00",
-  "latest_date": "2026-12-08",
+  "generated": "2026-12-09T10:53:16+00:00",
+  "latest_date": "2026-12-09",
   "title": "Industry Pulse — AI / Agent Ecosystem",
   "bullets": [
     {
       "n": 1,
-      "title": "Formal raises $35M Series A (a16z) to enforce AI-agent access rules at the network layer (Dec 8)",
-      "summary": "A programmable proxy sits between AI agents and the internal systems they reach, inspecting and forwarding the agent's own traffic, plus a client on protected devices — so policy applies to what the agent does, not only to the human session that launched it; scale and policy-auditing details aren't public yet.",
+      "title": "Google Nano Banana 3 (Dec 8): image model that returns SVG vector files, splits images into editable layers and makes transparent-background logos",
+      "summary": "Object isolation by tap or prompt, background/object/text layer separation with the hidden parts filled in, transparent cutouts, legible and translatable text, recolor by hex code and restyle by font name, SVG output with editable text in the Gemini API (paid tier) and Google Flow, native 1K/2K with 4K/8K upscaling; also in AI Studio, Antigravity, Adobe, Figma Weave and Google Ads. No API price on Google's page.",
       "tag": "yes",
-      "how": "The Construct: our agents reach WordPress, Signs365, Gmail and QuickBooks with Bobby's sessions — the same gap Formal sells against. Cheap version now: one allowlist per scheduled task of the hosts and actions it may touch, logged per run. PRAGMA: 'agent traffic policy' belongs on the operator-client checklist next to cost ceilings.",
-      "url": "https://www.thebrief.news/en/standard/article/51517/formal-raises-35-million-to-put-network-layer-limits-on-ai-agents"
+      "how": "Brand 9 Signs: the closest thing yet to a model that hands back cut-ready art — test it this week on the logo designer and logo rescue pages (/shop/logo-designer/, /shop/logo-cleanup/): run 10 real low-res customer logos through SVG output, then put each through the existing vector/fabrication 'Builds as' check before anything reaches a print file. Hex recolor maps straight to brand-palette matching. The Construct: candidate image backend for Vector.",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
     },
     {
       "n": 2,
-      "title": "AWS open-sources an Agent Tokenomics Framework: per-agent budgets, cost attribution and switchable savings patterns (Dec 7)",
-      "summary": "Apache 2.0 reference kit for Bedrock AgentCore (awslabs/agent-tokenomics-framework): per-user daily/monthly quotas, per-agent and per-session budget ceilings that stop a run cleanly, spend tagged by user/session/agent, toggleable prompt-cache placement, context trimming and model routing by step complexity, plus an A/B harness that compares tokens and cost per session.",
+      "title": "arXiv 2612.12725 'What Makes an Agent Skill Effective?' (Dec 8): a skill lifted Claude Haiku 4.5 from 30.6% to 88.9% on SWE-bench Lite",
+      "summary": "1,728-run ablation of skills built from four sections (procedure, examples, validation, recovery). Most of the gain came from telling the agent where to look; a weaker model with a skill beat a stronger one without; removing the procedure most delayed the first useful action; skills added nothing where the task already named the target.",
       "tag": "yes",
-      "how": "The Construct: copy the pattern, not the AWS stack — tag every scheduled task and agent run with a cost line, give each a per-run ceiling that stops it cleanly, and A/B one change (e.g. cheaper model for fill-in steps) before rolling it out. PRAGMA: a ready 'agent cost control' checklist for operator clients.",
-      "url": "https://aws.amazon.com/blogs/opensource/introducing-agent-tokenomics-framework-govern-and-optimize-agentic-ai-costs-on-amazon-bedrock-agentcore/"
+      "how": "The Construct: audit our installed skills for the three things the paper says matter — the specific facts the agent needs (paths, URLs, which file/tab), an ordered procedure, and steps the agent can actually execute in its environment. Cut generic advice. Also supports routing more scheduled tasks to cheaper models when a good skill exists.",
+      "url": "https://arxiv.org/abs/2612.12725"
     },
     {
       "n": 3,
-      "title": "Concept raises $18M seed (a16z) for 'Operator', an agent that learns company priorities and takes on work unasked (Dec 8)",
-      "summary": "Concept's Operator is positioned as a proactive, company-aligned agent that picks up work without a prompt, rather than waiting for tasks.",
+      "title": "OpenAI: ChatGPT Dots agents get their own @dotmail.com email addresses (Dec 8, Pro/Business/Enterprise)",
+      "summary": "Users can email tasks to a Dot, forward messages to it or cc it on threads, without connecting their own inbox; each Dot works on its own cloud computer. Plus support is 'coming soon'.",
       "tag": "maybe",
-      "how": "PRAGMA: a funded startup now markets an agent literally called 'Operator' — sharpen our AI-operator positioning (humans-plus-agents, named approvals, measured outcomes) so it isn't read as the same product. The Construct: no change.",
-      "url": "https://finance.yahoo.com/technology/ai/articles/concept-raises-18-million-led-170000219.html"
+      "how": "The Construct: same direction as yesterday's lesson — agents get their own identity instead of borrowing Bobby's. Consider a dedicated intake address per Construct agent (e.g. orders/quotes) that forwards into the queue, so customers and vendors can cc an agent without it touching Bobby's Gmail. PRAGMA: 'agent inbox' is now a mainstream pattern to offer clients.",
+      "url": "https://www.macrumors.com/2026/12/08/chatgpt-dots-email-addresses/"
     },
     {
       "n": 4,
-      "title": "Lambent launches an MCP server for Claude and ChatGPT exposing building occupancy, lease, HVAC, cleaning and food-service data (Dec 8)",
-      "summary": "Facilities, real-estate and campus teams ask about how their spaces are used in plain language inside Claude or ChatGPT, signing in with their own Lambent credentials and seeing only data their account already can.",
+      "title": "Perplexity ships six security 'Teammates' to Enterprise with human approval on consequential actions (Dec 8)",
+      "summary": "Triage, dependency, cloud, bug-bounty, compliance and questionnaire agents; a person must approve actions like merging code, locking a device or external communication; findings cross-checked by multiple models; each task sandboxed with its own network and credential controls; recommended rollout starts read-only on one connector.",
       "tag": "maybe",
-      "how": "Brand 9 Signs: real-estate and facilities data is going agent-callable — a lead source for wayfinding and ADA sign refreshes when portfolios re-stack space. Watch for property-management MCPs a Construct sales agent could read. Not usable by us directly today.",
-      "url": "https://www.globenewswire.com/news-release/2026/12/08/3417279/0/en/lambent-launches-mcp-server-making-occupancy-data-one-question-away-in-approved-ai-tools.html"
+      "how": "PRAGMA: a clean, citable rollout template for operator clients — read-only on one connector, verify cited evidence, then widen; named approval for anything external. The Construct: adopt the 'cross-check with a second model before acting' step for customer-facing sends and orders.",
+      "url": "https://www.unite.ai/perplexity-brings-security-teammates-to-enterprise-customers/"
     },
     {
       "n": 5,
-      "title": "Salesforce: basic agent registration, identity, scoped access and observability due Dec 8 at no extra cost; Salesforce MCP Server GA expected in December",
-      "summary": "Announced Dec 3 with the AIforce ecosystem expansion (Lovable, Gamma, Replit, Vercel, Legora); premium agent governance follows Jan 21, 2027 and enterprise/partner agents target Feb 2027.",
+      "title": "White Circle raises $60M Series A (DST Global, $500M valuation) for real-time guardrails on agent actions (Dec 8)",
+      "summary": "Paris startup whose models check prompts, model replies and agent actions against a customer's own policies as they happen; Lovable is the only named customer.",
       "tag": "maybe",
-      "how": "PRAGMA: for clients on Salesforce, agent identity and scoped access are now a free default — make 'register every agent' step one of onboarding. The Construct: we don't run Salesforce; the pattern (each agent its own identity and scope) is the takeaway.",
-      "url": "https://www.salesforce.com/news/stories/aiforce-ecosystem-announcement/"
+      "how": "PRAGMA: third agent-governance raise in two days (after Formal and Concept) — runtime action checks are becoming a budget line clients will expect us to address. The Construct: no purchase; keep the cheap version — a written policy per scheduled task checked before any send, order or payment.",
+      "url": "https://news.sulat.com/2026/12/09/white-circle-funding/"
     }
   ],
-  "praxis_lesson": "Agent governance is moving out of the prompt and into identity and the network: Formal polices the agent's own traffic, Salesforce gives every agent its own registered identity and scope. Give each Construct scheduled task its own allowlist of hosts and actions, logged per run, instead of letting it inherit Bobby's full sessions.",
+  "praxis_lesson": "Specifics beat smarts: a skill that tells the agent exactly where to look took a small model from 31% to 89%, and Nano Banana 3 matters to us only because it returns a concrete, checkable artifact (SVG). Feed Construct agents exact paths and targets, and judge new models by whether their output passes our existing gates, not by benchmarks.",
   "history": [
+    "2026-12-09",
     "2026-12-08",
     "2026-12-07",
     "2026-12-06",
@@ -58,7 +59,6 @@
     "2026-11-29",
     "2026-11-28",
     "2026-11-27",
-    "2026-11-26",
-    "2026-11-25"
+    "2026-11-26"
   ]
 }
