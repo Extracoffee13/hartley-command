@@ -313,6 +313,21 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
 @media (max-width:900px){ .aigrid{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:720px){ .panel:not(.expanded) #b-ai .opgate.m8{display:none} .aieng .hide-s{display:none} .aieng td,.aieng th{padding:6px 5px} .aibar{min-width:56px} }
 
+/* Freshness alarms + Who did the work (2026-12-10, V6 move 5) — every panel says how old its data is */
+.fr{display:inline-flex;align-items:center;gap:5px;flex:none;font:500 11px/1 var(--f-mono);color:var(--muted);border:1px solid var(--line);padding:4px 6px;border-radius:var(--r);white-space:nowrap;cursor:help}
+.fr i{width:6px;height:6px;border-radius:50%;background:var(--ice);flex:none}
+.fr.w{color:var(--warn);border-color:rgba(242,155,75,.5);background:var(--warn-bg)} .fr.w i{background:var(--warn)}
+.fr.f{color:var(--fail);border-color:rgba(255,90,102,.5);background:var(--fail-bg)} .fr.f i{background:var(--fail)}
+.frline{margin-bottom:var(--s2);font-size:12px}
+.lctab td.nr{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.lctab th.nr{text-align:right}
+.lctab tr.sub td:first-child{padding-left:var(--s3);color:var(--muted)}
+.lctab td .tag{margin-left:6px}
+.chip.bad{color:var(--fail);border-color:rgba(255,90,102,.5)} .chip.bad .d{background:var(--fail)}
+.lctab tr.sub td{border-bottom-color:rgba(120,220,255,.04)}
+.lctab .m{color:var(--dim);font-size:12px;margin-top:2px}
+@media (max-width:720px){ .ph .pk{display:none} .lctab .hide-s{display:none} .lctab td,.lctab th{padding:6px 5px} }
+
 /* responsive */
 @media (max-width:1180px){
   main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"core core" "left right" "lower lower"}
@@ -354,6 +369,7 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
   </div>
   <div class="hchips">
     <span class="chip" id="chipData" title="When ecosystem-status.json was written on the Mac"><span class="d"></span><span>DATA —</span></span>
+    <span class="chip" id="chipFresh" title="Panels past their freshness limit"><span class="d"></span><span>FEEDS —</span></span>
     <span class="chip" id="chipRelay" title="The voice relay runs on Bobby's Mac at 127.0.0.1:8787"><span class="d"></span><span>VOICE RELAY: CHECKING</span></span>
     <button class="chip" id="btnWake" aria-pressed="false" title="Listen continuously for the wake word “Construct”">WAKE<span class="xl"> “CONSTRUCT”</span>: OFF</button>
     <button class="chip" id="btnMute" aria-pressed="false" title="Mute spoken replies (M)">VOICE: ON</button>
@@ -415,7 +431,7 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
       <input id="cmdIn" type="text" enterkeyhint="send" placeholder="Ask or command — e.g. what needs attention" aria-label="Typed command or question">
       <button type="submit">Send</button>
     </form>
-    <div class="hint" id="hint"><kbd>Space</kbd> hold to talk · <kbd>/</kbd> type · <kbd>?</kbd> help · <kbd>+</kbd><kbd>−</kbd><kbd>0</kbd> zoom · <kbd>1</kbd>–<kbd>9</kbd> <kbd>B</kbd> panels · drag panel headers to move</div>
+    <div class="hint" id="hint"><kbd>Space</kbd> hold to talk · <kbd>/</kbd> type · <kbd>?</kbd> help · <kbd>+</kbd><kbd>−</kbd><kbd>0</kbd> zoom · <kbd>1</kbd>–<kbd>9</kbd> <kbd>B</kbd> <kbd>W</kbd> panels · drag panel headers to move</div>
     <div class="subgrid">
       <section class="panel" id="p-pf" data-key="6"><div class="ph"><span class="pt">Hermes profiles</span><span class="ps">30-day cost</span><span class="pk">6</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-pf"></div></section>
       <section class="panel" id="p-hv" data-key="5"><div class="ph"><span class="pt">Harvard corpus</span><span class="ps">Search before recommending</span><span class="pk">5</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-hv"></div></section>
@@ -423,7 +439,7 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
   </section>
 
   <div class="colR">
-    <section class="panel" id="p-kb" data-key="3"><div class="ph"><span class="pt">Kanban</span><span class="ps">Every gk task is a card</span><span class="pk">3</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-kb"></div></section>
+    <section class="panel" id="p-kb" data-key="3"><div class="ph"><span class="pt">Kanban</span><span class="ps">Gatekeeper cards on the Hermes board</span><span class="pk">3</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-kb"></div></section>
     <section class="panel" id="p-tg" data-key="4"><div class="ph"><span class="pt">Telegram digest</span><span class="ps">Daily brief to Bobby</span><span class="pk">4</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-tg"></div></section>
   </div>
 
@@ -433,10 +449,13 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
     <section class="panel" id="p-dc" data-key="9"><div class="ph"><span class="pt">Decisions</span><span class="ps">Latest 6</span><span class="pk">9</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-dc"></div></section>
   </div>
   <div class="opsrow">
+    <section class="panel" id="p-lc" data-key="w"><div class="ph"><span class="pt">Who did the work</span><span class="ps">Counts per layer · today and 7 days · aggregates only</span><span class="pk">W</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-lc"></div></section>
+  </div>
+  <div class="opsrow">
     <section class="panel" id="p-ai" data-key="a"><div class="ph"><span class="pt">AI shelf</span><span class="ps">Named &amp; top pick · ChatGPT · Claude · Grok · aggregates only</span><span class="pk">A</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-ai"></div></section>
   </div>
   <div class="opsrow">
-    <section class="panel" id="p-md" data-key="m"><div class="ph"><span class="pt">Mods · shared memory</span><span class="ps">Claude Code layer · trial to 10-14</span><span class="pk">M</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-md"></div></section>
+    <section class="panel" id="p-md" data-key="m"><div class="ph"><span class="pt">Mods · shared memory</span><span class="ps">Claude Code layer · rolling 7 days</span><span class="pk">M</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-md"></div></section>
   </div>
   <div class="opsrow">
     <section class="panel" id="p-sl" data-key="s"><div class="ph"><span class="pt">B9 Shop Sales</span><span class="ps">Sales flywheel · weekly · counts only</span><span class="pk">S</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-sl"></div></section>
@@ -448,7 +467,7 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
     <section class="panel" id="p-fw" data-key="f"><div class="ph"><span class="pt">Skills &amp; flywheels</span><span class="ps">Every domain · lessons, freshness, Hermes sync · aggregates only</span><span class="pk">F</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-fw"></div></section>
   </div>
 </main>
-<footer id="foot">V6 · reads ecosystem-status.json, ecosystem-registry.json, hermes-status.json, harvard-corpus-stats.json, b9-opportunities.json, construct-mods.json, b9-sales.json, ai-shelf.json and flywheels.json once on load, then every 60 s · voice relay: 127.0.0.1:8787 on Bobby's Mac</footer>
+<footer id="foot">V6 · reads ecosystem-status.json, ecosystem-registry.json, hermes-status.json, harvard-corpus-stats.json, b9-opportunities.json, construct-mods.json, b9-sales.json, ai-shelf.json, flywheels.json and layer-counts.json once on load, then every 60 s · every panel shows its data age: amber/red past its limit (status feeds 2 h / 6 h, daily feeds 26 h / 50 h, hand-curated 7 d / 14 d) · voice relay: 127.0.0.1:8787 on Bobby's Mac</footer>
 
 <div class="backdrop" id="backdrop"></div>
 <div class="help" id="help" role="dialog" aria-modal="true" aria-label="Help">
@@ -488,7 +507,7 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
   <ul>
     <li><kbd>Space</kbd> hold to talk · <kbd>/</kbd> type a command · <kbd>M</kbd> mute voice · <kbd>Esc</kbd> close</li>
     <li><kbd>+</kbd> <kbd>−</kbd> <kbd>0</kbd> zoom the core map (or mouse wheel / pinch; drag to pan)</li>
-    <li><kbd>1</kbd>–<kbd>9</kbd> jump to a panel · drag a panel by its header, double-click the header to put it back · <kbd>⤢</kbd> expands</li>
+    <li><kbd>1</kbd>–<kbd>9</kbd>, <kbd>W</kbd> (who did the work) jump to a panel · drag a panel by its header, double-click the header to put it back · <kbd>⤢</kbd> expands</li>
   </ul>
   <h3>Relay</h3>
   <ul><li>Commands and open questions need the relay, which runs on Bobby's Mac (open this page in Chrome there). Status answers work anywhere.</li></ul>
@@ -757,11 +776,17 @@ function renderRT(d){
   if(!rs.length){ $('#b-rt').innerHTML = '<div class="m dimt">' + (S.reg ? 'No routines in the registry.' : 'Waiting for data…') + '</div>'; return; }
   var ok = rs.filter(function(r){ return routineTone(r.last) === ''; }).length;
   var never = rs.filter(function(r){ return routineTone(r.last) === 'w'; }).length;
-  var h = '<div class="m" style="margin-bottom:6px;color:var(--muted)"><span class="mono ok">' + ok + '</span> of <span class="mono">' + rs.length + '</span> last succeeded · <span class="mono warn">' + never + '</span> never ran · snapshot ' + esc(g(d.reg,'claude.routines_snapshot_date') || '—') + '</div><ul class="rows">';
+  var rsum = g(d.reg,'claude.routines_summary') || null, shortN = rs.filter(function(r){ return r.short_run; }).length;
+  var h = '<div class="m" style="margin-bottom:6px;color:var(--muted)"><span class="mono ok">' + ok + '</span> of <span class="mono">' + rs.length + '</span> recurring last succeeded' +
+    (rsum ? ' · <span class="mono">' + num(rsum.one_shot_enabled) + '</span> one-shot queued · <span class="mono ' + (shortN ? 'warn' : '') + '">' + shortN + '</span> finished in under 10 s' : ' · <span class="mono warn">' + never + '</span> never ran') +
+    ' · snapshot ' + esc(g(d.reg,'claude.routines_snapshot_ts') ? fmtET(g(d.reg,'claude.routines_snapshot_ts')) : (g(d.reg,'claude.routines_snapshot_date') || '—')) + '</div>' +
+    (shortN ? '<div class="m dimt" style="font-size:12px;margin-bottom:6px">Amber = the last run took under 10 s, which usually means the task did nothing (judged from run time, not its transcript).</div>' : '') + '<ul class="rows">';
   rs.forEach(function(r,i){ var t = routineTone(r.last);
-    h += '<li class="row' + (i >= 9 ? ' more' : '') + '"><div class="n"><div class="t">' + esc(r.name) + '</div><div class="m">' + esc(r.when || '—') + '</div></div><span class="r">' + (t === '' ? '<span class="tag">' + esc(r.last) + '</span>' : '<span class="tag ' + t + '">' + esc(r.last || '—') + '</span>') + '</span></li>'; });
+    var rt = isNum(r.run_s) ? ' · ' + r.run_s + ' s' : '';
+    if(r.short_run) t = 'w';
+    h += '<li class="row' + (i >= 9 ? ' more' : '') + '"><div class="n"><div class="t">' + esc(r.name) + '</div><div class="m">' + esc(r.when || '—') + '</div></div><span class="r">' + (t === '' ? '<span class="tag">' + esc(r.last) + rt + '</span>' : '<span class="tag ' + t + '">' + esc(r.last || '—') + rt + '</span>') + '</span></li>'; });
   h += '</ul>' + (rs.length > 9 ? '<div class="m dimt" style="font-size:12px">Expand ⤢ for ' + (rs.length - 9) + ' more.</div>' : '');
-  var up = arr(g(d.reg,'claude.upcoming'));
+  var up = arr(g(d.reg,'claude.upcoming')).filter(function(u){ return !u.at || new Date(u.at).getTime() > Date.now(); });
   if(up.length){ h += '<div class="sec"><div class="lbl"><span>Dated checks coming up</span></div><ul class="rows">';
     up.forEach(function(u){ h += '<li class="row"><div class="n"><div class="t">' + esc(u.name) + '</div></div><span class="r mono">' + esc(u.when) + '</span></li>'; });
     h += '</ul></div>'; }
@@ -793,22 +818,24 @@ function renderMD(){
   function yn(v, yes, no){ return v === true ? '<span class="tag">' + yes + '</span>' : (v === false ? '<span class="tag w">' + no + '</span>' : '<span class="dimt">—</span>'); }
   var h = '<div class="stats s5">' +
     stat(num(lv.turns_logged), 'Turns in ledger', 'i') +
-    stat(num(bt.local || 0) + '<small> / ' + num(bt.bridge || 0) + '</small>', 'Mac / Cowork turns') +
+    (m.window ? stat(num(bt.server || 0) + '<small> / ' + num(bt.none || 0) + '</small>', 'Server / no transport', bt.none ? 'w' : '') : stat(num(bt.local || 0) + '<small> / ' + num(bt.bridge || 0) + '</small>', 'Mac / Cowork turns')) +
     stat(pct(lv.correction_rate), 'Corrections (was 33%)') +
     stat(pct(lv.unverified_claim_rate), 'Unchecked claims (was 17%)', lv.unverified_claims ? 'w' : '') +
     stat(num(lv.routes_per_day), 'Gatekeeper / day (was 2.5)') +
   '</div>';
-  h += '<div class="mdgrid"><div class="sec"><div class="lbl"><span>Mods</span><span class="mono dimt">trial ' + esc(String(t.start||'').slice(5)) + ' → ' + esc(String(t.end||'').slice(5)) + '</span></div><table class="mdtb"><tr><th>Mod</th><th class="hide-s">Does</th><th>Mac</th><th>Cowork</th></tr>';
+  h += '<div class="mdgrid"><div class="sec"><div class="lbl"><span>Mods</span><span class="mono dimt">' + (m.window ? 'last 7 days ' + esc(String(m.window.start||'').slice(5)) + ' → ' + esc(String(m.window.end||'').slice(5)) : 'trial ' + esc(String(t.start||'').slice(5)) + ' → ' + esc(String(t.end||'').slice(5))) + '</span></div><table class="mdtb"><tr><th>Mod</th><th class="hide-s">Does</th><th>Mac</th><th>Cowork</th></tr>';
   arr(m.mods).forEach(function(x){ h += '<tr><td class="mono">' + esc(x.name) + '</td><td class="hide-s">' + esc(x.does) + '</td><td>' + yn(x.mac, 'loaded', 'off') + '</td><td>' + (x.cowork == null ? '<span class="dimt">n/a</span>' : yn(x.cowork, 'logging', 'not yet')) + '</td></tr>'; });
-  h += '</table></div><div class="sec"><div class="lbl"><span>Before → now</span><span class="mono dimt">n in brackets</span></div><table class="mdtb"><tr><th>Measure</th><th class="nr">Before</th><th class="nr">Trial</th></tr>';
+  h += '</table></div><div class="sec"><div class="lbl"><span>Before → now</span><span class="mono dimt">n in brackets</span></div><table class="mdtb"><tr><th>Measure</th><th class="nr">Before</th><th class="nr">' + (m.window ? 'Last 7 days' : 'Trial') + '</th></tr>';
   var now = { correction_rate: pct(lv.correction_rate) + ' <span class="dimt">(' + num(lv.corrections) + '/' + num(lv.turns_logged) + ')</span>',
               unverified_claim_rate: pct(lv.unverified_claim_rate) + ' <span class="dimt">(' + num(lv.unverified_claims) + '/' + num(lv.claim_turns) + ')</span>',
               sources_rate: pct(lv.sources_rate) + ' <span class="dimt">(' + num(lv.sources) + '/' + num(lv.change_turns) + ')</span>',
-              routes_per_day: num(lv.routes_per_day), dispatch: '~1 s <span class="dimt">(' + num(lv.hermes_slash_jobs) + ' jobs)</span>' };
+              routes_per_day: num(lv.routes_per_day), dispatch: m.window ? '<span class="dimt">mod off 10-14</span>' : '~1 s <span class="dimt">(' + num(lv.hermes_slash_jobs) + ' jobs)</span>' };
   arr(m.baseline).forEach(function(b){ h += '<tr><td>' + esc(b.k) + '<div class="m dimt" style="font-size:11px">' + esc(b.n) + '</div></td><td class="nr">' + esc(b.v) + '</td><td class="nr">' + (now[b.metric] || '—') + '</td></tr>'; });
   h += '</table></div></div>';
-  h += '<div class="sec ladder"><span class="lbl">Fresh-session check</span><span class="mono">' + esc(fmtET(t.day1_check)) + '</span>' +
-    '<span class="lbl">Week-1 evaluation</span><span class="mono">' + esc(fmtET(t.evaluation)) + '</span>' +
+  h += '<div class="sec ladder">' + (m.window ? '<span class="lbl">Measured</span><span class="mono">' + esc(m.window.start) + ' → ' + esc(m.window.end) + ' <span class="dimt">· trial ' + esc(String(t.start||'').slice(5)) + '→' + esc(String(t.end||'').slice(5)) + ' is the "was" column</span></span>' +
+    '<span class="lbl">launchd watch</span><span class="mono">' + esc(arr(m.launchd_watch).join(' ') || '—') + ' <span class="dimt">· ' + plural(arr(m.launchd_down).length, 'service') + ' down</span></span>'
+    : '<span class="lbl">Fresh-session check</span><span class="mono">' + esc(fmtET(t.day1_check)) + '</span>' +
+    '<span class="lbl">Week-1 evaluation</span><span class="mono">' + esc(fmtET(t.evaluation)) + '</span>') +
     '<span class="lbl">Ledger</span><span class="mono">' + esc(g(m,'ledger.path') || '—') + ' <span class="dimt">· ' + plural(arr(g(m,'ledger.days')).length, 'day') + '</span></span>' +
     '<span class="lbl">Written</span><span class="mono">' + esc(fmtET(m.generated)) + ' <span class="dimt">' + esc(ago(m.generated)) + '</span></span></div>';
   el.innerHTML = h;
@@ -898,7 +925,11 @@ function renderFW(){
   D.forEach(function(r){ var st = r.missing ? 'missing' : (r.stale ? 'stale' : 'ok');
     h += '<tr><td>' + esc(r.label) + '</td><td><span class="st ' + st + '">' + st + '</span></td><td class="nr">' + (r.entries || 0) + '</td><td class="nr">' + ago(r.touched) + '</td>'
        + '<td class="nr hide-s">' + (r.docs_7d || 0) + '</td><td class="nr hide-s">' + (r.skills_in_hermes || 0) + '/' + (r.skills || 0) + '</td></tr>'; });
-  h += '</tbody></table><div class="m dimt" style="font-size:12px;margin-top:6px">Last Hermes sync: ' + (sy.ts ? (sy.skills || 0) + ' skills · ' + (sy.added || 0) + ' added · ' + (sy.updated || 0) + ' updated · ' + (sy.profile_copies || 0) + ' profile copies' : 'not run yet') + '.</div></div>';
+  var inp = o.inputs || null;
+  h += '</tbody></table><div class="m dimt" style="font-size:12px;margin-top:6px">Last Hermes sync: ' + (sy.ts ? (sy.skills || 0) + ' skills · ' + (sy.added || 0) + ' added · ' + (sy.updated || 0) + ' updated · ' + (sy.profile_copies || 0) + ' profile copies' + (arr(sy.sources).length ? ' · from ' + esc(arr(sy.sources).join(', ')) : '') : 'not run yet') + '.' +
+    (inp ? ' Work input: ' + num(inp.docs_rows) + ' project docs listed, newest ' + esc(inp.docs_newest || '—') + (inp.doc_list_written ? ' (list written ' + esc(fmtET(inp.doc_list_written)) + ')' : '') + '.' : '') + '</div></div>';
+  if(!inp) h = '<div class="alert f frline"><b>Stale check unverified:</b> this flywheels.json does not say how old its work input is.</div>' + h;
+  else if(inp.blind) h = '<div class="alert f frline"><b>Stale check is blind:</b> the newest project doc it can see is ' + esc(inp.docs_newest || 'missing') + ', so recent work cannot flag a domain stale. Refresh ~/Foundry/_construct/project_docs_live.tsv.</div>' + h;
   el.innerHTML = h;
 }
 
@@ -923,6 +954,119 @@ function renderOP(){
       + '<td class="hide-s">' + esc(x.value || '') + '</td><td><span class="tag ' + tag + '">' + esc(x.alarm === 'red' ? 'act now' : x.status) + '</span></td>'
       + '<td class="hide-s">' + esc(arr(x.blocked_by).join(', ') || '—') + '</td><td class="hide-s"><div class="m clamp">' + esc(x.next || '') + '</div></td></tr>'; });
   h += '</tbody></table>' + (ops.length > 8 ? '<div class="m dimt" style="font-size:12px;margin-top:6px">Expand ⤢ for all ' + ops.length + '.</div>' : '') + '</div>';
+  el.innerHTML = h;
+}
+
+/* Freshness alarms (2026-12-10, V6 move 5). Each panel declares its feed, the timestamp that says how old
+   the DATA is (not just when a script last copied it), and a limit class. Amber past the first limit, red past the second. */
+var FR = { hourly:{a:120, r:360, n:'status feed (hourly)'}, daily:{a:26*60, r:50*60, n:'daily feed'}, curated:{a:7*1440, r:14*1440, n:'hand-curated'} };
+function frAge(m){ if(!isFinite(m)) return 'no data'; if(m < 1) return 'now'; if(m < 60) return Math.round(m) + 'm'; var h = m/60; if(h < 48) return Math.round(h) + 'h'; return Math.round(h/24) + 'd'; }
+function frLim(m){ return m < 1440 ? Math.round(m/60) + ' h' : Math.round(m/1440) + ' d'; }
+function newestCardIso(){ var rec = arr(g(S.st || {},'kanban.recent')), best = null, y = new Date().getFullYear();
+  rec.forEach(function(c){ var m = /^(\d\d)-(\d\d) (\d\d):(\d\d)$/.exec(String(c.when||'')); if(!m) return;
+    var d = new Date(y, +m[1]-1, +m[2], +m[3], +m[4]); if(d.getTime() > Date.now() + 864e5) d.setFullYear(y-1); if(!best || d > best) best = d; });
+  return best ? best.toISOString() : null; }
+function shelfIso(){ var o = S.ai; if(!o) return null; var gen = o.generated, we = o.window_end ? new Date(o.window_end + 'T23:59:59') : null;
+  if(!gen) return we ? we.toISOString() : null; var gd = new Date(gen); return (we && we < gd) ? we.toISOString() : gen; }
+var FRESH = [
+  {id:'p-sys', feed:'ecosystem-status.json', c:'hourly', t:function(){ return g(S.st || {},'generated'); }},
+  {id:'p-gk',  feed:'ecosystem-status.json', c:'hourly', t:function(){ return g(S.st || {},'generated'); }},
+  {id:'p-pf',  feed:'ecosystem-status.json', c:'hourly', t:function(){ return g(S.st || {},'generated'); }},
+  {id:'p-kb',  feed:'newest Kanban card', c:'curated', t:newestCardIso, what:'the newest card'},
+  {id:'p-tg',  feed:'digest record', c:'daily', t:function(){ return g(S.st || {},'digest.ts'); }},
+  {id:'p-hv',  feed:'harvard index', c:'daily', t:function(){ return g(S.hc || {},'_meta.computed_at_et') || g(S.st || {},'harvard.index_built'); }},
+  {id:'p-rt',  feed:'routines snapshot (list_triggers)', c:'curated', t:function(){ return g(S.reg || {},'claude.routines_snapshot_ts') || g(S.reg || {},'claude.routines_snapshot_date'); }, what:'the routines snapshot'},
+  {id:'p-vn',  feed:'ecosystem-registry.json (hand-edited)', c:'curated', t:function(){ return g(S.reg || {},'_meta.updated'); }, what:'the registry'},
+  {id:'p-dc',  feed:'ecosystem-registry.json (hand-edited)', c:'curated', t:function(){ return g(S.reg || {},'_meta.updated'); }, what:'the registry'},
+  {id:'p-ai',  feed:'ai-shelf.json (newest measured day)', c:'daily', t:shelfIso, what:'the newest shelf measurement'},
+  {id:'p-md',  feed:'construct-mods.json', c:'hourly', t:function(){ return g(S.md || {},'generated'); }},
+  {id:'p-sl',  feed:'b9-sales.json', c:'daily', t:function(){ return g(S.sl || {},'generated'); }, what:'the sales pull'},
+  {id:'p-op',  feed:'B9_BIDS.json (bid data)', c:'curated', t:function(){ return g(S.op || {},'data_updated') || g(S.op || {},'generated'); }, what:'the bid data'},
+  {id:'p-fw',  feed:'flywheels.json', c:'hourly', t:function(){ return g(S.fw || {},'generated'); },
+     sub:{feed:'project-doc list (work input)', c:'daily', t:function(){ return g(S.fw || {},'inputs.doc_list_written'); }, blind:function(){ return !!g(S.fw || {},'inputs.blind'); }}},
+  {id:'p-lc',  feed:'layer-counts.json', c:'hourly', t:function(){ return g(S.lc || {},'generated'); }}
+];
+function frT(v){ return (typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v)) ? v + 'T12:00:00' : v; }
+function frState(iso, cls){ var m = ageMin(frT(iso)), L = FR[cls]; return { m:m, st: !isFinite(m) ? 'f' : (m >= L.r ? 'f' : (m >= L.a ? 'w' : '')) }; }
+function renderFresh(){
+  var counts = {ok:0, w:0, f:0}, worst = [];
+  FRESH.forEach(function(F){
+    var p = document.getElementById(F.id); if(!p) return;
+    var a = frState(F.t(), F.c), L = FR[F.c], st = a.st, why = F.feed + ': ' + (isFinite(a.m) ? 'data ' + frAge(a.m) + ' old (' + fmtET(frT(F.t())) + ')' : 'not loaded') + ' · ' + L.n + ', amber after ' + frLim(L.a) + ', red after ' + frLim(L.r);
+    var line = '';
+    if(st) line = (F.what ? 'Data in this panel comes from ' + F.what + ', ' : 'This feed was written ') + (isFinite(a.m) ? frAge(a.m).replace('m',' min').replace('h',' h').replace('d',' days') + ' ago (' + fmtET(frT(F.t())) + ')' : 'never (not loaded)') + '. ' + (st === 'f' ? 'Red' : 'Amber') + ' past ' + frLim(st === 'f' ? L.r : L.a) + '.';
+    if(F.sub){ var b = frState(F.sub.t(), F.sub.c), bl = F.sub.blind && F.sub.blind(); var sst = bl ? 'f' : b.st;
+      why += ' · ' + F.sub.feed + ': ' + (isFinite(b.m) ? frAge(b.m) + ' old' : 'missing') + (bl ? ' (stale check blind)' : '');
+      if(sst === 'f' || (sst === 'w' && st !== 'f')){ st = sst; if(!bl) line = 'The work input (' + F.sub.feed + ') is ' + (isFinite(b.m) ? frAge(b.m) : 'missing') + ' old.'; } }
+    var hd = p.querySelector('.ph'), bd = p.querySelector('.pb'), el = hd.querySelector('.fr');
+    if(!el){ el = document.createElement('span'); el.className = 'fr'; var pk = hd.querySelector('.pk'); hd.insertBefore(el, pk); }
+    el.className = 'fr ' + st; el.title = why; el.setAttribute('aria-label', 'Data age ' + frAge(a.m) + (st === 'f' ? ', stale' : (st === 'w' ? ', getting old' : ', fresh')));
+    el.innerHTML = '<i></i>' + esc(frAge(a.m));
+    var old = bd.querySelector(':scope > .frline.frauto'); if(old) old.remove();
+    if(st && line && S.loaded){ var dv = document.createElement('div'); dv.className = 'alert frline frauto' + (st === 'f' ? ' f' : ''); dv.innerHTML = '<b>' + (st === 'f' ? 'Stale:' : 'Getting old:') + '</b> ' + esc(line); bd.insertBefore(dv, bd.firstChild); }
+    counts[st || 'ok']++; if(st) worst.push(p.querySelector('.pt').textContent);
+  });
+  var ch = $('#chipFresh'); if(!ch) return;
+  if(!S.loaded){ ch.className = 'chip'; ch.lastChild.textContent = 'FEEDS: LOADING'; return; }
+  ch.className = 'chip ' + (counts.f ? 'bad' : (counts.w ? 'off' : 'on'));
+  ch.lastChild.textContent = counts.f || counts.w ? 'FEEDS ' + (counts.f ? counts.f + ' RED' : '') + (counts.f && counts.w ? ' · ' : '') + (counts.w ? counts.w + ' AMBER' : '') : 'FEEDS ALL FRESH';
+  ch.title = counts.ok + ' fresh · ' + counts.w + ' amber · ' + counts.f + ' red' + (worst.length ? ' — ' + worst.join(', ') : '');
+}
+
+/* Who did the work (2026-12-10, V6 move 5) — reads layer-counts.json (~/Foundry/_construct/tools/layer_counts.py; counts only) */
+function renderLC(){
+  var o = S.lc, el = $('#b-lc'); if(!el) return;
+  if(!o){ el.innerHTML = '<div class="m dimt">' + (S.loaded ? 'layer-counts.json not published yet.' : 'Waiting for data…') + '</div>'; return; }
+  var L = o.layers || {};
+  function c(x, k){ return x && x[k] ? x[k] : {today:0, d7:0}; }
+  function nn(x){ return isNum(x) ? num(x) : '—'; }
+  function lastc(iso){ return iso ? '<span class="dimt">' + esc(ago(iso)) + '</span>' : '<span class="dimt">—</span>'; }
+  function nodata(lay){ return !lay || lay.status === 'no_data' || lay.status === 'error' || lay.status === 'unreadable'; }
+  var gk = L.gatekeeper || {}, hm = L.hermes || {}, ht = hm.total || {}, cl = L.claude || {}, mq = L.mac_queue || {}, fast = g(mq,'lanes.fast') || {}, run = g(mq,'lanes.runner') || {}, sc = L.sched || {}, wq = L.worker_queue || {}, kb = L.kanban || {}, dp = L.dispatch || {}, sk = L.skill_sync || {};
+  var tiles = [['Gatekeeper · 7 d', nodata(gk) ? '—' : nn(c(gk,'total').d7), c(gk,'total').d7 ? 'i' : 'w'],
+               ['Hermes agent runs · 7 d', nn(c(ht,'agent_completed').d7), c(ht,'agent_completed').d7 ? 'i' : 'w'],
+               ['Claude turns · 7 d', nodata(cl) ? '—' : nn(c(cl,'turns').d7), c(cl,'turns').d7 ? 'i' : 'w'],
+               ['Mac queue jobs · 7 d', nodata(mq) ? '—' : nn(c(fast,'jobs').d7 + c(run,'jobs').d7), 'i'],
+               ['Scheduled runs · 7 d', nodata(sc) ? '<span class="dimt">no data</span>' : nn(c(sc,'total').d7), nodata(sc) ? '' : 'i']];
+  var h = '<div class="stats s5">' + tiles.map(function(t){ return '<div class="stat ' + t[2] + '"><div class="v">' + t[1] + '</div><div class="k">' + t[0] + '</div></div>'; }).join('') + '</div>';
+  var rows = [];
+  function row(name, sub, a, b, last, state, isSub){ rows.push('<tr class="' + (isSub ? 'sub' : '') + '"><td><div>' + name + (state || '') + '</div>' + (sub ? '<div class="m">' + sub + '</div>' : '') + '</td><td class="nr">' + a + '</td><td class="nr">' + b + '</td><td class="nr hide-s">' + last + '</td></tr>'); }
+  function tagNo(){ return '<span class="tag d">no data yet</span>'; }
+  function tagIdle(){ return '<span class="tag w">idle 7 d</span>'; }
+  // Gatekeeper
+  if(nodata(gk)) row('Gatekeeper decisions', 'decisions.jsonl', '—', '—', '—', tagNo());
+  else { var bk = gk.by_kind || {}, ks = Object.keys(bk).sort(function(x,y){ return bk[y].d7 - bk[x].d7; });
+    row('Gatekeeper decisions', ks.map(function(k){ return esc(k) + ' ' + bk[k].d7; }).join(' · ') || 'none', nn(c(gk,'total').today), nn(c(gk,'total').d7), lastc(gk.last), c(gk,'total').d7 ? '' : tagIdle()); }
+  if(nodata(dp)) row('Dispatch log', 'dispatch.jsonl — every job routed through Gatekeeper', '—', '—', '—', tagNo());
+  else { var ex = dp.by || {}, exk = Object.keys(ex).sort(function(x,y){ return ex[y].d7 - ex[x].d7; }).slice(0,4);
+    row('Dispatch log', 'jobs routed through Gatekeeper · ' + nn(c(dp,'ok').d7) + ' ok · ' + nn(c(dp,'failed').d7) + ' failed · ' + nn(c(dp,'refused').d7) + ' held for Bobby (7 d)' + (exk.length ? '<br>' + exk.map(function(k){ return esc(k) + ' ' + ex[k].d7; }).join(' · ') : ''), nn(c(dp,'total').today), nn(c(dp,'total').d7), lastc(dp.last), c(dp,'failed').d7 ? '<span class="tag w">' + c(dp,'failed').d7 + ' failed</span>' : (c(dp,'total').d7 ? '' : tagIdle())); }
+  if(nodata(kb)) row('Kanban cards', 'cards.jsonl', '—', '—', '—', tagNo());
+  else row('Kanban cards', num(kb.all_time) + ' cards all time', nn(c(kb,'cards').today), nn(c(kb,'cards').d7), lastc(kb.last), c(kb,'cards').d7 ? '' : tagIdle());
+  // Hermes
+  row('Hermes agent runs', 'completed / failed sessions, all profiles', nn(c(ht,'agent_completed').today) + '<span class="dimt"> / ' + nn(c(ht,'agent_failed').today) + '</span>', nn(c(ht,'agent_completed').d7) + '<span class="dimt"> / ' + nn(c(ht,'agent_failed').d7) + '</span>', '', c(ht,'agent_completed').d7 ? (c(ht,'agent_failed').d7 ? '<span class="tag w">' + c(ht,'agent_failed').d7 + ' failed</span>' : '') : tagIdle());
+  var ps = hm.profiles || {};
+  Object.keys(ps).forEach(function(k){ var p = ps[k], ac = c(p,'agent_completed'), af = c(p,'agent_failed');
+    if(k === 'default' && !ac.d7 && !af.d7) return;
+    row(esc(k), '', nn(ac.today) + '<span class="dimt"> / ' + nn(af.today) + '</span>', nn(ac.d7) + '<span class="dimt"> / ' + nn(af.d7) + '</span>', lastc(p.last_agent), af.d7 ? '<span class="tag w">' + af.d7 + ' failed</span>' : (ac.d7 ? '' : '<span class="tag d">idle</span>'), true); });
+  var floor = ht.cron_d7_floor ? '≥ ' : '';
+  row('Hermes cron runs', 'scripts on the Mac · ' + nn(hm.cron_jobs_enabled) + ' jobs on' + (floor ? ' · log keeps its newest 1,000 runs, so 7 d is a floor' : ''), nn(c(ht,'cron_completed').today) + '<span class="dimt"> / ' + nn(c(ht,'cron_failed').today) + '</span>', floor + nn(c(ht,'cron_completed').d7) + '<span class="dimt"> / ' + nn(c(ht,'cron_failed').d7) + '</span>', '', c(ht,'cron_failed').d7 ? '<span class="tag w">' + c(ht,'cron_failed').d7 + ' failed</span>' : '');
+  if(nodata(wq)) row('Hermes worker queue', '_queue done / failed', '—', '—', '—', tagNo());
+  else row('Hermes worker queue', 'done / failed · ' + nn(wq.pending) + ' pending', nn(c(wq,'completed').today) + '<span class="dimt"> / ' + nn(c(wq,'failed').today) + '</span>', nn(c(wq,'completed').d7) + '<span class="dimt"> / ' + nn(c(wq,'failed').d7) + '</span>', lastc(wq.last), c(wq,'completed').d7 ? '' : tagIdle());
+  // Claude
+  if(nodata(cl)) row('Claude turns', 'construct-memory ledger', '—', '—', '—', tagNo());
+  else { var bt = cl.by_transport || {}; row('Claude turns', 'ledger · ' + nn(g(cl,'sessions.d7')) + ' sessions · ' + nn(cl.projects_7d) + ' projects (7 d)' + (bt.none && bt.none.d7 ? ' · ' + bt.none.d7 + ' with no transport' : ''), nn(c(cl,'turns').today), nn(c(cl,'turns').d7), lastc(cl.last), bt.none && bt.none.d7 ? '<span class="tag w">' + bt.none.d7 + ' unsynced</span>' : ''); }
+  if(nodata(sc)) row('Scheduled task runs', 'sched_status.jsonl', '—', '—', '—', tagNo());
+  else row('Scheduled task runs', 'sched_status.jsonl · ' + nn(c(sc,'ok').d7) + ' ok · ' + nn(c(sc,'failed').d7) + ' failed (7 d)', nn(c(sc,'total').today), nn(c(sc,'total').d7), lastc(sc.last), c(sc,'failed').d7 ? '<span class="tag w">' + c(sc,'failed').d7 + ' failed</span>' : '');
+  // Mac queue
+  if(nodata(mq)) row('Mac queue jobs', '_ans_tasks/_queue', '—', '—', '—', tagNo());
+  else { row('Mac queue · fast lane', 'q.sh jobs · ' + nn(c(fast,'failed').d7) + ' exited non-zero (7 d)', nn(c(fast,'jobs').today), nn(c(fast,'jobs').d7), lastc(mq.last), '');
+         row('Mac queue · ANS runner', 'one-lane runner', nn(c(run,'jobs').today), nn(c(run,'jobs').d7), '', '', true); }
+  // Skill sync
+  if(nodata(sk)) row('Skill sync to Hermes', 'skill_sync_status.json', '—', '—', '—', tagNo());
+  else { var f = sk.fields || {}; row('Skill sync to Hermes', nn(f.skills) + ' skills · ' + nn(f.added) + ' added · ' + nn(f.updated) + ' updated' + (f.newest_export ? ' · source ' + esc(f.newest_export) : ''), '', '', lastc(sk.last), f.ok === false ? '<span class="tag f">failed</span>' : ''); }
+  h += '<div class="sec opwrap"><div class="lbl"><span>Per layer · today since midnight ET · 7 days rolling</span><span class="mono dimt">' + esc(fmtET(o.generated)) + '</span></div>' +
+       '<table class="aieng lctab"><thead><tr><th>Layer</th><th class="nr">Today</th><th class="nr">7 days</th><th class="nr hide-s">Last</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>' +
+       '<div class="m dimt" style="font-size:12px;margin-top:6px">a / b = completed / failed. "no data yet" = that log is not being written yet. Counts only: no prompts, titles or names leave the Mac.</div></div>';
   el.innerHTML = h;
 }
 
@@ -1234,14 +1378,15 @@ function renderRelayChip(){
 /* ───────── data load (once, then every 60 s) ───────── */
 function gj(u){ return fetch(u + '?cb=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); }
 function loadData(){
-  return Promise.all([gj('./ecosystem-status.json'), gj('./ecosystem-registry.json'), gj('./hermes-status.json'), gj('./harvard-corpus-stats.json'), gj('./b9-opportunities.json'), gj('./construct-mods.json'), gj('./b9-sales.json'), gj('./ai-shelf.json'), gj('./flywheels.json')])
-    .then(function(r){ if(r[0]) S.st = r[0]; if(r[1]) S.reg = r[1]; if(r[2]) S.hv = r[2]; if(r[3]) S.hc = r[3]; if(r[4]) S.op = r[4]; if(r[5]) S.md = r[5]; if(r[6]) S.sl = r[6]; if(r[7]) S.ai = r[7]; if(r[8]) S.fw = r[8]; S.loaded = new Date(); renderAll(); });
+  return Promise.all([gj('./ecosystem-status.json'), gj('./ecosystem-registry.json'), gj('./hermes-status.json'), gj('./harvard-corpus-stats.json'), gj('./b9-opportunities.json'), gj('./construct-mods.json'), gj('./b9-sales.json'), gj('./ai-shelf.json'), gj('./flywheels.json'), gj('./layer-counts.json')])
+    .then(function(r){ if(r[0]) S.st = r[0]; if(r[1]) S.reg = r[1]; if(r[2]) S.hv = r[2]; if(r[3]) S.hc = r[3]; if(r[4]) S.op = r[4]; if(r[5]) S.md = r[5]; if(r[6]) S.sl = r[6]; if(r[7]) S.ai = r[7]; if(r[8]) S.fw = r[8]; if(r[9]) S.lc = r[9]; S.loaded = new Date(); renderAll(); });
 }
 function renderAll(){
   var d = D();
-  [renderSys, renderGK, renderKB, renderTG, renderHV, renderPF, renderRT, renderVN, renderDC, renderMD, renderSL, renderOP, renderAI, renderFW].forEach(function(f){ try{ f(d); }catch(e){ console.warn('panel render', e); } });
+  [renderSys, renderGK, renderKB, renderTG, renderHV, renderPF, renderRT, renderVN, renderDC, renderMD, renderSL, renderOP, renderAI, renderFW, renderLC].forEach(function(f){ try{ f(d); }catch(e){ console.warn('panel render', e); } });
   try{ buildMap(); }catch(e){ console.warn('map render', e); }
   renderDataChip();
+  try{ renderFresh(); }catch(e){ console.warn('freshness render', e); }
   if(S.sel && S.nodes[S.sel]) $('#nodecard').innerHTML = nodeDetail(S.sel);
 }
 function relayFetch(path, opts, timeout){
@@ -1561,6 +1706,7 @@ function init(){
     if(e.key === '0'){ resetView(); return; }
     if(e.key === 'm' || e.key === 'M'){ flashPanel('p-md', true); var mb = $('#p-md .px'); if(mb) mb.focus({preventScroll:true}); return; }
     if(e.key === 'a' || e.key === 'A'){ flashPanel('p-ai', true); var ab = $('#p-ai .px'); if(ab) ab.focus({preventScroll:true}); return; }
+    if(e.key === 'w' || e.key === 'W'){ flashPanel('p-lc', true); var wb = $('#p-lc .px'); if(wb) wb.focus({preventScroll:true}); return; }
     if(e.key === 'f' || e.key === 'F'){ flashPanel('p-fw', true); var fb = $('#p-fw .px'); if(fb) fb.focus({preventScroll:true}); return; }
     if(e.key === 'b' || e.key === 'B'){ flashPanel('p-op', true); var bb = $('#p-op .px'); if(bb) bb.focus({preventScroll:true}); return; }
     if(/^[1-9]$/.test(e.key)){ var p = document.querySelector('.panel[data-key="' + e.key + '"]'); if(p){ flashPanel(p.id, true); var b = p.querySelector('.px'); if(b) b.focus({preventScroll:true}); } }
