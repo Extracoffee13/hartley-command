@@ -4580,3 +4580,15 @@ lesson: Every big vendor now ships the same shape: a frontier planner hands step
 tags: pulse,mcp,ecosystem,daily
 confidence: 0.8
 ~~~
+
+~~~
+PRAXIS_INBOX
+agent: Pulse
+task: industry-pulse-ai
+date: 2026-12-10
+decision: Scanned the last 24h of the AI/agent ecosystem for The Construct.
+outcome: Claude Code 2.1.341 headless account-switch stop, background folder trust, sandbox credential change (yes); Anthropic async tools GA in Messages API / beta in Managed Agents (yes); HarnessTax paper on harness cost (yes); OpenAI custom GPTs retire Dec 11, actions don't migrate (maybe); AgentPhone $4.5M and Exa $500M agent infra (maybe)
+lesson: Unattended agents rarely fail on capability; they fail on the plumbing around them — an account check, a trust prompt, a credential the sandbox stops reading, or a tool list so long it doubles the bill. Each week, read the release notes for what changes in headless runs and trim each scheduled task to the permissions and connectors it actually uses.
+tags: pulse,mcp,ecosystem,daily
+confidence: 0.8
+~~~

@@ -1,51 +1,52 @@
 {
-  "generated": "2026-12-09T18:51:53+00:00",
-  "latest_date": "2026-12-09",
+  "generated": "2026-12-10T10:52:14+00:00",
+  "latest_date": "2026-12-10",
   "title": "Industry Pulse — AI / Agent Ecosystem",
   "bullets": [
     {
       "n": 1,
-      "title": "Google Gemini agent goes global (Dec 9): 'Minis' subagents with their own @agents email, Claude Opus 5.5/Sonnet 5.5 as model options, 300+ MCP connectors",
-      "summary": "Built on Gemini 4 Neon with Flash for simple steps; web, mobile, CLI, Slack and Workspace; built in for new Workspace Business customers, plus self-serve Team Standard/Premium plans (no prices given). Team minis get their own email, Calendar and Drive; the admin console offers least-privilege access, temporary VMs and required human approval before sensitive or external actions. OpenAI models arrive next week.",
+      "title": "Claude Code 2.1.341 (Dec 9): `claude -p` now stops before continuing another account's session; background sessions ask for folder trust; sandbox stops reading saved SSH/cloud logins",
+      "summary": "Rolling out: headless runs halt when a session belongs to a different account or API key unless --allow-account-switch or CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 is set; demo/background sessions need projects[path].hasTrustDialogAccepted=true; sandboxed commands no longer read SSH/cloud credentials by default (sandbox.filesystem.allowRead or sandbox.credentials.preset). Also fixes scheduled tasks sometimes running in several sessions at once, and limited claude.ai connectors now ask before every use.",
       "tag": "yes",
-      "how": "PRAGMA: Workspace clients can now switch agents on from the admin console. Write a short Gemini-agent rollout playbook: start read-only on one connector, give each mini its own identity, require approval for anything external. The Construct: third vendor this week to give agents their own email identity; Claude runs inside it, so no reason to migrate.",
-      "url": "https://siliconangle.com/2026/12/09/google-just-unleashed-gemini-agent-to-transform-the-way-people-get-work-done/"
-    },
-    {
-      "n": 2,
-      "title": "Claude Code 2.1.340 (Dec 8): accept-edits mode asks before every mv; scheduled/headless runs need a Bash(mv *) allow rule; background computer use on macOS 15+",
-      "summary": "Also adds lockedEffortLevel to managed settings and makes auto mode block flagged MCP browser/simulator actions even when a rule allows them; 44 fixes. 2.1.339 (Dec 7) added Haiku 5.5 on Bedrock/Vertex/Foundry.",
-      "tag": "yes",
-      "how": "The Construct: scheduled tasks and Hermes workers that move or rename files can now stall on an unanswered prompt. Add a scoped Bash(mv *) allow rule to those tasks today and check their next runs. Test background computer use on one non-customer Mac-runner job.",
+      "how": "The Construct: three new ways for unattended runs to stall silently. Check the Mac-runner and Hermes headless jobs today: pre-accept folder trust for each project path, set the account-switch flag only where a job truly resumes another account's session, and add an allowRead entry for any job that pushes over SSH (e.g. the pragma-daily git push if it runs sandboxed). Watch today's 06:20 ET push.",
       "url": "https://code.claude.com/docs/en/changelog"
     },
     {
-      "n": 3,
-      "title": "Google Nano Banana 3 (Dec 8): image model that returns SVG vector files, splits images into editable layers and makes transparent-background logos",
-      "summary": "Object isolation by tap or prompt, background/object/text layer separation with the hidden parts filled in, transparent cutouts, legible and translatable text, recolor by hex code and restyle by font name, SVG output with editable text in the Gemini API (paid tier) and Google Flow, native 1K/2K with 4K/8K upscaling; also in AI Studio, Antigravity, Adobe, Figma Weave and Google Ads. No API price on Google's page.",
+      "n": 2,
+      "title": "Anthropic async tools (Dec 9): GA in the Messages API, public beta in Claude Managed Agents — Claude keeps working while long tools run",
+      "summary": "A tool can tell Claude its result will arrive later; Claude carries on with other work (and answers messages) and picks up the result when the app sends it. Works with existing tool definitions, chosen call by call; Opus 4.8 and newer; on Managed Agents one session setting covers built-in tools, MCP servers and custom tools. Same day: Explore (beta) directory for browsing and remixing shared artifacts.",
       "tag": "yes",
-      "how": "Brand 9 Signs: the closest thing yet to a model that hands back cut-ready art — test it this week on the logo designer and logo rescue pages (/shop/logo-designer/, /shop/logo-cleanup/): run 10 real low-res customer logos through SVG output, then put each through the existing vector/fabrication 'Builds as' check before anything reaches a print file. Hex recolor maps straight to brand-palette matching. The Construct: candidate image backend for Vector.",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+      "how": "The Construct: fits our slowest steps — Vironbox/3ds Max renders, Signs365 partner-cart runs, big GSC/index sweeps. Pilot one Managed Agents session with async_tools on so the agent drafts the customer email or report while the render/order runs, instead of polling or blocking.",
+      "url": "https://claude.com/blog/async-tools"
+    },
+    {
+      "n": 3,
+      "title": "arXiv 2612.05657 'HarnessTax' (Stoica, Zaharia et al.): the harness barely changes success rate but changes cost up to 3x",
+      "summary": "8 models x 3 harnesses (Claude Code, Codex, Pi) x 4 benchmarks. Claude Code cost 2.1x Pi on Terminal-Bench 4.0 with Fable 5 at no detectable success difference; Codex subagents tripled cost on Terminal-Bench 2.0 with no gain. Much of the extra cost is system prompt, tool definitions and context re-sent every call — including tools the model never uses.",
+      "tag": "yes",
+      "how": "The Construct: our sessions load hundreds of connector tools (Higgsfield, QuickBooks, Windsor...) that a given scheduled task never calls. Give each recurring task only the connectors it needs, and don't spawn subagents by default; measure token cost per run before and after on two daily tasks.",
+      "url": "https://arxiv.org/abs/2612.05657"
     },
     {
       "n": 4,
-      "title": "arXiv 2612.12725 'What Makes an Agent Skill Effective?' (Dec 8): a skill lifted Claude Haiku 4.5 from 30.6% to 88.9% on SWE-bench Lite",
-      "summary": "1,728-run ablation of skills built from four sections (procedure, examples, validation, recovery). Most of the gain came from telling the agent where to look; a weaker model with a skill beat a stronger one without; removing the procedure most delayed the first useful action; skills added nothing where the task already named the target.",
-      "tag": "yes",
-      "how": "The Construct: audit our installed skills for the three things the paper says matter — the specific facts the agent needs (paths, URLs, which file/tab), an ordered procedure, and steps the agent can actually execute in its environment. Cut generic advice. Also supports routing more scheduled tasks to cheaper models when a good skill exists.",
-      "url": "https://arxiv.org/abs/2612.12725"
+      "title": "OpenAI retires custom GPTs on Dec 11 (tomorrow) — they become plugins (skills + MCP), and custom actions do NOT carry over",
+      "summary": "GPT instructions migrate into a skill inside a plugin, knowledge files become reference files, connected apps carry over; custom actions must be rebuilt as a connector or custom MCP server; migrated plugins start private and the GPT's model choice does not transfer. Qualifying Enterprise deferrals run to Feb 11, 2027.",
+      "tag": "maybe",
+      "how": "PRAGMA: the apply form already asks prospects to list custom GPTs — any that relied on actions break tomorrow. Offer a fixed-price 'GPT-to-plugin + MCP rebuild' as an entry service. The Construct: no custom GPT links found in AP-v2, but confirm the B9 ChatGPT sales work doesn't depend on one.",
+      "url": "https://help.openai.com/en/articles/20001519"
     },
     {
       "n": 5,
-      "title": "Meta Muse Ember 1.1 (Dec 8): small subagent model at $0.07/$0.35 per 1M tokens, 30% cheaper than 1.0, free for the first week",
-      "summary": "Built to run steps handed down by a frontier planner. Meta reports 54% on Terminal-Bench 4.1-AA against Claude Haiku 5.5's 33.3% (vendor claim); no long-context surcharge over 200K tokens; available in Muse Code and the Meta Model API.",
+      "title": "Agent infrastructure money (Dec 9): AgentPhone $4.5M seed for agent phone numbers; Exa $500M Series D at $7B; OpenAI testing its ChatGPT agent placing phone calls",
+      "summary": "AgentPhone (YC) lets an agent sign itself up via one API for a number with voice, SMS, RCS, iMessage and WhatsApp, with carrier compliance handled (US/Canada/UK). Exa, led by Menlo, is widening from web search to a data engine for agents (flights, 2B+ financial documents, paid vendor data). OpenAI says its agent always discloses it is an AI on calls.",
       "tag": "maybe",
-      "how": "The Construct: candidate cheap worker for high-volume Hermes subtasks (tagging, extraction, file triage). During the free week, run one non-customer worker on it and judge it against Haiku 5.5 on our own gates; customer-facing sends stay on Claude.",
-      "url": "https://siliconangle.com/2026/12/08/meta-launches-muse-ember-1-1-with-major-efficiency-improvements/"
+      "how": "Brand 9 Signs: a dedicated agent line for order-status texts and Signs365/freight follow-ups is now buyable off the shelf — trial only on vendor/freight calls first, with AI disclosure, never customer sales calls without Bobby's sign-off. The Construct: third 'agents get their own identity' signal this week.",
+      "url": "https://techcrunch.com/2026/12/09/agentphone-raises-4-5m-to-give-ai-agents-their-own-phone-numbers/"
     }
   ],
-  "praxis_lesson": "Every big vendor now ships the same shape: a frontier planner hands steps to cheap subagents, each subagent has its own identity, and a person approves anything external. The Construct already works this way, so our edge is the skills and gates, not the model. Keep investing there, and treat models as swappable parts that must pass our checks.",
+  "praxis_lesson": "Unattended agents rarely fail on capability; they fail on the plumbing around them — an account check, a trust prompt, a credential the sandbox stops reading, or a tool list so long it doubles the bill. Each week, read the release notes for what changes in headless runs and trim each scheduled task to the permissions and connectors it actually uses.",
   "history": [
+    "2026-12-10",
     "2026-12-09",
     "2026-12-08",
     "2026-12-07",
@@ -58,7 +59,6 @@
     "2026-11-30",
     "2026-11-29",
     "2026-11-28",
-    "2026-11-27",
-    "2026-11-26"
+    "2026-11-27"
   ]
 }
