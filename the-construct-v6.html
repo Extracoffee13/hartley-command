@@ -439,7 +439,7 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
   </section>
 
   <div class="colR">
-    <section class="panel" id="p-kb" data-key="3"><div class="ph"><span class="pt">Kanban</span><span class="ps">Gatekeeper cards on the Hermes board</span><span class="pk">3</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-kb"></div></section>
+    <section class="panel" id="p-kb" data-key="3"><div class="ph"><span class="pt">Kanban</span><span class="ps">Open and done work by layer · 7 days</span><span class="pk">3</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-kb"></div></section>
     <section class="panel" id="p-tg" data-key="4"><div class="ph"><span class="pt">Telegram digest</span><span class="ps">Daily brief to Bobby</span><span class="pk">4</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-tg"></div></section>
   </div>
 
@@ -467,7 +467,7 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
     <section class="panel" id="p-fw" data-key="f"><div class="ph"><span class="pt">Skills &amp; flywheels</span><span class="ps">Every domain · lessons, freshness, Hermes sync · aggregates only</span><span class="pk">F</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-fw"></div></section>
   </div>
 </main>
-<footer id="foot">V6 · reads ecosystem-status.json, ecosystem-registry.json, hermes-status.json, harvard-corpus-stats.json, b9-opportunities.json, construct-mods.json, b9-sales.json, ai-shelf.json, flywheels.json and layer-counts.json once on load, then every 60 s · every panel shows its data age: amber/red past its limit (status feeds 2 h / 6 h, daily feeds 26 h / 50 h, hand-curated 7 d / 14 d) · voice relay: 127.0.0.1:8787 on Bobby's Mac</footer>
+<footer id="foot">V6 · reads ecosystem-status.json, ecosystem-registry.json, hermes-status.json, harvard-corpus-stats.json, b9-opportunities.json, construct-mods.json, b9-sales.json, ai-shelf.json, flywheels.json, layer-counts.json and kanban-live.json once on load, then every 60 s · every panel shows its data age: amber/red past its limit (status feeds 2 h / 6 h, daily feeds 26 h / 50 h, hand-curated 7 d / 14 d) · voice relay: 127.0.0.1:8787 on Bobby's Mac</footer>
 
 <div class="backdrop" id="backdrop"></div>
 <div class="help" id="help" role="dialog" aria-modal="true" aria-label="Help">
@@ -685,7 +685,28 @@ function renderGK(d){
   $('#b-gk').innerHTML = h;
 }
 
+/* Kanban from kanban-live.json (2026-12-10): dispatch log + Mac schedule + Hermes sessions, written by dashboard_daily.py
+   every 15 min. Job ids, layers and profiles only. Falls back to the old cards board if the feed is missing. */
+function renderKBL(){
+  var o = S.kl, c = o.counts || {}, by = o.by_layer || {};
+  var h = '<div class="stats kb">' + [['Waiting', c.waiting, c.waiting ? '' : ''], ['Running', c.running, c.running ? 'i' : ''], ['Stuck', c.stuck, c.stuck ? 'w' : ''],
+    ['Review', c.review, ''], ['Done 24h', c.done_24h, c.done_24h ? 'i' : '']].map(function(x){ return stat(x[1] == null ? '—' : num(x[1]), x[0], x[2]); }).join('') + '</div>';
+  var ks = Object.keys(by).sort(function(a, b){ return (by[b].done + by[b].open + by[b].stuck) - (by[a].done + by[a].open + by[a].stuck); });
+  h += '<div class="sec"><div class="lbl"><span>By layer · 7 days</span><span class="mono dimt">open · stuck · done</span></div><table class="tb">';
+  ks.forEach(function(k){ var b = by[k]; h += '<tr><td>' + esc(k) + '</td><td class="nr">' + num(b.open) + '</td><td class="nr ' + (b.stuck ? 'warn' : '') + '">' + num(b.stuck) + '</td><td class="nr">' + num(b.done) + '</td></tr>'; });
+  h += '</table></div>';
+  var rec = arr(o.recent);
+  h += '<div class="sec"><div class="lbl"><span>Latest work</span><span class="mono dimt">' + esc(fmtET(o.generated)) + '</span></div>';
+  if(!rec.length) h += '<div class="m dimt">No work logged in 7 days.</div>';
+  else { h += '<ul class="rows">';
+    rec.forEach(function(x, i){ var tg = x.status === 'stuck' ? 'f' : (x.status === 'done' ? '' : (x.status === 'running' ? '' : 'w'));
+      h += '<li class="row' + (i >= 6 ? ' more' : '') + '"><div class="n"><div class="t"><span class="tag ' + tg + '">' + esc(x.status) + '</span> <span class="mono">' + esc(x.label) + '</span></div><div class="m mono dimt">' + esc(x.who) + ' · ' + esc(x.layer) + ' · ' + esc(ago(x.when)) + '</div></div></li>'; });
+    h += '</ul>' + (rec.length > 6 ? '<div class="m dimt" style="font-size:12px">Expand ⤢ for ' + (rec.length - 6) + ' more.</div>' : ''); }
+  h += '<div class="m dimt" style="font-size:12px;margin-top:6px">From the dispatch log, the Mac schedule and Hermes sessions. Ids and layers only.</div></div>';
+  $('#b-kb').innerHTML = h;
+}
 function renderKB(d){
+  if(S.kl) return renderKBL();
   var kb = d.kb;
   var h = '<div class="stats kb">';
   d.buckets.forEach(function(b){
@@ -798,7 +819,8 @@ function renderVN(d){
   var h = '<ul class="rows">';
   vs.forEach(function(v){ var paused = String(v.status).toLowerCase() === 'paused';
     var nm = v.link ? '<a href="' + esc(v.link) + '" target="_blank" rel="noopener">' + esc(v.name) + '</a>' : esc(v.name);
-    h += '<li class="row"><div class="n"><div class="t">' + nm + (paused ? ' <span class="tag w">paused</span>' : '') + '</div><div class="m ' + (paused ? 'clamp' : '') + '">' + esc(v.focus || '') + '</div></div></li>'; });
+    var a = v.activity, act = a ? '<div class="m mono dimt" style="font-size:12px">7 d: ' + num(a.docs_7d) + ' project docs · ' + num(a.claude_turns_7d) + ' Claude turns' + (a.last_doc ? ' · last doc ' + esc(String(a.last_doc).slice(5)) : '') + '</div>' : '';
+    h += '<li class="row"><div class="n"><div class="t">' + nm + (paused ? ' <span class="tag w">paused</span>' : '') + '</div><div class="m ' + (paused ? 'clamp' : '') + '">' + esc(v.focus || '') + (v.focus_asof ? ' <span class="dimt">(as of ' + esc(String(v.focus_asof).slice(5)) + ')</span>' : '') + '</div>' + act + '</div></li>'; });
   $('#b-vn').innerHTML = h + '</ul>';
 }
 function renderDC(d){
@@ -937,10 +959,23 @@ function renderOP(){
   var o = S.op, el = $('#b-op'); if(!el) return;
   if(!o){ el.innerHTML = '<div class="m dimt">' + (S.loaded ? 'b9-opportunities.json not published yet.' : 'Waiting for data…') + '</div>'; return; }
   var s = o.summary || {}, gates = arr(o.gates), ops = arr(o.opportunities);
+  if(o.pipeline){ var live = ops.filter(function(x){ return x.days_left == null || x.days_left >= 0; });
+    s = Object.assign({}, s, { open_bids: live.filter(function(x){ return /federal|county|state|city/.test(x.kind || ''); }).length,
+      targets: live.filter(function(x){ return x.kind === 'private'; }).length, red: live.filter(function(x){ return x.alarm === 'red'; }).length }); }
   var tiles = [['Open bids', s.open_bids, ''], ['Targets', s.targets, ''], ['Act now', s.red, s.red ? 'f' : ''],
                ['Gates open', (s.gates_open || 0) + '<small> / ' + (s.gates_total || 0) + '</small>', s.gates_open ? 'w' : ''],
                ['Drafts waiting', s.drafts_waiting, s.drafts_waiting ? 'w' : '']];
   var h = '<div class="stats s5">' + tiles.map(function(t){ return '<div class="stat ' + t[2] + '"><div class="v">' + (t[1] == null ? '—' : t[1]) + '</div><div class="k">' + t[0] + '</div></div>'; }).join('') + '</div>';
+  var pl = o.pipeline;
+  if(pl){ var pst = pl.project_docs_by_stage || {};
+    h += '<div class="sec"><div class="lbl"><span class="m">Estimate and job pipeline · last ' + num(pl.window_days) + ' days · counts only</span><span class="m mono dimt">' + esc(fmtET(pl.asof)) + '</span></div><div class="opgates">' +
+      '<span class="opgate decide">drafted or in progress<small>' + num(pst.drafted) + '</small></span>' +
+      '<span class="opgate decide">sent to customer<small>' + num(pst.sent) + '</small></span>' +
+      '<span class="opgate">ordered or paid<small>' + num(pst.ordered_or_paid) + '</small></span>' +
+      '<span class="opgate">shop paid orders · 7 d<small>' + (pl.paid_orders_7d == null ? '—' : num(pl.paid_orders_7d)) + '</small></span>' +
+      '<span class="opgate decide">open shop carts · 30 d<small>' + (pl.open_carts_30d == null ? '—' : num(pl.open_carts_30d)) + '</small></span>' +
+      '<span class="opgate">gov scan (GPO + SAM)<small>' + esc(pl.gov_scan_last ? String(pl.gov_scan_last).slice(5) : 'none') + '</small></span>' +
+      '</div><div class="m dimt" style="font-size:12px;margin-top:6px">Stages are read from the names of project docs (estimates, decks, carts). Bid board below last hand-edited ' + esc(pl.bid_board_last_edit ? fmtET(pl.bid_board_last_edit) : '—') + (pl.closed_bids_on_board ? ' · ' + pl.closed_bids_on_board + ' closed bids folded away (expand ⤢)' : '') + '.</div></div>'; }
   h += '<div class="sec"><div class="lbl"><span class="m">Readiness gates — what stands between B9 and bidding</span><span class="m mono dimt">' + esc(fmtET(o.generated)) + '</span></div><div class="opgates">';
   gates.forEach(function(g){ var st = g.status === 'done' ? '' : g.status;
     h += '<span class="opgate ' + esc(st) + '" title="' + esc(g.name + ' — ' + (g.next || '')) + '">' + esc(g.short) + '<small>' + esc(g.status === 'done' ? 'done' : g.owner) + (g.unlocks ? ' · ' + g.unlocks + (g.unlocks === 1 ? ' bid' : ' bids') : '') + '</small></span>'; });
@@ -950,7 +985,7 @@ function renderOP(){
     var due = x.due ? esc(x.due.slice(5)) + (x.days_left != null ? '<div class="m">' + (x.days_left >= 0 ? x.days_left + 'd' : 'closed') + '</div>' : '') : '<span class="dimt">rolling</span>';
     var nm = x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.name) + '</a>' : esc(x.name);
     var tag = x.alarm === 'red' ? 'f' : (x.alarm === 'amber' ? 'w' : (x.status === 'watch' ? 'd' : ''));
-    h += '<tr class="' + (i >= 8 ? 'more' : '') + '"><td class="mono">' + due + '</td><td><div>' + nm + '</div><div class="m">' + esc([x.agency, x.where].filter(Boolean).join(' · ')) + '</div></td>'
+    h += '<tr class="' + ((i >= 8 || (o.pipeline && x.days_left != null && x.days_left < 0)) ? 'more' : '') + '"><td class="mono">' + due + '</td><td><div>' + nm + '</div><div class="m">' + esc([x.agency, x.where].filter(Boolean).join(' · ')) + '</div></td>'
       + '<td class="hide-s">' + esc(x.value || '') + '</td><td><span class="tag ' + tag + '">' + esc(x.alarm === 'red' ? 'act now' : x.status) + '</span></td>'
       + '<td class="hide-s">' + esc(arr(x.blocked_by).join(', ') || '—') + '</td><td class="hide-s"><div class="m clamp">' + esc(x.next || '') + '</div></td></tr>'; });
   h += '</tbody></table>' + (ops.length > 8 ? '<div class="m dimt" style="font-size:12px;margin-top:6px">Expand ⤢ for all ' + ops.length + '.</div>' : '') + '</div>';
@@ -972,16 +1007,16 @@ var FRESH = [
   {id:'p-sys', feed:'ecosystem-status.json', c:'hourly', t:function(){ return g(S.st || {},'generated'); }},
   {id:'p-gk',  feed:'ecosystem-status.json', c:'hourly', t:function(){ return g(S.st || {},'generated'); }},
   {id:'p-pf',  feed:'ecosystem-status.json', c:'hourly', t:function(){ return g(S.st || {},'generated'); }},
-  {id:'p-kb',  feed:'newest Kanban card', c:'curated', t:newestCardIso, what:'the newest card'},
+  {id:'p-kb',  feed:'kanban-live.json', c:'hourly', t:function(){ return S.kl ? S.kl.generated : newestCardIso(); }, what:'the work board'},
   {id:'p-tg',  feed:'digest record', c:'daily', t:function(){ return g(S.st || {},'digest.ts'); }},
   {id:'p-hv',  feed:'harvard index', c:'daily', t:function(){ return g(S.hc || {},'_meta.computed_at_et') || g(S.st || {},'harvard.index_built'); }},
   {id:'p-rt',  feed:'routines snapshot (list_triggers)', c:'curated', t:function(){ return g(S.reg || {},'claude.routines_snapshot_ts') || g(S.reg || {},'claude.routines_snapshot_date'); }, what:'the routines snapshot'},
-  {id:'p-vn',  feed:'ecosystem-registry.json (hand-edited)', c:'curated', t:function(){ return g(S.reg || {},'_meta.updated'); }, what:'the registry'},
-  {id:'p-dc',  feed:'ecosystem-registry.json (hand-edited)', c:'curated', t:function(){ return g(S.reg || {},'_meta.updated'); }, what:'the registry'},
+  {id:'p-vn',  feed:'ecosystem-registry.json (daily job)', c:'daily', t:function(){ return g(S.reg || {},'_meta.auto_refreshed') || g(S.reg || {},'_meta.updated'); }, what:'the daily registry refresh'},
+  {id:'p-dc',  feed:'ecosystem-registry.json (daily job)', c:'daily', t:function(){ return g(S.reg || {},'_meta.auto_refreshed') || g(S.reg || {},'_meta.updated'); }, what:'the daily registry refresh'},
   {id:'p-ai',  feed:'ai-shelf.json (newest measured day)', c:'daily', t:shelfIso, what:'the newest shelf measurement'},
   {id:'p-md',  feed:'construct-mods.json', c:'hourly', t:function(){ return g(S.md || {},'generated'); }},
   {id:'p-sl',  feed:'b9-sales.json', c:'daily', t:function(){ return g(S.sl || {},'generated'); }, what:'the sales pull'},
-  {id:'p-op',  feed:'B9_BIDS.json (bid data)', c:'curated', t:function(){ return g(S.op || {},'data_updated') || g(S.op || {},'generated'); }, what:'the bid data'},
+  {id:'p-op',  feed:'pipeline (project-doc list) + B9_BIDS.json', c:'daily', t:function(){ return g(S.op || {},'data_updated') || g(S.op || {},'generated'); }, what:'the bid data'},
   {id:'p-fw',  feed:'flywheels.json', c:'hourly', t:function(){ return g(S.fw || {},'generated'); },
      sub:{feed:'project-doc list (work input)', c:'daily', t:function(){ return g(S.fw || {},'inputs.doc_list_written'); }, blind:function(){ return !!g(S.fw || {},'inputs.blind'); }}},
   {id:'p-lc',  feed:'layer-counts.json', c:'hourly', t:function(){ return g(S.lc || {},'generated'); }}
@@ -1378,8 +1413,8 @@ function renderRelayChip(){
 /* ───────── data load (once, then every 60 s) ───────── */
 function gj(u){ return fetch(u + '?cb=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); }
 function loadData(){
-  return Promise.all([gj('./ecosystem-status.json'), gj('./ecosystem-registry.json'), gj('./hermes-status.json'), gj('./harvard-corpus-stats.json'), gj('./b9-opportunities.json'), gj('./construct-mods.json'), gj('./b9-sales.json'), gj('./ai-shelf.json'), gj('./flywheels.json'), gj('./layer-counts.json')])
-    .then(function(r){ if(r[0]) S.st = r[0]; if(r[1]) S.reg = r[1]; if(r[2]) S.hv = r[2]; if(r[3]) S.hc = r[3]; if(r[4]) S.op = r[4]; if(r[5]) S.md = r[5]; if(r[6]) S.sl = r[6]; if(r[7]) S.ai = r[7]; if(r[8]) S.fw = r[8]; if(r[9]) S.lc = r[9]; S.loaded = new Date(); renderAll(); });
+  return Promise.all([gj('./ecosystem-status.json'), gj('./ecosystem-registry.json'), gj('./hermes-status.json'), gj('./harvard-corpus-stats.json'), gj('./b9-opportunities.json'), gj('./construct-mods.json'), gj('./b9-sales.json'), gj('./ai-shelf.json'), gj('./flywheels.json'), gj('./layer-counts.json'), gj('./kanban-live.json')])
+    .then(function(r){ if(r[0]) S.st = r[0]; if(r[1]) S.reg = r[1]; if(r[2]) S.hv = r[2]; if(r[3]) S.hc = r[3]; if(r[4]) S.op = r[4]; if(r[5]) S.md = r[5]; if(r[6]) S.sl = r[6]; if(r[7]) S.ai = r[7]; if(r[8]) S.fw = r[8]; if(r[9]) S.lc = r[9]; if(r[10]) S.kl = r[10]; S.loaded = new Date(); renderAll(); });
 }
 function renderAll(){
   var d = D();
