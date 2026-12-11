@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T16:00:23+00:00",
+ "generated": "2026-12-11T17:00:23+00:00",
  "writer": "ecosystem-status-writer",
  "hermes": {
   "version": "1.0.0",
@@ -18,8 +18,8 @@
    {
     "name": "ops-worker",
     "model": "deepseek/deepseek-v4-flash",
-    "sessions_30d": 63,
-    "cost_30d": 3.38,
+    "sessions_30d": 74,
+    "cost_30d": 3.4,
     "retire": false
    },
    {
@@ -52,11 +52,11 @@
    }
   ],
   "usage_30d": {
-   "sessions": 114,
-   "cost_usd": 3.98,
-   "input_tokens": 2023662,
-   "output_tokens": 224923,
-   "cache_read_tokens": 23705607
+   "sessions": 125,
+   "cost_usd": 4.0,
+   "input_tokens": 2100711,
+   "output_tokens": 230566,
+   "cache_read_tokens": 24027911
   },
   "cron": {
    "total": 311,
@@ -132,7 +132,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T10:30",
+     "last_run": "2026-12-11T11:30",
      "schedule": "*/30 * * * *",
      "error": ""
     },
@@ -142,7 +142,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T10:45",
+     "last_run": "2026-12-11T11:45",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -152,7 +152,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T11:00",
+     "last_run": "2026-12-11T12:00",
      "schedule": "0 * * * *",
      "error": ""
     },
@@ -212,7 +212,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T10:45",
+     "last_run": "2026-12-11T11:45",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -242,7 +242,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T10:00",
+     "last_run": "2026-12-11T11:00",
      "schedule": "0 * * * *",
      "error": ""
     },
@@ -262,7 +262,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T11:00",
+     "last_run": "2026-12-11T11:45",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -322,7 +322,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T11:00",
+     "last_run": "2026-12-11T11:30",
      "schedule": "*/5 * * * *",
      "error": ""
     },
@@ -352,7 +352,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T11:00",
+     "last_run": "2026-12-11T12:00",
      "schedule": "* * * * *",
      "error": ""
     },
@@ -382,7 +382,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T10:45",
+     "last_run": "2026-12-11T11:45",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -402,7 +402,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T08:00",
+     "last_run": "2026-12-11T12:00",
      "schedule": "0 */4 * * *",
      "error": ""
     },
@@ -422,7 +422,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T10:45",
+     "last_run": "2026-12-11T11:45",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -432,7 +432,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T11:00",
+     "last_run": "2026-12-11T11:30",
      "schedule": "*/30 * * * *",
      "error": ""
     },
@@ -452,7 +452,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T10:45",
+     "last_run": "2026-12-11T11:45",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -462,7 +462,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T10:55",
+     "last_run": "2026-12-11T11:55",
      "schedule": "*/5 * * * *",
      "error": ""
     }
@@ -480,18 +480,18 @@
    "jev_p50_ms": 307
   },
   "decisions": {
-   "total": 3080,
-   "last_24h": 915,
+   "total": 3232,
+   "last_24h": 1027,
    "to_claude": 0,
    "by_mode": {
     "testing": 37,
-    "jev-primary": 3042,
+    "jev-primary": 3194,
     "jev-down->laya-vote": 1
    },
    "picks": {
     "publisher": 14,
-    "ops-worker": 1002,
-    "orchestrator": 102,
+    "ops-worker": 1143,
+    "orchestrator": 108,
     "research-analyst": 34,
     "vector-design": 27
    }
@@ -547,12 +547,32 @@
  },
  "kanban": {
   "counts": {
-   "blocked": 12,
+   "blocked": 14,
    "done": 24,
    "todo": 7
   },
   "done_24h": 2,
   "recent": [
+   {
+    "id": "t_49214f33",
+    "title": "Carma Parrish GKX4: placed 1379, update email DRY",
+    "profile": "ops-worker",
+    "status": "blocked",
+    "by": "claude-b9-site",
+    "when": "12-11 11:48",
+    "check": false,
+    "summary": ""
+   },
+   {
+    "id": "t_b2a51ba3",
+    "title": "Tiffany Colton feather flag: waiting on her design/item/address reply,",
+    "profile": "ops-worker",
+    "status": "blocked",
+    "by": "claude-b9-site",
+    "when": "12-11 11:01",
+    "check": false,
+    "summary": ""
+   },
    {
     "id": "t_dd655574",
     "title": "Cassandra (Lennar JAX) Saddle Oaks topo table decks rev3: DRY since 12",
@@ -630,26 +650,6 @@
     "status": "blocked",
     "by": "claude-b9-site",
     "when": "12-11 10:23",
-    "check": false,
-    "summary": ""
-   },
-   {
-    "id": "t_41b3a87d",
-    "title": "B9 shop: backfill lead-order ship_members gap + audit remaining fulfil",
-    "profile": "ops-worker",
-    "status": "todo",
-    "by": "ops-worker",
-    "when": "12-10 15:45",
-    "check": false,
-    "summary": ""
-   },
-   {
-    "id": "t_5fbe46fc",
-    "title": "Shipping fix across Brand 9 shop: audit every product and ship-group s",
-    "profile": "ops-worker",
-    "status": "blocked",
-    "by": "gatekeeper",
-    "when": "12-10 15:33",
     "check": false,
     "summary": ""
    }
