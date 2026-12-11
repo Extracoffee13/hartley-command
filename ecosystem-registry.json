@@ -3,7 +3,7 @@
   "updated": "2026-11-20",
   "note": "Human-curated facts that no script can observe (who the agents are, which ventures are live, owner decisions). Live numbers come from ecosystem-status.json. Edit this file when something is added or dropped.",
   "routines_refreshed": "2026-12-10T14:26:20+00:00",
-  "auto_refreshed": "2026-12-11T12:53:13-05:00",
+  "auto_refreshed": "2026-12-11T14:52:32-05:00",
   "auto_note": "routines, venture activity and new decisions are refreshed daily by dashboard_daily.py; venture focus text is hand-edited (focus_asof)"
  },
  "claude": {
@@ -75,7 +75,7 @@
     "name": "Mac · dashboard-daily",
     "when": "Daily 06:50 ET (Mac)",
     "last": "succeeded 12-11",
-    "run_s": 6,
+    "run_s": 2,
     "short_run": false,
     "mac": true
    },
@@ -99,7 +99,7 @@
     "name": "Mac · paid-not-placed",
     "when": "Mon-Fri 08:37 / 13:37 ET (Mac)",
     "last": "succeeded 12-11",
-    "run_s": 19,
+    "run_s": 33,
     "short_run": false,
     "mac": true
    },
@@ -302,7 +302,7 @@
    "activity": {
     "docs_7d": 157,
     "last_doc": "2026-12-11",
-    "claude_turns_7d": 254
+    "claude_turns_7d": 250
    }
   },
   {
@@ -355,6 +355,10 @@
   }
  ],
  "decisions": [
+  {
+   "date": "2026-12-11",
+   "what": "V6 dashboard honesty pass: Kanban now reads the Hermes board (kanban.db) as layer board; fast-lane commands that exit non-zero count as failed, not stuck; B9 pipeline shows paid-not-placed > 24 h from the scheduled check (aggregate only)."
+  },
   {
    "date": "2026-12-10",
    "what": "Construct V6 rebuild moves 1–5 live: Gatekeeper in front of the fast lane (dispatch log), Hermes runs measured work, Mac scheduler (com.hartley.sched.*), skill sync + shared memory repaired, honest dashboard with freshness alarms and per-layer counts."

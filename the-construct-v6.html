@@ -975,6 +975,7 @@ function renderOP(){
       '<span class="opgate">ordered or paid<small>' + num(pst.ordered_or_paid) + '</small></span>' +
       '<span class="opgate">shop paid orders · 7 d<small>' + (pl.paid_orders_7d == null ? '—' : num(pl.paid_orders_7d)) + '</small></span>' +
       (pl.paid_not_placed_24h ? '<span class="opgate' + (pl.paid_not_placed_24h.count ? ' decide' : '') + '">paid, not placed &gt; 24 h<small>' + num(pl.paid_not_placed_24h.count) + ' · oldest ' + num(pl.paid_not_placed_24h.oldest_h) + ' h</small></span>' : '') +
+      (pl.no_tracking_logged ? '<span class="opgate' + (pl.no_tracking_logged.count ? ' decide' : '') + '">no tracking logged<small>' + num(pl.no_tracking_logged.count) + ' · oldest ' + num(pl.no_tracking_logged.oldest_bdays) + ' bd</small></span>' : '') +
       '<span class="opgate decide">open shop carts · 30 d<small>' + (pl.open_carts_30d == null ? '—' : num(pl.open_carts_30d)) + '</small></span>' +
       '<span class="opgate">gov scan (GPO + SAM)<small>' + esc(pl.gov_scan_last ? String(pl.gov_scan_last).slice(5) : 'none') + '</small></span>' +
       '</div><div class="m dimt" style="font-size:12px;margin-top:6px">Stages are read from the names of project docs (estimates, decks, carts). Bid board below last hand-edited ' + esc(pl.bid_board_last_edit ? fmtET(pl.bid_board_last_edit) : '—') + (pl.closed_bids_on_board ? ' · ' + pl.closed_bids_on_board + ' closed bids folded away (expand ⤢)' : '') + '.</div></div>'; }
