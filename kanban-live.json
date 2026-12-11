@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T03:12:15-05:00",
+ "generated": "2026-12-11T03:27:23-05:00",
  "window": "7d",
  "source": "dispatch.jsonl + sched_status.jsonl + Hermes sessions",
  "counts": {
@@ -7,10 +7,15 @@
   "running": 0,
   "stuck": 31,
   "review": 1,
-  "done": 704,
-  "done_24h": 704
+  "done": 705,
+  "done_24h": 705
  },
  "by_layer": {
+  "mac-schedule": {
+   "done": 21,
+   "open": 0,
+   "stuck": 1
+  },
   "mac-queue": {
    "done": 600,
    "open": 0,
@@ -20,11 +25,6 @@
    "done": 77,
    "open": 2,
    "stuck": 3
-  },
-  "mac-schedule": {
-   "done": 20,
-   "open": 0,
-   "stuck": 1
   },
   "other": {
    "done": 7,
@@ -37,7 +37,7 @@
    "stuck": 0
   }
  },
- "newest_activity": "2026-12-11T00:53:45-05:00",
+ "newest_activity": "2026-12-11T03:17:01-05:00",
  "recent": [
   {
    "label": "q_site_inv1211a",
@@ -96,6 +96,13 @@
    "when": "2026-12-10T15:50:31-05:00"
   },
   {
+   "label": "site-integrity",
+   "layer": "mac-schedule",
+   "who": "ops-worker",
+   "status": "done",
+   "when": "2026-12-11T03:17:01-05:00"
+  },
+  {
    "label": "q_nat1211_site_meas",
    "layer": "mac-queue",
    "who": "q.sh",
@@ -143,13 +150,6 @@
    "who": "q.sh",
    "status": "done",
    "when": "2026-12-11T00:43:10-05:00"
-  },
-  {
-   "label": "q_nat1211_attr_a",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-11T00:43:01-05:00"
   }
  ]
 }
