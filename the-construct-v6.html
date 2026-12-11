@@ -696,6 +696,12 @@ function renderKBL(){
   h += '<div class="sec"><div class="lbl"><span>By layer · 7 days</span><span class="mono dimt">open · stuck · done</span></div><table class="tb">';
   ks.forEach(function(k){ var b = by[k]; h += '<tr><td>' + esc(k) + '</td><td class="nr">' + num(b.open) + '</td><td class="nr ' + (b.stuck ? 'warn' : '') + '">' + num(b.stuck) + '</td><td class="nr">' + num(b.done) + '</td></tr>'; });
   h += '</table></div>';
+  var xt = o.exec_today, cm = o.cards_today;
+  if(xt){ var xr = [['Hermes ran it (v6run / cx)', xt.hermes, ''], ['Direct fast-lane commands', xt.direct_fast_lane, xt.direct_fast_lane > xt.hermes ? 'warn' : ''], ['Direct verification reads', xt.direct_verify, ''], ['Handed to Claude', xt.claude, ''], ['Refused at owner gate', xt.refused, '']];
+    h += '<div class="sec"><div class="lbl"><span>Who executed today</span><span class="mono dimt">Hermes share ' + (xt.hermes_share_pct == null ? '—' : xt.hermes_share_pct + '%') + '</span></div><table class="tb">';
+    xr.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="nr ' + r[2] + '">' + num(r[1] || 0) + '</td></tr>'; });
+    h += '</table><div class="m dimt" style="font-size:12px">Hermes sessions today: ' + num(xt.hermes_sessions || 0) + ' · launcher and Gatekeeper-only jobs: ' + num(xt.launch_or_route || 0) + '. Target: Hermes executes, Claude verifies.</div></div>'; }
+  if(cm){ h += '<div class="sec"><div class="lbl"><span>Board cards today</span><span class="mono dimt">card-sync every 15 min</span></div><div class="m">' + num(cm.cards_updated) + ' cards updated · ' + num(cm.notes) + ' notes · ' + num(cm.completed) + ' closed · ' + num(cm.alerts_sent) + ' phone alerts</div></div>'; }
   var rec = arr(o.recent);
   h += '<div class="sec"><div class="lbl"><span>Latest work</span><span class="mono dimt">' + esc(fmtET(o.generated)) + '</span></div>';
   if(!rec.length) h += '<div class="m dimt">No work logged in 7 days.</div>';
