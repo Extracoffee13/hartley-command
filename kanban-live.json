@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T18:04:11-05:00",
+ "generated": "2026-12-11T18:19:19-05:00",
  "window": "7d",
  "source": "dispatch.jsonl + sched_status.jsonl + Hermes sessions",
  "counts": {
@@ -7,33 +7,33 @@
   "running": 0,
   "stuck": 8,
   "review": 1,
-  "done": 1734,
+  "done": 1735,
   "failed": 55,
-  "done_24h": 1137
+  "done_24h": 1138
  },
  "by_layer": {
-  "mac-queue": {
-   "done": 1472,
-   "open": 0,
-   "stuck": 0,
-   "failed": 55
-  },
   "board": {
    "done": 6,
    "open": 25,
    "stuck": 0,
    "failed": 0
   },
+  "mac-schedule": {
+   "done": 54,
+   "open": 0,
+   "stuck": 2,
+   "failed": 0
+  },
+  "mac-queue": {
+   "done": 1472,
+   "open": 0,
+   "stuck": 0,
+   "failed": 55
+  },
   "hermes": {
    "done": 193,
    "open": 2,
    "stuck": 4,
-   "failed": 0
-  },
-  "mac-schedule": {
-   "done": 53,
-   "open": 0,
-   "stuck": 2,
    "failed": 0
   },
   "other": {
@@ -49,14 +49,14 @@
    "failed": 0
   }
  },
- "newest_activity": "2026-12-11T18:01:18-05:00",
+ "newest_activity": "2026-12-11T18:14:00-05:00",
  "recent": [
   {
    "label": "t_69b158db",
    "layer": "board",
    "who": "ops-worker",
    "status": "waiting",
-   "when": "2026-12-11T18:01:17-05:00"
+   "when": "2026-12-11T18:14:00-05:00"
   },
   {
    "label": "t_62bc2995",
@@ -108,6 +108,13 @@
    "when": "2026-12-11T15:25:29-05:00"
   },
   {
+   "label": "card-sync",
+   "layer": "mac-schedule",
+   "who": "research-analyst",
+   "status": "done",
+   "when": "2026-12-11T18:13:52-05:00"
+  },
+  {
    "label": "q_hkcard1211r",
    "layer": "mac-queue",
    "who": "q.sh",
@@ -155,13 +162,6 @@
    "who": "q.sh",
    "status": "done",
    "when": "2026-12-11T17:54:28-05:00"
-  },
-  {
-   "label": "q_apw1211_1756",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-11T17:54:07-05:00"
   }
  ],
  "exec_today": {
@@ -171,12 +171,12 @@
   "claude": 0,
   "refused": 1,
   "launch_or_route": 164,
-  "hermes_sessions": 109,
+  "hermes_sessions": 110,
   "hermes_share_pct": 1.6
  },
  "cards_today": {
-  "cards_updated": 26,
-  "notes": 120,
+  "cards_updated": 27,
+  "notes": 123,
   "completed": 1,
   "alerts_sent": 2
  }
