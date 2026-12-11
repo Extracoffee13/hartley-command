@@ -1206,6 +1206,8 @@ async function syncFromSheet() {
     if (window.__atlasLastCsv && window.__atlasLastCsv === csv) {
       // update last-sync timestamp so user sees it's polling
       const tEl = document.getElementById('last-sync'); if (tEl) tEl.textContent = new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+      dot.className = 'sync-dot ok';
+      msg.textContent = `Live · ${COMMUNITIES.length} rows synced from Google Sheets`;
       return;
     }
     window.__atlasLastCsv = csv;
