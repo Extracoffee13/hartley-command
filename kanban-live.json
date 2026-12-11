@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T06:44:08-05:00",
+ "generated": "2026-12-11T06:59:16-05:00",
  "window": "7d",
  "source": "dispatch.jsonl + sched_status.jsonl + Hermes sessions",
  "counts": {
@@ -7,24 +7,24 @@
   "running": 0,
   "stuck": 32,
   "review": 1,
-  "done": 756,
-  "done_24h": 756
+  "done": 759,
+  "done_24h": 759
  },
  "by_layer": {
+  "hermes": {
+   "done": 84,
+   "open": 2,
+   "stuck": 3
+  },
+  "mac-schedule": {
+   "done": 25,
+   "open": 0,
+   "stuck": 1
+  },
   "mac-queue": {
    "done": 643,
    "open": 0,
    "stuck": 27
-  },
-  "mac-schedule": {
-   "done": 23,
-   "open": 0,
-   "stuck": 1
-  },
-  "hermes": {
-   "done": 83,
-   "open": 2,
-   "stuck": 3
   },
   "other": {
    "done": 7,
@@ -37,7 +37,7 @@
    "stuck": 0
   }
  },
- "newest_activity": "2026-12-11T06:30:31-05:00",
+ "newest_activity": "2026-12-11T06:57:16-05:00",
  "recent": [
   {
    "label": "q_nat1211_mxuh2",
@@ -96,6 +96,27 @@
    "when": "2026-12-10T16:02:09-05:00"
   },
   {
+   "label": "session",
+   "layer": "hermes",
+   "who": "research-analyst",
+   "status": "done",
+   "when": "2026-12-11T06:57:16-05:00"
+  },
+  {
+   "label": "growth-data",
+   "layer": "mac-schedule",
+   "who": "research-analyst",
+   "status": "done",
+   "when": "2026-12-11T06:57:00-05:00"
+  },
+  {
+   "label": "dashboard-daily",
+   "layer": "mac-schedule",
+   "who": "ops-worker",
+   "status": "done",
+   "when": "2026-12-11T06:50:01-05:00"
+  },
+  {
    "label": "q_dash1211am_c",
    "layer": "mac-queue",
    "who": "q.sh",
@@ -129,27 +150,6 @@
    "who": "q.sh",
    "status": "done",
    "when": "2026-12-11T06:25:48-05:00"
-  },
-  {
-   "label": "q_mr1211_a_1796988333",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-11T06:25:41-05:00"
-  },
-  {
-   "label": "ai-shelf-start",
-   "layer": "mac-schedule",
-   "who": "ops-worker",
-   "status": "done",
-   "when": "2026-12-11T06:23:05-05:00"
-  },
-  {
-   "label": "q_crs1211_send_1796986722",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-11T05:59:43-05:00"
   }
  ]
 }
