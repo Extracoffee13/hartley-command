@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T19:00:24+00:00",
+ "generated": "2026-12-12T20:00:24+00:00",
  "writer": "ecosystem-status-writer",
  "hermes": {
   "version": "1.0.0",
@@ -18,15 +18,15 @@
    {
     "name": "ops-worker",
     "model": "deepseek/deepseek-v4-flash",
-    "sessions_30d": 197,
-    "cost_30d": 4.96,
+    "sessions_30d": 202,
+    "cost_30d": 6.29,
     "retire": false
    },
    {
     "name": "orchestrator",
     "model": "deepseek/deepseek-v4-pro",
-    "sessions_30d": 56,
-    "cost_30d": 1.57,
+    "sessions_30d": 58,
+    "cost_30d": 3.94,
     "retire": false
    },
    {
@@ -52,11 +52,11 @@
    }
   ],
   "usage_30d": {
-   "sessions": 281,
-   "cost_usd": 6.68,
-   "input_tokens": 4569666,
-   "output_tokens": 487327,
-   "cache_read_tokens": 49913986
+   "sessions": 288,
+   "cost_usd": 10.38,
+   "input_tokens": 5000788,
+   "output_tokens": 564469,
+   "cache_read_tokens": 63779295
   },
   "cron": {
    "total": 311,
@@ -132,7 +132,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-12T13:30",
+     "last_run": "2026-12-12T14:30",
      "schedule": "*/30 * * * *",
      "error": ""
     },
@@ -142,7 +142,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-12T13:45",
+     "last_run": "2026-12-12T15:00",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -152,7 +152,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-12T14:00",
+     "last_run": "2026-12-12T15:00",
      "schedule": "0 * * * *",
      "error": ""
     },
@@ -212,7 +212,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-12T13:45",
+     "last_run": "2026-12-12T14:45",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -242,7 +242,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-12T13:00",
+     "last_run": "2026-12-12T14:00",
      "schedule": "0 * * * *",
      "error": ""
     },
@@ -262,7 +262,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-12T14:00",
+     "last_run": "2026-12-12T15:00",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -322,7 +322,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-12T14:00",
+     "last_run": "2026-12-12T15:00",
      "schedule": "*/5 * * * *",
      "error": ""
     },
@@ -352,7 +352,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-12T14:00",
+     "last_run": "2026-12-12T15:00",
      "schedule": "* * * * *",
      "error": ""
     },
@@ -382,7 +382,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-12T13:45",
+     "last_run": "2026-12-12T15:00",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -422,7 +422,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-12T13:45",
+     "last_run": "2026-12-12T14:45",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -432,7 +432,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-12T14:00",
+     "last_run": "2026-12-12T15:00",
      "schedule": "*/30 * * * *",
      "error": ""
     },
@@ -452,7 +452,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-12T13:45",
+     "last_run": "2026-12-12T14:45",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -462,7 +462,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-12T13:55",
+     "last_run": "2026-12-12T14:55",
      "schedule": "*/5 * * * *",
      "error": ""
     }
@@ -480,19 +480,19 @@
    "jev_p50_ms": 307
   },
   "decisions": {
-   "total": 4485,
-   "last_24h": 1052,
+   "total": 4519,
+   "last_24h": 963,
    "to_claude": 0,
    "by_mode": {
     "testing": 37,
-    "jev-primary": 4447,
+    "jev-primary": 4481,
     "jev-down->laya-vote": 1
    },
    "picks": {
     "publisher": 17,
-    "ops-worker": 2157,
-    "orchestrator": 187,
-    "research-analyst": 115,
+    "ops-worker": 2182,
+    "orchestrator": 189,
+    "research-analyst": 122,
     "vector-design": 31
    }
   },
@@ -547,12 +547,62 @@
  },
  "kanban": {
   "counts": {
-   "blocked": 23,
-   "done": 35,
-   "todo": 8
+   "blocked": 24,
+   "done": 37,
+   "todo": 10
   },
-  "done_24h": 11,
+  "done_24h": 13,
   "recent": [
+   {
+    "id": "t_69c388ac",
+    "title": "Check: Push/pivot for paid order B9-261212-VK8Y (trading card shop ban",
+    "profile": "orchestrator",
+    "status": "done",
+    "by": "gatekeeper",
+    "when": "12-12 14:32",
+    "check": true,
+    "summary": "Verified parent task t_6b749cd8 for B9-261212-VK8Y against live system. All web-visible claims confirmed: 3 pages HTTP 200 / 0 PHP errors / "
+   },
+   {
+    "id": "t_6b749cd8",
+    "title": "Push/pivot for paid order B9-261212-VK8Y (trading card shop banner 48x",
+    "profile": "ops-worker",
+    "status": "done",
+    "by": "gatekeeper",
+    "when": "12-12 14:29",
+    "check": false,
+    "summary": "Completed push/pivot for paid order B9-261212-VK8Y (trading card shop banner, 48x30 vinyl, $60 delivered, Fort Belvoir VA). Found a prior in"
+   },
+   {
+    "id": "t_8ff813f7",
+    "title": "Complete Apple Business Connect signup for Brand 9 + update listing (w",
+    "profile": "ops-worker",
+    "status": "todo",
+    "by": "orchestrator",
+    "when": "12-12 14:15",
+    "check": false,
+    "summary": ""
+   },
+   {
+    "id": "t_bed2fb75",
+    "title": "Update Apple Business Connect listing for Brand 9 Signs: website -> ht",
+    "profile": "orchestrator",
+    "status": "blocked",
+    "by": "gatekeeper",
+    "when": "12-12 14:08",
+    "check": false,
+    "summary": "Goal-mode judge ruled the goal unachievable: Cannot complete Apple Business Connect signup due to Apple's custom web components rejecting au"
+   },
+   {
+    "id": "t_34d1e1b5",
+    "title": "Check: Update Apple Business Connect listing for Brand 9 Signs: websit",
+    "profile": "orchestrator",
+    "status": "todo",
+    "by": "gatekeeper",
+    "when": "12-12 14:08",
+    "check": true,
+    "summary": ""
+   },
    {
     "id": "t_e33e024a",
     "title": "Check: Process paid order B9-261212-MXCA: name fix, previews, DRY emai",
@@ -602,60 +652,10 @@
     "when": "12-12 12:13",
     "check": false,
     "summary": "Ready for Bobby to review and send. All 4 deliverables are complete:\n\n1. Two lower-cost options CARTED on live server (verified):\n   - B9-26"
-   },
-   {
-    "id": "t_61133056",
-    "title": "Check: David Vorp Lake DNA: 2 lower-cost options (12x5 cast 39.49, 18x",
-    "profile": "orchestrator",
-    "status": "todo",
-    "by": "gatekeeper",
-    "when": "12-12 12:13",
-    "check": true,
-    "summary": ""
-   },
-   {
-    "id": "t_1947bd4f",
-    "title": "Add Exa as an AI shelf engine on the Construct V6 dashboard (publish_s",
-    "profile": "ops-worker",
-    "status": "done",
-    "by": "gatekeeper",
-    "when": "12-12 11:31",
-    "check": false,
-    "summary": "Exa is now a first-class engine on the live V6 AI shelf panel and it was verified in a real browser, not by eye. publish_shelf.py ENGINES en"
-   },
-   {
-    "id": "t_990c689b",
-    "title": "Build Exa store engine into skills (Hermes skill copies + AI shelf exa",
-    "profile": "ops-worker",
-    "status": "done",
-    "by": "gatekeeper",
-    "when": "12-12 11:24",
-    "check": false,
-    "summary": "Exa store engine is now a real skill across the stack, verified by hash and by live URL. The canonical skill (b9-exa-store-engine, md5 9b514"
-   },
-   {
-    "id": "t_69b158db",
-    "title": "HighKix Martial Arts: R9PL removed 12-12 10:36 (auto)",
-    "profile": "ops-worker",
-    "status": "done",
-    "by": "claude-b9-site",
-    "when": "12-12 10:37",
-    "check": false,
-    "summary": "card-sync: every linked order shipped/delivered: B9-261211-R9PL, B9-261211-W7G8"
-   },
-   {
-    "id": "t_7142833b",
-    "title": "cj1212-spry: Indian Scout Bobber vintage tin sign alu 16x12 - stage fo",
-    "profile": "ops-worker",
-    "status": "blocked",
-    "by": "claude-b9-site",
-    "when": "12-12 01:43",
-    "check": false,
-    "summary": ""
    }
   ],
-  "gk_cards_30d": 10,
-  "gk_checked_30d": 3
+  "gk_cards_30d": 12,
+  "gk_checked_30d": 5
  },
  "digest": {
   "ts": "2026-12-12T12:05:23+00:00",
