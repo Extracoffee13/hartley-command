@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T23:00:23+00:00",
+ "generated": "2026-12-12T00:00:23+00:00",
  "writer": "ecosystem-status-writer",
  "hermes": {
   "version": "1.0.0",
@@ -18,21 +18,21 @@
    {
     "name": "ops-worker",
     "model": "deepseek/deepseek-v4-flash",
-    "sessions_30d": 116,
-    "cost_30d": 3.45,
+    "sessions_30d": 127,
+    "cost_30d": 3.47,
     "retire": false
    },
    {
     "name": "orchestrator",
     "model": "deepseek/deepseek-v4-pro",
-    "sessions_30d": 47,
-    "cost_30d": 0.72,
+    "sessions_30d": 52,
+    "cost_30d": 0.8,
     "retire": false
    },
    {
     "name": "publisher",
     "model": "deepseek/deepseek-v4-flash",
-    "sessions_30d": 4,
+    "sessions_30d": 5,
     "cost_30d": 0.01,
     "retire": false
    },
@@ -52,11 +52,11 @@
    }
   ],
   "usage_30d": {
-   "sessions": 189,
-   "cost_usd": 4.32,
-   "input_tokens": 2820653,
-   "output_tokens": 292040,
-   "cache_read_tokens": 28985735
+   "sessions": 206,
+   "cost_usd": 4.42,
+   "input_tokens": 3043877,
+   "output_tokens": 305070,
+   "cache_read_tokens": 29440775
   },
   "cron": {
    "total": 311,
@@ -132,7 +132,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T17:30",
+     "last_run": "2026-12-11T18:30",
      "schedule": "*/30 * * * *",
      "error": ""
     },
@@ -142,7 +142,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T17:45",
+     "last_run": "2026-12-11T18:45",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -152,7 +152,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T18:00",
+     "last_run": "2026-12-11T19:00",
      "schedule": "0 * * * *",
      "error": ""
     },
@@ -212,7 +212,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T17:45",
+     "last_run": "2026-12-11T18:45",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -242,7 +242,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T17:00",
+     "last_run": "2026-12-11T18:00",
      "schedule": "0 * * * *",
      "error": ""
     },
@@ -262,7 +262,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T17:45",
+     "last_run": "2026-12-11T18:45",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -322,7 +322,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T17:30",
+     "last_run": "2026-12-11T19:00",
      "schedule": "*/5 * * * *",
      "error": ""
     },
@@ -352,7 +352,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T18:00",
+     "last_run": "2026-12-11T19:00",
      "schedule": "* * * * *",
      "error": ""
     },
@@ -382,7 +382,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T17:45",
+     "last_run": "2026-12-11T18:45",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -422,7 +422,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T17:45",
+     "last_run": "2026-12-11T18:45",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -432,7 +432,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T18:00",
+     "last_run": "2026-12-11T19:00",
      "schedule": "*/30 * * * *",
      "error": ""
     },
@@ -452,7 +452,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T17:45",
+     "last_run": "2026-12-11T18:45",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -462,7 +462,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-11T17:55",
+     "last_run": "2026-12-11T18:55",
      "schedule": "*/5 * * * *",
      "error": ""
     }
@@ -480,19 +480,19 @@
    "jev_p50_ms": 307
   },
   "decisions": {
-   "total": 3832,
-   "last_24h": 1198,
+   "total": 3924,
+   "last_24h": 1289,
    "to_claude": 0,
    "by_mode": {
     "testing": 37,
-    "jev-primary": 3794,
+    "jev-primary": 3886,
     "jev-down->laya-vote": 1
    },
    "picks": {
-    "publisher": 16,
-    "ops-worker": 1668,
-    "orchestrator": 136,
-    "research-analyst": 50,
+    "publisher": 17,
+    "ops-worker": 1745,
+    "orchestrator": 143,
+    "research-analyst": 53,
     "vector-design": 30
    }
   },
@@ -547,15 +547,35 @@
  },
  "kanban": {
   "counts": {
-   "blocked": 18,
+   "blocked": 20,
    "done": 28,
    "todo": 7
   },
   "done_24h": 4,
   "recent": [
    {
+    "id": "t_08685b16",
+    "title": "J Johnson Tim's Hangar alu 36x24 holes - stage for Monday: VXQX carted",
+    "profile": "ops-worker",
+    "status": "blocked",
+    "by": "claude-b9-site",
+    "when": "12-11 18:33",
+    "check": false,
+    "summary": ""
+   },
+   {
+    "id": "t_2d773335",
+    "title": "Roopra GS Real Estate ACM 24x18 DS - stage for Monday: SFQ3 carted 12-",
+    "profile": "ops-worker",
+    "status": "blocked",
+    "by": "claude-b9-site",
+    "when": "12-11 18:33",
+    "check": false,
+    "summary": ""
+   },
+   {
     "id": "t_62bc2995",
-    "title": "cj1211-cachuela: Mustang Week 3 setups, waiting on Bobby hardware pric",
+    "title": "cj1211-cachuela: email sent (ap@ 6356) 12-11 18:33 (auto)",
     "profile": "orchestrator",
     "status": "blocked",
     "by": "claude-b9-site",
@@ -632,26 +652,6 @@
     "when": "12-11 15:02",
     "check": false,
     "summary": "Refreshed Corey Union estimate B9-E261205-06 ($32,671.74 delivered) per Rob McCann's 12/11 request for price by Mon 12/14 with Madison terms"
-   },
-   {
-    "id": "t_08565fd2",
-    "title": "Kari Clayton SC - 2 ACM delivery signs (G4LR/77Y9) ordered 0: G4LR ord",
-    "profile": "ops-worker",
-    "status": "blocked",
-    "by": "claude-b9-site",
-    "when": "12-11 14:11",
-    "check": false,
-    "summary": ""
-   },
-   {
-    "id": "t_b2a51ba3",
-    "title": "Tiffany Colton feather flag: customer wrote (ap@ 6328) 12-11 13:31 (au",
-    "profile": "ops-worker",
-    "status": "blocked",
-    "by": "claude-b9-site",
-    "when": "12-11 11:01",
-    "check": false,
-    "summary": ""
    }
   ],
   "gk_cards_30d": 4,
