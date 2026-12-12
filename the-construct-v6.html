@@ -903,8 +903,8 @@ function renderAI(){
   tiles.push(['Families named', (ft.named == null ? '—' : ft.named) + '<small> / ' + (ft.measured || 0) + '</small>', ft.not_named ? 'w' : '']);
   tiles.push(['Truth issues', tr.date ? String(tr.total || 0) : '—', crit ? 'f' : (tr.total ? 'w' : '')]);
   var h = '<div class="stats s' + tiles.length + '">' + tiles.map(function(t){ return '<div class="stat ' + t[2] + '"><div class="v">' + t[1] + '</div><div class="k">' + t[0] + '</div></div>'; }).join('') + '</div>';
-  h += '<div class="aigrid"><div class="sec opwrap"><div class="lbl"><span>Per assistant</span><span class="mono dimt">' + esc(String(o.window_start || '').slice(5)) + ' → ' + esc(String(o.window_end || '').slice(5)) + '</span></div>'
-     + '<table class="aieng"><thead><tr><th>Assistant</th><th>Named</th><th></th><th>Top pick</th><th class="hide-s">95% range</th><th class="hide-s">Last run</th></tr></thead><tbody>';
+  h += '<div class="aigrid"><div class="sec opwrap"><div class="lbl"><span>Per engine</span><span class="mono dimt">' + esc(String(o.window_start || '').slice(5)) + ' → ' + esc(String(o.window_end || '').slice(5)) + '</span></div>'
+     + '<table class="aieng"><thead><tr><th>Engine</th><th>Named</th><th></th><th>Top pick</th><th class="hide-s">95% range</th><th class="hide-s">Last run</th></tr></thead><tbody>';
   KEYS.forEach(function(k){ var e = E[k] || {};
     var bar = e.share == null ? '<span class="dimt">no runs</span>' : '<div class="aibar" role="img" aria-label="' + esc(NAMES[k] + ' named ' + pc(e.share)) + '"><i style="width:' + (e.share * 100) + '%"></i>' + (e.share_ci ? '<b style="left:' + (e.share_ci[0] * 100) + '%;width:' + ((e.share_ci[1] - e.share_ci[0]) * 100) + '%"></b>' : '') + '</div>';
     h += '<tr><td>' + NAMES[k] + '</td><td class="nr">' + pc(e.share) + '</td><td style="width:34%">' + bar + '</td><td class="nr">' + pc(e.top1_rate) + (e.top1 != null ? '<span class="dimt"> ' + e.top1 + '</span>' : '') + '</td>'
