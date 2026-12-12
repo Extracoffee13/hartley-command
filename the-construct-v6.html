@@ -307,7 +307,7 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
 .aitrend text{font:500 10px var(--f-mono);fill:var(--dim)}
 .aileg{display:flex;flex-wrap:wrap;gap:4px 12px;font:500 12px var(--f-mono);color:var(--muted)}
 .aileg span::before{content:"";display:inline-block;width:10px;height:2px;margin-right:6px;vertical-align:3px;background:currentColor}
-.aileg .chatgpt{color:var(--ice)} .aileg .claude{color:var(--warn)} .aileg .grok{color:#B7A6FF} .aileg .perplexity{color:#6FE3A6}
+.aileg .chatgpt{color:var(--ice)} .aileg .claude{color:var(--warn)} .aileg .grok{color:#B7A6FF} .aileg .perplexity{color:#6FE3A6} .aileg .exa{color:#FFB86B}
 #b-ai .opgate{white-space:nowrap}
 .panel:not(.expanded) #b-ai .opgate.more{display:none}
 @media (max-width:900px){ .aigrid{grid-template-columns:minmax(0,1fr)} }
@@ -894,7 +894,7 @@ function renderAI(){
   var o = S.ai, el = $('#b-ai'); if(!el) return;
   if(!o){ el.innerHTML = '<div class="m dimt">' + (S.loaded ? 'ai-shelf.json not published yet.' : 'Waiting for data…') + '</div>'; return; }
   var E = o.engines || {}, ft = o.families_total || {}, tr = o.truth || {}, ex = o.experiments || {}, sev = tr.by_severity || {};
-  var NAMES = {chatgpt:'ChatGPT', claude:'Claude', grok:'Grok', perplexity:'Perplexity'}, KEYS = ['chatgpt','claude','grok','perplexity'];
+  var NAMES = {chatgpt:'ChatGPT', claude:'Claude', grok:'Grok', perplexity:'Perplexity', exa:'Exa'}, KEYS = ['chatgpt','claude','grok','perplexity','exa'];
   function pc(v){ return v == null ? '—' : Math.round(v * 100) + '%'; }
   function ci(c){ return c ? Math.round(c[0] * 100) + '–' + Math.round(c[1] * 100) + '%' : ''; }
   var crit = (sev.critical || 0) + (sev.high || 0);
@@ -915,7 +915,7 @@ function renderAI(){
   var svg = '<svg class="aitrend" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Named share per day, last ' + T.length + ' days">';
   [0, .5, 1].forEach(function(g){ svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(g) + '" y2="' + Y(g) + '" stroke="rgba(120,220,255,.12)"/><text x="' + (L - 4) + '" y="' + (Y(g) + 3) + '" text-anchor="end">' + (g * 100) + '%</text>'; });
   if(T.length){ svg += '<text x="' + L + '" y="' + (H - 4) + '">' + esc(String(T[0].date).slice(5)) + '</text><text x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end">' + esc(String(T[T.length - 1].date).slice(5)) + '</text>'; }
-  var COL = {chatgpt:'var(--ice)', claude:'var(--warn)', grok:'#B7A6FF', perplexity:'#6FE3A6'};
+  var COL = {chatgpt:'var(--ice)', claude:'var(--warn)', grok:'#B7A6FF', perplexity:'#6FE3A6', exa:'#FFB86B'};
   KEYS.forEach(function(k){ var pts = []; T.forEach(function(t, i){ if(t[k]) pts.push([X(i), Y(t[k].share), t.date, t[k]]); });
     if(pts.length > 1) svg += '<polyline fill="none" stroke="' + COL[k] + '" stroke-width="1.5" points="' + pts.map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>';
     pts.forEach(function(p){ svg += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.5" fill="' + COL[k] + '"><title>' + esc(NAMES[k] + ' ' + p[2] + ': ' + pc(p[3].share) + ' of ' + p[3].n + ', top pick ' + p[3].top1) + '</title></circle>'; }); });
