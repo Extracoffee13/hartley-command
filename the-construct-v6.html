@@ -98,7 +98,7 @@ main{position:relative;z-index:1;display:grid;gap:var(--s3);padding:var(--s3);ma
 
 /* stat tiles */
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r)}
-.stats.s3{grid-template-columns:repeat(3,minmax(0,1fr))} .stats.s5{grid-template-columns:repeat(5,minmax(0,1fr))} .stats.s6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.stats.s3{grid-template-columns:repeat(3,minmax(0,1fr))} .stats.s5{grid-template-columns:repeat(5,minmax(0,1fr))} .stats.s6{grid-template-columns:repeat(6,minmax(0,1fr))} .stats.s7{grid-template-columns:repeat(7,minmax(0,1fr))}
 .stat{background:rgba(4,14,22,.92);padding:10px 10px 9px;min-width:0}
 .stat .v{font:500 21px/1.1 var(--f-mono);color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stat .v small{font-size:12px;color:var(--dim)}
@@ -307,10 +307,10 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
 .aitrend text{font:500 10px var(--f-mono);fill:var(--dim)}
 .aileg{display:flex;flex-wrap:wrap;gap:4px 12px;font:500 12px var(--f-mono);color:var(--muted)}
 .aileg span::before{content:"";display:inline-block;width:10px;height:2px;margin-right:6px;vertical-align:3px;background:currentColor}
-.aileg .chatgpt{color:var(--ice)} .aileg .claude{color:var(--warn)} .aileg .grok{color:#B7A6FF} .aileg .perplexity{color:#6FE3A6} .aileg .exa{color:#FFB86B}
+.aileg .chatgpt{color:var(--ice)} .aileg .claude{color:var(--warn)} .aileg .grok{color:#B7A6FF} .aileg .perplexity{color:#6FE3A6} .aileg .exa{color:#FF7AC6}
 #b-ai .opgate{white-space:nowrap}
 .panel:not(.expanded) #b-ai .opgate.more{display:none}
-@media (max-width:900px){ .aigrid{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:900px){ .aigrid{grid-template-columns:minmax(0,1fr)} .stats.s7{grid-template-columns:repeat(4,minmax(0,1fr))} }
 @media (max-width:720px){ .panel:not(.expanded) #b-ai .opgate.m8{display:none} .aieng .hide-s{display:none} .aieng td,.aieng th{padding:6px 5px} .aibar{min-width:56px} }
 
 /* Freshness alarms + Who did the work (2026-12-10, V6 move 5) — every panel says how old its data is */
@@ -351,6 +351,7 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
   .help .cols{grid-template-columns:1fr}
   .stats.s5{grid-template-columns:repeat(3,minmax(0,1fr))}
   .stats.s6{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stats.s7{grid-template-columns:repeat(3,minmax(0,1fr))} .stats.s7 .stat:last-child{grid-column:span 3}
   footer{padding:0 16px var(--s4)}
 }
 @media (prefers-reduced-motion:reduce){
@@ -453,7 +454,7 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
     <section class="panel" id="p-lc" data-key="w"><div class="ph"><span class="pt">Who did the work</span><span class="ps">Counts per layer · today and 7 days · aggregates only</span><span class="pk">W</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-lc"></div></section>
   </div>
   <div class="opsrow">
-    <section class="panel" id="p-ai" data-key="a"><div class="ph"><span class="pt">AI shelf</span><span class="ps">Named &amp; top pick · ChatGPT · Claude · Grok · Perplexity · aggregates only</span><span class="pk">A</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-ai"></div></section>
+    <section class="panel" id="p-ai" data-key="a"><div class="ph"><span class="pt">AI shelf</span><span class="ps">Named &amp; top pick · ChatGPT · Claude · Grok · Perplexity · Exa · aggregates only</span><span class="pk">A</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-ai"></div></section>
   </div>
   <div class="opsrow">
     <section class="panel" id="p-md" data-key="m"><div class="ph"><span class="pt">Mods · shared memory</span><span class="ps">Claude Code layer · rolling 7 days</span><span class="pk">M</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-md"></div></section>
@@ -915,7 +916,7 @@ function renderAI(){
   var svg = '<svg class="aitrend" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Named share per day, last ' + T.length + ' days">';
   [0, .5, 1].forEach(function(g){ svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(g) + '" y2="' + Y(g) + '" stroke="rgba(120,220,255,.12)"/><text x="' + (L - 4) + '" y="' + (Y(g) + 3) + '" text-anchor="end">' + (g * 100) + '%</text>'; });
   if(T.length){ svg += '<text x="' + L + '" y="' + (H - 4) + '">' + esc(String(T[0].date).slice(5)) + '</text><text x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end">' + esc(String(T[T.length - 1].date).slice(5)) + '</text>'; }
-  var COL = {chatgpt:'var(--ice)', claude:'var(--warn)', grok:'#B7A6FF', perplexity:'#6FE3A6', exa:'#FFB86B'};
+  var COL = {chatgpt:'var(--ice)', claude:'var(--warn)', grok:'#B7A6FF', perplexity:'#6FE3A6', exa:'#FF7AC6'};
   KEYS.forEach(function(k){ var pts = []; T.forEach(function(t, i){ if(t[k]) pts.push([X(i), Y(t[k].share), t.date, t[k]]); });
     if(pts.length > 1) svg += '<polyline fill="none" stroke="' + COL[k] + '" stroke-width="1.5" points="' + pts.map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>';
     pts.forEach(function(p){ svg += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.5" fill="' + COL[k] + '"><title>' + esc(NAMES[k] + ' ' + p[2] + ': ' + pc(p[3].share) + ' of ' + p[3].n + ', top pick ' + p[3].top1) + '</title></circle>'; }); });
