@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T13:54:09Z",
+ "generated": "2026-12-13T16:43:06Z",
  "window_days": 14,
  "window_start": "2026-11-30",
  "window_end": "2026-12-13",
@@ -74,15 +74,21 @@
    "last_run": "2026-12-13"
   },
   "exa": {
-   "prompts": 0,
-   "named": 0,
-   "share": null,
-   "share_ci": null,
-   "top1": 0,
-   "top1_rate": null,
-   "top1_ci": null,
-   "top1_known": 0,
-   "last_run": null
+   "prompts": 16,
+   "named": 6,
+   "share": 0.375,
+   "share_ci": [
+    0.185,
+    0.614
+   ],
+   "top1": 1,
+   "top1_rate": 0.067,
+   "top1_ci": [
+    0.012,
+    0.298
+   ],
+   "top1_known": 15,
+   "last_run": "2026-12-13"
   }
  },
  "trend": [
@@ -233,6 +239,11 @@
     "n": 40,
     "share": 0.3,
     "top1": 7
+   },
+   "exa": {
+    "n": 8,
+    "share": 0.125,
+    "top1": 0
    }
   },
   {
@@ -256,41 +267,50 @@
     "n": 40,
     "share": 0.275,
     "top1": 9
+   },
+   "exa": {
+    "n": 15,
+    "share": 0.333,
+    "top1": 1
    }
   }
  ],
  "families_total": {
-  "families": 64,
+  "families": 65,
   "measured": 54,
   "named": 39,
-  "top1": 36,
-  "never_measured": 10,
+  "top1": 37,
+  "never_measured": 11,
   "not_named": 15
  },
  "families": [
   {
    "family": "acm-signs",
    "group": "shop",
-   "prompts_in_bank": 154,
-   "measured": 36,
-   "named_any": 15,
-   "top1_any": 10,
+   "prompts_in_bank": 163,
+   "measured": 35,
+   "named_any": 14,
+   "top1_any": 9,
    "by_engine": {
     "chatgpt": {
      "measured": 12,
      "named": 5
     },
     "grok": {
-     "measured": 6,
+     "measured": 5,
      "named": 1
     },
     "perplexity": {
      "measured": 15,
-     "named": 7
+     "named": 6
     },
     "claude": {
-     "measured": 8,
+     "measured": 6,
      "named": 3
+    },
+    "exa": {
+     "measured": 1,
+     "named": 0
     }
    },
    "not_named": 21
@@ -298,9 +318,9 @@
   {
    "family": "vinyl-banners",
    "group": "shop",
-   "prompts_in_bank": 105,
-   "measured": 34,
-   "named_any": 13,
+   "prompts_in_bank": 110,
+   "measured": 33,
+   "named_any": 12,
    "top1_any": 7,
    "by_engine": {
     "chatgpt": {
@@ -308,15 +328,15 @@
      "named": 4
     },
     "perplexity": {
-     "measured": 14,
-     "named": 4
+     "measured": 12,
+     "named": 3
     },
     "claude": {
      "measured": 6,
      "named": 1
     },
     "grok": {
-     "measured": 12,
+     "measured": 14,
      "named": 5
     }
    },
@@ -325,26 +345,26 @@
   {
    "family": "aluminum-signs",
    "group": "shop",
-   "prompts_in_bank": 132,
-   "measured": 32,
-   "named_any": 13,
+   "prompts_in_bank": 138,
+   "measured": 31,
+   "named_any": 12,
    "top1_any": 5,
    "by_engine": {
     "chatgpt": {
-     "measured": 15,
+     "measured": 14,
      "named": 6
     },
     "claude": {
-     "measured": 7,
+     "measured": 6,
      "named": 2
     },
     "perplexity": {
-     "measured": 7,
+     "measured": 8,
      "named": 3
     },
     "grok": {
-     "measured": 7,
-     "named": 4
+     "measured": 8,
+     "named": 3
     }
    },
    "not_named": 19
@@ -352,13 +372,13 @@
   {
    "family": "flags",
    "group": "display",
-   "prompts_in_bank": 76,
-   "measured": 23,
+   "prompts_in_bank": 78,
+   "measured": 25,
    "named_any": 5,
    "top1_any": 3,
    "by_engine": {
     "chatgpt": {
-     "measured": 9,
+     "measured": 13,
      "named": 3
     },
     "claude": {
@@ -366,69 +386,42 @@
      "named": 0
     },
     "perplexity": {
-     "measured": 10,
-     "named": 2
-    },
-    "grok": {
-     "measured": 6,
-     "named": 0
-    }
-   },
-   "not_named": 18
-  },
-  {
-   "family": "window-graphics",
-   "group": "shop",
-   "prompts_in_bank": 93,
-   "measured": 23,
-   "named_any": 11,
-   "top1_any": 8,
-   "by_engine": {
-    "chatgpt": {
      "measured": 9,
-     "named": 4
-    },
-    "claude": {
-     "measured": 4,
      "named": 2
-    },
-    "perplexity": {
-     "measured": 10,
-     "named": 6
     },
     "grok": {
      "measured": 5,
      "named": 0
     }
    },
-   "not_named": 12
+   "not_named": 20
   },
   {
-   "family": "wall-decals",
+   "family": "business-cards",
    "group": "printed",
    "prompts_in_bank": 78,
    "measured": 22,
-   "named_any": 6,
-   "top1_any": 5,
+   "named_any": 3,
+   "top1_any": 2,
    "by_engine": {
+    "chatgpt": {
+     "measured": 8,
+     "named": 0
+    },
     "claude": {
-     "measured": 3,
+     "measured": 7,
      "named": 1
     },
-    "chatgpt": {
-     "measured": 9,
-     "named": 4
-    },
     "perplexity": {
-     "measured": 10,
-     "named": 3
+     "measured": 7,
+     "named": 1
     },
     "grok": {
-     "measured": 7,
-     "named": 0
+     "measured": 4,
+     "named": 1
     }
    },
-   "not_named": 16
+   "not_named": 19
   },
   {
    "family": "fabric-frames-lightboxes",
@@ -454,42 +447,15 @@
    "not_named": 14
   },
   {
-   "family": "yard-signs",
-   "group": "shop",
-   "prompts_in_bank": 119,
-   "measured": 21,
-   "named_any": 6,
-   "top1_any": 3,
-   "by_engine": {
-    "chatgpt": {
-     "measured": 11,
-     "named": 2
-    },
-    "grok": {
-     "measured": 2,
-     "named": 0
-    },
-    "claude": {
-     "measured": 6,
-     "named": 1
-    },
-    "perplexity": {
-     "measured": 6,
-     "named": 3
-    }
-   },
-   "not_named": 15
-  },
-  {
    "family": "pvc-signs",
    "group": "printed",
-   "prompts_in_bank": 55,
-   "measured": 20,
+   "prompts_in_bank": 59,
+   "measured": 21,
    "named_any": 4,
    "top1_any": 4,
    "by_engine": {
     "chatgpt": {
-     "measured": 8,
+     "measured": 9,
      "named": 1
     },
     "claude": {
@@ -501,58 +467,243 @@
      "named": 2
     },
     "grok": {
-     "measured": 5,
-     "named": 0
-    }
-   },
-   "not_named": 16
-  },
-  {
-   "family": "business-cards",
-   "group": "printed",
-   "prompts_in_bank": 74,
-   "measured": 18,
-   "named_any": 1,
-   "top1_any": 1,
-   "by_engine": {
-    "chatgpt": {
-     "measured": 8,
-     "named": 0
-    },
-    "claude": {
-     "measured": 4,
-     "named": 1
-    },
-    "perplexity": {
      "measured": 6,
-     "named": 0
-    },
-    "grok": {
-     "measured": 4,
      "named": 0
     }
    },
    "not_named": 17
   },
   {
-   "family": "die-cut-graphics",
-   "group": "printed",
-   "prompts_in_bank": 83,
-   "measured": 17,
-   "named_any": 6,
-   "top1_any": 6,
+   "family": "window-graphics",
+   "group": "shop",
+   "prompts_in_bank": 97,
+   "measured": 21,
+   "named_any": 12,
+   "top1_any": 9,
    "by_engine": {
     "chatgpt": {
-     "measured": 7,
+     "measured": 9,
+     "named": 4
+    },
+    "perplexity": {
+     "measured": 10,
+     "named": 7
+    },
+    "claude": {
+     "measured": 3,
      "named": 2
+    },
+    "grok": {
+     "measured": 4,
+     "named": 0
+    }
+   },
+   "not_named": 9
+  },
+  {
+   "family": "posters-and-canvas",
+   "group": "printed",
+   "prompts_in_bank": 62,
+   "measured": 19,
+   "named_any": 5,
+   "top1_any": 5,
+   "by_engine": {
+    "chatgpt": {
+     "measured": 5,
+     "named": 2
+    },
+    "claude": {
+     "measured": 2,
+     "named": 0
+    },
+    "grok": {
+     "measured": 6,
+     "named": 1
+    },
+    "perplexity": {
+     "measured": 10,
+     "named": 2
+    }
+   },
+   "not_named": 14
+  },
+  {
+   "family": "wall-decals",
+   "group": "printed",
+   "prompts_in_bank": 78,
+   "measured": 19,
+   "named_any": 7,
+   "top1_any": 6,
+   "by_engine": {
+    "claude": {
+     "measured": 4,
+     "named": 1
+    },
+    "chatgpt": {
+     "measured": 7,
+     "named": 4
+    },
+    "perplexity": {
+     "measured": 8,
+     "named": 4
+    },
+    "grok": {
+     "measured": 6,
+     "named": 0
+    }
+   },
+   "not_named": 12
+  },
+  {
+   "family": "yard-signs",
+   "group": "shop",
+   "prompts_in_bank": 121,
+   "measured": 18,
+   "named_any": 5,
+   "top1_any": 2,
+   "by_engine": {
+    "chatgpt": {
+     "measured": 9,
+     "named": 1
+    },
+    "grok": {
+     "measured": 1,
+     "named": 0
+    },
+    "claude": {
+     "measured": 3,
+     "named": 1
     },
     "perplexity": {
      "measured": 7,
      "named": 3
+    }
+   },
+   "not_named": 13
+  },
+  {
+   "family": "vehicle-graphics",
+   "group": "printed",
+   "prompts_in_bank": 69,
+   "measured": 17,
+   "named_any": 5,
+   "top1_any": 3,
+   "by_engine": {
+    "chatgpt": {
+     "measured": 6,
+     "named": 1
+    },
+    "perplexity": {
+     "measured": 6,
+     "named": 2
     },
     "claude": {
-     "measured": 8,
+     "measured": 2,
      "named": 2
+    },
+    "grok": {
+     "measured": 7,
+     "named": 0
+    }
+   },
+   "not_named": 12
+  },
+  {
+   "family": "other",
+   "group": null,
+   "prompts_in_bank": 0,
+   "measured": 16,
+   "named_any": 8,
+   "top1_any": 2,
+   "by_engine": {
+    "perplexity": {
+     "measured": 2,
+     "named": 2
+    },
+    "exa": {
+     "measured": 13,
+     "named": 6
+    },
+    "grok": {
+     "measured": 1,
+     "named": 0
+    }
+   },
+   "not_named": 8
+  },
+  {
+   "family": "acrylic-signs",
+   "group": "printed",
+   "prompts_in_bank": 78,
+   "measured": 15,
+   "named_any": 3,
+   "top1_any": 2,
+   "by_engine": {
+    "chatgpt": {
+     "measured": 3,
+     "named": 0
+    },
+    "grok": {
+     "measured": 6,
+     "named": 1
+    },
+    "claude": {
+     "measured": 1,
+     "named": 0
+    },
+    "perplexity": {
+     "measured": 7,
+     "named": 2
+    }
+   },
+   "not_named": 12
+  },
+  {
+   "family": "die-cut-graphics",
+   "group": "printed",
+   "prompts_in_bank": 79,
+   "measured": 15,
+   "named_any": 6,
+   "top1_any": 6,
+   "by_engine": {
+    "chatgpt": {
+     "measured": 6,
+     "named": 3
+    },
+    "perplexity": {
+     "measured": 6,
+     "named": 2
+    },
+    "claude": {
+     "measured": 5,
+     "named": 2
+    },
+    "grok": {
+     "measured": 2,
+     "named": 0
+    }
+   },
+   "not_named": 9
+  },
+  {
+   "family": "flat-cut-letters",
+   "group": "dimensional",
+   "prompts_in_bank": 56,
+   "measured": 15,
+   "named_any": 4,
+   "top1_any": 4,
+   "by_engine": {
+    "claude": {
+     "measured": 3,
+     "named": 1
+    },
+    "chatgpt": {
+     "measured": 8,
+     "named": 3
+    },
+    "perplexity": {
+     "measured": 3,
+     "named": 0
     },
     "grok": {
      "measured": 1,
@@ -562,64 +713,37 @@
    "not_named": 11
   },
   {
-   "family": "posters-and-canvas",
-   "group": "printed",
-   "prompts_in_bank": 58,
-   "measured": 17,
-   "named_any": 5,
-   "top1_any": 5,
+   "family": "ada-signs",
+   "group": "dimensional",
+   "prompts_in_bank": 46,
+   "measured": 14,
+   "named_any": 6,
+   "top1_any": 4,
    "by_engine": {
     "chatgpt": {
+     "measured": 8,
+     "named": 4
+    },
+    "grok": {
+     "measured": 2,
+     "named": 0
+    },
+    "perplexity": {
      "measured": 4,
      "named": 2
     },
     "claude": {
-     "measured": 1,
-     "named": 0
-    },
-    "grok": {
      "measured": 6,
      "named": 1
-    },
-    "perplexity": {
-     "measured": 9,
-     "named": 2
     }
    },
-   "not_named": 12
-  },
-  {
-   "family": "vehicle-graphics",
-   "group": "printed",
-   "prompts_in_bank": 69,
-   "measured": 17,
-   "named_any": 5,
-   "top1_any": 4,
-   "by_engine": {
-    "chatgpt": {
-     "measured": 6,
-     "named": 1
-    },
-    "perplexity": {
-     "measured": 6,
-     "named": 2
-    },
-    "claude": {
-     "measured": 2,
-     "named": 2
-    },
-    "grok": {
-     "measured": 7,
-     "named": 0
-    }
-   },
-   "not_named": 12
+   "not_named": 8
   },
   {
    "family": "dimensional-letters",
    "group": "dimensional",
-   "prompts_in_bank": 60,
-   "measured": 15,
+   "prompts_in_bank": 61,
+   "measured": 14,
    "named_any": 5,
    "top1_any": 2,
    "by_engine": {
@@ -632,7 +756,7 @@
      "named": 1
     },
     "grok": {
-     "measured": 3,
+     "measured": 2,
      "named": 0
     },
     "perplexity": {
@@ -640,13 +764,44 @@
      "named": 0
     }
    },
-   "not_named": 10
+   "not_named": 9
+  },
+  {
+   "family": "retractable-banner-stands",
+   "group": "display",
+   "prompts_in_bank": 58,
+   "measured": 14,
+   "named_any": 2,
+   "top1_any": 1,
+   "by_engine": {
+    "chatgpt": {
+     "measured": 6,
+     "named": 1
+    },
+    "claude": {
+     "measured": 2,
+     "named": 1
+    },
+    "grok": {
+     "measured": 3,
+     "named": 0
+    },
+    "perplexity": {
+     "measured": 5,
+     "named": 0
+    },
+    "exa": {
+     "measured": 1,
+     "named": 0
+    }
+   },
+   "not_named": 12
   },
   {
    "family": "routed-signs",
    "group": "routed",
-   "prompts_in_bank": 70,
-   "measured": 15,
+   "prompts_in_bank": 69,
+   "measured": 14,
    "named_any": 7,
    "top1_any": 6,
    "by_engine": {
@@ -659,7 +814,7 @@
      "named": 0
     },
     "grok": {
-     "measured": 5,
+     "measured": 4,
      "named": 2
     },
     "perplexity": {
@@ -667,12 +822,12 @@
      "named": 2
     }
    },
-   "not_named": 8
+   "not_named": 7
   },
   {
    "family": "metal-prints",
    "group": "display",
-   "prompts_in_bank": 41,
+   "prompts_in_bank": 43,
    "measured": 13,
    "named_any": 2,
    "top1_any": 2,
@@ -724,64 +879,37 @@
    "not_named": 12
   },
   {
-   "family": "acrylic-signs",
-   "group": "printed",
-   "prompts_in_bank": 75,
+   "family": "plaques",
+   "group": "dimensional",
+   "prompts_in_bank": 54,
    "measured": 12,
-   "named_any": 3,
+   "named_any": 2,
    "top1_any": 2,
    "by_engine": {
-    "chatgpt": {
-     "measured": 6,
-     "named": 0
-    },
     "claude": {
-     "measured": 1,
-     "named": 0
-    },
-    "grok": {
-     "measured": 5,
+     "measured": 2,
      "named": 1
     },
-    "perplexity": {
-     "measured": 5,
-     "named": 2
-    }
-   },
-   "not_named": 9
-  },
-  {
-   "family": "flat-cut-letters",
-   "group": "dimensional",
-   "prompts_in_bank": 56,
-   "measured": 12,
-   "named_any": 5,
-   "top1_any": 5,
-   "by_engine": {
-    "claude": {
+    "chatgpt": {
      "measured": 3,
      "named": 1
     },
-    "chatgpt": {
-     "measured": 5,
-     "named": 4
+    "grok": {
+     "measured": 4,
+     "named": 0
     },
     "perplexity": {
      "measured": 3,
      "named": 0
-    },
-    "grok": {
-     "measured": 1,
-     "named": 0
     }
    },
-   "not_named": 7
+   "not_named": 10
   },
   {
    "family": "nameplates",
    "group": "dimensional",
    "prompts_in_bank": 47,
-   "measured": 12,
+   "measured": 11,
    "named_any": 3,
    "top1_any": 3,
    "by_engine": {
@@ -794,83 +922,29 @@
      "named": 1
     },
     "grok": {
-     "measured": 4,
-     "named": 1
-    },
-    "perplexity": {
-     "measured": 2,
-     "named": 1
-    }
-   },
-   "not_named": 9
-  },
-  {
-   "family": "retractable-banner-stands",
-   "group": "display",
-   "prompts_in_bank": 56,
-   "measured": 12,
-   "named_any": 2,
-   "top1_any": 1,
-   "by_engine": {
-    "chatgpt": {
-     "measured": 4,
-     "named": 1
-    },
-    "claude": {
-     "measured": 2,
-     "named": 1
-    },
-    "grok": {
-     "measured": 5,
-     "named": 0
-    },
-    "perplexity": {
-     "measured": 4,
-     "named": 0
-    }
-   },
-   "not_named": 10
-  },
-  {
-   "family": "a-frame-signs",
-   "group": "printed",
-   "prompts_in_bank": 55,
-   "measured": 11,
-   "named_any": 2,
-   "top1_any": 1,
-   "by_engine": {
-    "claude": {
-     "measured": 2,
-     "named": 1
-    },
-    "chatgpt": {
-     "measured": 2,
-     "named": 0
-    },
-    "grok": {
      "measured": 3,
-     "named": 0
+     "named": 1
     },
     "perplexity": {
-     "measured": 4,
+     "measured": 2,
      "named": 1
     }
    },
-   "not_named": 9
+   "not_named": 8
   },
   {
-   "family": "ada-signs",
+   "family": "blade-signs",
    "group": "dimensional",
-   "prompts_in_bank": 47,
-   "measured": 11,
-   "named_any": 5,
-   "top1_any": 4,
+   "prompts_in_bank": 44,
+   "measured": 10,
+   "named_any": 3,
+   "top1_any": 3,
    "by_engine": {
-    "chatgpt": {
-     "measured": 4,
-     "named": 3
+    "claude": {
+     "measured": 5,
+     "named": 1
     },
-    "grok": {
+    "chatgpt": {
      "measured": 2,
      "named": 0
     },
@@ -878,54 +952,54 @@
      "measured": 4,
      "named": 2
     },
-    "claude": {
-     "measured": 3,
-     "named": 1
+    "grok": {
+     "measured": 1,
+     "named": 0
     }
    },
-   "not_named": 6
+   "not_named": 7
   },
   {
-   "family": "plaques",
-   "group": "dimensional",
-   "prompts_in_bank": 54,
-   "measured": 11,
-   "named_any": 2,
-   "top1_any": 2,
+   "family": "floor-graphics",
+   "group": "printed",
+   "prompts_in_bank": 49,
+   "measured": 10,
+   "named_any": 5,
+   "top1_any": 5,
    "by_engine": {
+    "chatgpt": {
+     "measured": 5,
+     "named": 4
+    },
     "claude": {
      "measured": 2,
-     "named": 1
+     "named": 2
     },
-    "chatgpt": {
+    "perplexity": {
      "measured": 3,
      "named": 1
     },
     "grok": {
      "measured": 3,
      "named": 0
-    },
-    "perplexity": {
-     "measured": 3,
-     "named": 0
     }
    },
-   "not_named": 9
+   "not_named": 5
   },
   {
    "family": "foam-board-signs",
    "group": "printed",
-   "prompts_in_bank": 43,
+   "prompts_in_bank": 47,
    "measured": 10,
    "named_any": 1,
    "top1_any": 1,
    "by_engine": {
-    "claude": {
-     "measured": 2,
+    "chatgpt": {
+     "measured": 5,
      "named": 1
     },
-    "chatgpt": {
-     "measured": 4,
+    "claude": {
+     "measured": 3,
      "named": 1
     },
     "grok": {
@@ -933,38 +1007,11 @@
      "named": 0
     },
     "perplexity": {
-     "measured": 3,
+     "measured": 2,
      "named": 0
     }
    },
    "not_named": 9
-  },
-  {
-   "family": "house-signs",
-   "group": "shop",
-   "prompts_in_bank": 112,
-   "measured": 10,
-   "named_any": 5,
-   "top1_any": 4,
-   "by_engine": {
-    "claude": {
-     "measured": 2,
-     "named": 2
-    },
-    "chatgpt": {
-     "measured": 6,
-     "named": 2
-    },
-    "grok": {
-     "measured": 1,
-     "named": 0
-    },
-    "perplexity": {
-     "measured": 1,
-     "named": 1
-    }
-   },
-   "not_named": 5
   },
   {
    "family": "pole-banners",
@@ -1021,33 +1068,6 @@
    "not_named": 9
   },
   {
-   "family": "blade-signs",
-   "group": "dimensional",
-   "prompts_in_bank": 44,
-   "measured": 9,
-   "named_any": 3,
-   "top1_any": 3,
-   "by_engine": {
-    "claude": {
-     "measured": 4,
-     "named": 1
-    },
-    "chatgpt": {
-     "measured": 2,
-     "named": 0
-    },
-    "perplexity": {
-     "measured": 4,
-     "named": 2
-    },
-    "grok": {
-     "measured": 1,
-     "named": 0
-    }
-   },
-   "not_named": 6
-  },
-  {
    "family": "banner-stands",
    "group": "display",
    "prompts_in_bank": 32,
@@ -1102,33 +1122,6 @@
    "not_named": 8
   },
   {
-   "family": "floor-graphics",
-   "group": "printed",
-   "prompts_in_bank": 49,
-   "measured": 8,
-   "named_any": 5,
-   "top1_any": 5,
-   "by_engine": {
-    "chatgpt": {
-     "measured": 5,
-     "named": 4
-    },
-    "claude": {
-     "measured": 2,
-     "named": 2
-    },
-    "perplexity": {
-     "measured": 3,
-     "named": 1
-    },
-    "grok": {
-     "measured": 1,
-     "named": 0
-    }
-   },
-   "not_named": 3
-  },
-  {
    "family": "stencils",
    "group": "printed",
    "prompts_in_bank": 34,
@@ -1150,6 +1143,64 @@
     }
    },
    "not_named": 6
+  },
+  {
+   "family": "a-frame-signs",
+   "group": "printed",
+   "prompts_in_bank": 58,
+   "measured": 7,
+   "named_any": 1,
+   "top1_any": 1,
+   "by_engine": {
+    "claude": {
+     "measured": 2,
+     "named": 1
+    },
+    "perplexity": {
+     "measured": 2,
+     "named": 0
+    },
+    "exa": {
+     "measured": 1,
+     "named": 0
+    },
+    "chatgpt": {
+     "measured": 1,
+     "named": 0
+    },
+    "grok": {
+     "measured": 2,
+     "named": 0
+    }
+   },
+   "not_named": 6
+  },
+  {
+   "family": "house-signs",
+   "group": "shop",
+   "prompts_in_bank": 112,
+   "measured": 7,
+   "named_any": 5,
+   "top1_any": 4,
+   "by_engine": {
+    "claude": {
+     "measured": 2,
+     "named": 2
+    },
+    "chatgpt": {
+     "measured": 2,
+     "named": 2
+    },
+    "grok": {
+     "measured": 1,
+     "named": 0
+    },
+    "perplexity": {
+     "measured": 2,
+     "named": 1
+    }
+   },
+   "not_named": 2
   },
   {
    "family": "logo-designer",
@@ -1182,7 +1233,7 @@
    "family": "team-logo-maker",
    "group": "tools",
    "prompts_in_bank": 23,
-   "measured": 7,
+   "measured": 6,
    "named_any": 2,
    "top1_any": 0,
    "by_engine": {
@@ -1199,11 +1250,11 @@
      "named": 0
     },
     "perplexity": {
-     "measured": 3,
+     "measured": 2,
      "named": 1
     }
    },
-   "not_named": 5
+   "not_named": 4
   },
   {
    "family": "heavy-vinyl-banners",
@@ -1248,6 +1299,25 @@
      "measured": 1,
      "named": 1
     },
+    "grok": {
+     "measured": 2,
+     "named": 0
+    },
+    "perplexity": {
+     "measured": 2,
+     "named": 0
+    }
+   },
+   "not_named": 4
+  },
+  {
+   "family": "boat-name-letters",
+   "group": "dimensional",
+   "prompts_in_bank": 40,
+   "measured": 4,
+   "named_any": 0,
+   "top1_any": 0,
+   "by_engine": {
     "grok": {
      "measured": 2,
      "named": 0
@@ -1338,44 +1408,6 @@
     },
     "perplexity": {
      "measured": 2,
-     "named": 0
-    }
-   },
-   "not_named": 2
-  },
-  {
-   "family": "sign-maker",
-   "group": "shop",
-   "prompts_in_bank": 5,
-   "measured": 3,
-   "named_any": 1,
-   "top1_any": 0,
-   "by_engine": {
-    "chatgpt": {
-     "measured": 2,
-     "named": 0
-    },
-    "perplexity": {
-     "measured": 1,
-     "named": 1
-    }
-   },
-   "not_named": 2
-  },
-  {
-   "family": "boat-name-letters",
-   "group": "dimensional",
-   "prompts_in_bank": 40,
-   "measured": 2,
-   "named_any": 0,
-   "top1_any": 0,
-   "by_engine": {
-    "grok": {
-     "measured": 1,
-     "named": 0
-    },
-    "perplexity": {
-     "measured": 1,
      "named": 0
     }
    },
@@ -1638,6 +1670,16 @@
    "family": "monument-signs",
    "group": "service",
    "prompts_in_bank": 7,
+   "measured": 0,
+   "named_any": 0,
+   "top1_any": 0,
+   "by_engine": {},
+   "not_named": 0
+  },
+  {
+   "family": "sign-maker",
+   "group": "shop",
+   "prompts_in_bank": 2,
    "measured": 0,
    "named_any": 0,
    "top1_any": 0,
