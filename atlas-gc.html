@@ -606,7 +606,8 @@ body.client-view .admin-only{display:none !important;}
       <span class="sync-time" id="syncTime"></span>
     </div>
     <button class="btn-refresh" onclick="syncFromSheet()">&#8635; Refresh Data</button>
-    <span id="adminOnlySync" style="font-size:11px;color:var(--gray-400);">Field updates via Google Form &#8594; Sheet &#8594; Dashboard</span>
+    <a class="btn-refresh" href="https://docs.google.com/spreadsheets/d/1hK0DYGBrWg6Yh3DC08FpbFePFv3sclPIK8LBX-_9oMk/edit#gid=0" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;">&#9998; Edit in Google Sheet</a>
+    <span id="adminOnlySync" style="font-size:11px;color:var(--gray-400);">Edit the sheet &#8594; Refresh Data &#8594; dashboard and map update</span>
   </div>
 
   <!-- ── TOOLBAR ── -->
@@ -1275,8 +1276,21 @@ async function syncFromSheet() {
       });
     })();
 
+    // 2026-12-14: the Lennar team edits the map from the sheet. "Map Pin" takes "lat, lng" or a Google Maps link;
+    // "Address" overrides the crew address. Both optional: blank falls back to the built-in pins.
+    const pinCol = Object.keys(idx).find(k => /^map pin/i.test(k));
+    const addrCol = Object.keys(idx).find(k => /^address/i.test(k));
+    const parsePin = v => {
+      const t = String(v || '').trim(); if (!t) return null;
+      let m = t.match(/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/) || t.match(/[?&](?:q|ll|query|destination)=(-?\d+\.\d+),\s*(-?\d+\.\d+)/) || t.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || t.match(/^\s*(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)\s*$/);
+      if (!m) return null; const a = parseFloat(m[1]), b = parseFloat(m[2]);
+      return (Math.abs(a) <= 90 && Math.abs(b) <= 180) ? [a, b] : null;
+    };
     const fresh = rows.slice(1).map((r, i) => ({
       id:            i + 1,  // synthetic since ID col was dropped
+      sheetRow:      i + 2,
+      pin:           pinCol ? parsePin(r[idx[pinCol]]) : null,
+      sheetAddress:  addrCol ? String(r[idx[addrCol]] || '').trim() : '',
       region:        String(r[idx['Region']]||'').trim().toLowerCase() || 'baldwin',
       name:          String(r[idx['Community']]||'').trim(),
       city:          '',  // City col dropped — leave empty
@@ -1341,21 +1355,18 @@ async function syncFromSheet() {
 // ═══════════════════════════════════════════════════════
 // FIELD UPDATE BUTTON — opens Google Form pre-filled
 // ═══════════════════════════════════════════════════════
+const SHEET_EDIT_URL = 'https://docs.google.com/spreadsheets/d/1hK0DYGBrWg6Yh3DC08FpbFePFv3sclPIK8LBX-_9oMk/edit';
+// 2026-12-14: "Update" opens this community's row in the ATLAS sheet (editors change it there; the dashboard follows).
 function fieldUpdateUrl(communityName) {
-  const base = GOOGLE_FORM_BASE.includes('YOUR_FORM_ID')
-    ? '#field-update-not-configured'
-    : GOOGLE_FORM_BASE + '?usp=pp_url&' + FORM_COMMUNITY_ENTRY + '=' + encodeURIComponent(communityName);
-  return base;
+  const c = (typeof COMMUNITIES !== 'undefined' ? COMMUNITIES : []).find(x => x.name === communityName);
+  return SHEET_EDIT_URL + '#gid=0' + (c && c.sheetRow ? '&range=A' + c.sheetRow + ':U' + c.sheetRow : '');
 }
 
 function openFieldUpdate(communityName, e) {
   e.stopPropagation();
   const url = fieldUpdateUrl(communityName);
-  if (url.startsWith('#')) {
-    alert('Field Update form not yet configured.\n\nTo enable:\n1. Create a Google Form with fields: Community, Sign Category, Sign Name, Status, Installer, Date, Notes\n2. Publish the response sheet\n3. Update GOOGLE_FORM_BASE and FORM_COMMUNITY_ENTRY in the dashboard code.');
-    return;
-  }
-  window.open(url, '_blank');
+  e.preventDefault();
+  window.open(url, '_blank', 'noopener');
 }
 
 // ═══════════════════════════════════════════════════════
@@ -1409,7 +1420,7 @@ function renderCard(c, delay) {
 
   const fieldBtn = isClientView ? '' : `
     <a class="btn-field-update" href="${fieldUpdateUrl(c.name)}" onclick="openFieldUpdate('${c.name.replace(/'/g,"\\'")}',event)">
-      &#128247; Field Update
+      &#9998; Update in sheet
     </a>`;
 
   const permit = c.permit811 || 'na';
@@ -1713,9 +1724,12 @@ const COMMUNITY_ADDRESSES = {
   "Riverbend Run": { addr: "12401 Perkins Rd", city: "Southport, FL 32409" }
 };
 function _addressFor(name) {
+  const c = (typeof COMMUNITIES !== 'undefined' ? COMMUNITIES : []).find(x => x.name === name);
+  if (c && c.sheetAddress) { const parts = c.sheetAddress.split(','); return { addr: parts[0].trim(), city: parts.slice(1).join(',').trim() }; }
   return COMMUNITY_ADDRESSES[name] || null;
 }
 function _coordsForCommunity(c) {
+  if (c && Array.isArray(c.pin)) return c.pin;
   // 1. exact community-name lookup (most accurate)
   if (c.name && COMMUNITY_COORDS[c.name]) return COMMUNITY_COORDS[c.name];
   // 2. city lookup
@@ -2150,7 +2164,7 @@ function openModal(id) {
 
   const fieldBtnHtml = isClientView ? '' : `
     <a class="m-field-btn" href="${fieldUpdateUrl(c.name)}" onclick="openFieldUpdate('${c.name.replace(/'/g,"\\'")}',event)" target="_blank">
-      📲 Field Update — Mark Signs as Installed
+      ✎ Update this community in the sheet
     </a>`;
 
   const permit = c.permit811 || 'na';
