@@ -98,7 +98,7 @@ main{position:relative;z-index:1;display:grid;gap:var(--s3);padding:var(--s3);ma
 
 /* stat tiles */
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r)}
-.stats.s3{grid-template-columns:repeat(3,minmax(0,1fr))} .stats.s5{grid-template-columns:repeat(5,minmax(0,1fr))} .stats.s6{grid-template-columns:repeat(6,minmax(0,1fr))} .stats.s7{grid-template-columns:repeat(7,minmax(0,1fr))}
+.stats.s3{grid-template-columns:repeat(3,minmax(0,1fr))} .stats.s5{grid-template-columns:repeat(5,minmax(0,1fr))} .stats.s6{grid-template-columns:repeat(6,minmax(0,1fr))} .stats.s7{grid-template-columns:repeat(7,minmax(0,1fr))} .stats.s8{grid-template-columns:repeat(4,minmax(0,1fr))}
 .stat{background:rgba(4,14,22,.92);padding:10px 10px 9px;min-width:0}
 .stat .v{font:500 21px/1.1 var(--f-mono);color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stat .v small{font-size:12px;color:var(--dim)}
@@ -307,7 +307,7 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
 .aitrend text{font:500 10px var(--f-mono);fill:var(--dim)}
 .aileg{display:flex;flex-wrap:wrap;gap:4px 12px;font:500 12px var(--f-mono);color:var(--muted)}
 .aileg span::before{content:"";display:inline-block;width:10px;height:2px;margin-right:6px;vertical-align:3px;background:currentColor}
-.aileg .chatgpt{color:var(--ice)} .aileg .claude{color:var(--warn)} .aileg .grok{color:#B7A6FF} .aileg .perplexity{color:#6FE3A6} .aileg .exa{color:#FF7AC6}
+.aileg .chatgpt{color:var(--ice)} .aileg .claude{color:var(--warn)} .aileg .grok{color:#B7A6FF} .aileg .perplexity{color:#6FE3A6} .aileg .exa{color:#FF7AC6} .aileg .exa_answer{color:#FFB347}
 #b-ai .opgate{white-space:nowrap}
 .panel:not(.expanded) #b-ai .opgate.more{display:none}
 @media (max-width:900px){ .aigrid{grid-template-columns:minmax(0,1fr)} .stats.s7{grid-template-columns:repeat(4,minmax(0,1fr))} }
@@ -352,6 +352,7 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
   .stats.s5{grid-template-columns:repeat(3,minmax(0,1fr))}
   .stats.s6{grid-template-columns:repeat(3,minmax(0,1fr))}
   .stats.s7{grid-template-columns:repeat(3,minmax(0,1fr))} .stats.s7 .stat:last-child{grid-column:span 3}
+  .stats.s8{grid-template-columns:repeat(2,minmax(0,1fr))}
   footer{padding:0 16px var(--s4)}
 }
 @media (prefers-reduced-motion:reduce){
@@ -454,7 +455,10 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
     <section class="panel" id="p-lc" data-key="w"><div class="ph"><span class="pt">Who did the work</span><span class="ps">Counts per layer · today and 7 days · aggregates only</span><span class="pk">W</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-lc"></div></section>
   </div>
   <div class="opsrow">
-    <section class="panel" id="p-ai" data-key="a"><div class="ph"><span class="pt">AI shelf</span><span class="ps">Named &amp; top pick · ChatGPT · Claude · Grok · Perplexity · Exa · aggregates only</span><span class="pk">A</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-ai"></div></section>
+    <section class="panel" id="p-pv" data-key="p"><div class="ph"><span class="pt">Precision beats power</span><span class="ps">Exa + AI-answer pivot · measured daily · aggregates only</span><span class="pk">P</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-pv"></div></section>
+  </div>
+  <div class="opsrow">
+    <section class="panel" id="p-ai" data-key="a"><div class="ph"><span class="pt">AI shelf</span><span class="ps">Named &amp; top pick · ChatGPT · Claude · Grok · Perplexity · Exa · Exa answer · aggregates only</span><span class="pk">A</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-ai"></div></section>
   </div>
   <div class="opsrow">
     <section class="panel" id="p-md" data-key="m"><div class="ph"><span class="pt">Mods · shared memory</span><span class="ps">Claude Code layer · rolling 7 days</span><span class="pk">M</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-md"></div></section>
@@ -890,12 +894,39 @@ function renderSL(){
   el.innerHTML = h;
 }
 
+/* Precision beats power panel (2026-12-15, Bobby's pivot): reads pivot.json written by Foundry/_construct/tools/pivot_feed.py (aggregates only) */
+function renderPV(){
+  var o = S.pv, el = $('#b-pv'); if(!el) return;
+  if(!o){ el.innerHTML = '<div class="m dimt">' + (S.loaded ? 'pivot.json not published yet.' : 'Waiting for data…') + '</div>'; return; }
+  var b = o.blocks || {}, ea = b.exa_answer || {}, es = b.exa_search || {}, uc = b.usecase_pages || {}, fs = b.find_similar || {}, mo = b.monitors || {}, mi = b.mission || {}, fq = b.f_qr || {};
+  function nn(v){ return v == null ? '—' : String(v); }
+  var tiles = [
+    ['Exa answer · named', nn(ea.named) + '<small> / ' + nn(ea.prompts) + '</small>', ea.named ? 'i' : 'w'],
+    ['Exa answer · cited first', nn(ea.cited_first), ea.cited_first ? 'i' : ''],
+    ['Exa search · named', nn(es.named) + '<small> / ' + nn(es.prompts) + ' · #1 on ' + nn(es.top1) + '</small>', es.named ? 'i' : 'w'],
+    ['Use-case pages', nn(uc.total) + '<small> +' + nn(uc.latest_batch) + ' new</small>', ''],
+    ['findSimilar vs big sites', nn(fs.b9_in_top25) + '<small> / ' + nn(fs.seeds) + '</small>', fs.seeds && !fs.b9_in_top25 ? 'w' : ''],
+    ['Exa monitors active', nn(mo.active), mo.active ? 'i' : 'w'],
+    ['Paid lines / day (7 d)', nn(mi.paid_lines_per_day_7d) + '<small> / ' + nn(mi.goal_per_day) + '</small>', 'w'],
+    ['QR in buyer art (F_qr)', (fq.share_pct == null ? '—' : fq.share_pct + '%') + '<small> ' + nn(fq.n) + '/' + nn(fq.of) + '</small>', '']];
+  var h = '<div class="m" style="margin-bottom:8px">' + esc(o.subtitle || '') + '</div>';
+  h += '<div class="stats s8">' + tiles.map(function(t){ return '<div class="stat ' + t[2] + '"><div class="v">' + t[1] + '</div><div class="k">' + t[0] + '</div></div>'; }).join('') + '</div>';
+  h += '<div class="sec"><div class="lbl"><span>What the numbers say</span><span class="mono dimt">' + esc(fmtET(o.generated)) + '</span></div><div class="opgates">';
+  if(fs.seeds != null) h += '<span class="opgate ' + (fs.b9_in_top25 ? '' : 'decide') + '" title="' + esc((fs.seed_sites || []).join(', ')) + '">findSimilar vs ' + (fs.seed_sites || []).length + ' big sites<small>' + nn(fs.b9_in_top25) + '/' + nn(fs.seeds) + '</small></span>';
+  if(fs.reading) h += '</div><div class="m dimt" style="font-size:12px;margin-top:6px">Why: ' + esc(fs.reading) + ' (' + esc((fs.seed_sites || []).join(', ')) + ').</div><div class="opgates" style="margin-top:6px">';
+  if(uc.key_facts_block) h += '<span class="opgate">Key facts block<small>on every use-case page</small></span>';
+  (mo.names || []).forEach(function(n){ h += '<span class="opgate">' + esc(n.replace(/^b9-/, '').replace(/-/g, ' ')) + '<small>Exa monitor</small></span>'; });
+  if(b.s_exa_answer_term) h += '<span class="opgate">S_exa_answer<small>equation term · weight 0 until a referral is seen</small></span>';
+  h += '</div></div>';
+  if((uc.latest_pages || []).length) h += '<div class="sec"><div class="lbl"><span>Newest use-case pages</span><span class="mono dimt">' + esc(uc.latest_batch_date || '') + '</span></div><div class="opgates">' + uc.latest_pages.map(function(p){ return '<span class="opgate">' + esc(p.replace('/shop/', '').replace(/\/$/, '').replace(/[-\/]/g, ' ')) + '</span>'; }).join('') + '</div></div>';
+  el.innerHTML = h;
+}
 /* AI shelf panel (2026-11-11) — reads ai-shelf.json (publish_shelf.py; counts, rates and family slugs only) */
 function renderAI(){
   var o = S.ai, el = $('#b-ai'); if(!el) return;
   if(!o){ el.innerHTML = '<div class="m dimt">' + (S.loaded ? 'ai-shelf.json not published yet.' : 'Waiting for data…') + '</div>'; return; }
   var E = o.engines || {}, ft = o.families_total || {}, tr = o.truth || {}, ex = o.experiments || {}, sev = tr.by_severity || {};
-  var NAMES = {chatgpt:'ChatGPT', claude:'Claude', grok:'Grok', perplexity:'Perplexity', exa:'Exa'}, KEYS = ['chatgpt','claude','grok','perplexity','exa'];
+  var NAMES = {chatgpt:'ChatGPT', claude:'Claude', grok:'Grok', perplexity:'Perplexity', exa:'Exa', exa_answer:'Exa answer'}, KEYS = ['chatgpt','claude','grok','perplexity','exa','exa_answer'];
   function pc(v){ return v == null ? '—' : Math.round(v * 100) + '%'; }
   function ci(c){ return c ? Math.round(c[0] * 100) + '–' + Math.round(c[1] * 100) + '%' : ''; }
   var crit = (sev.critical || 0) + (sev.high || 0);
@@ -909,14 +940,14 @@ function renderAI(){
     var bar = e.share == null ? '<span class="dimt">no runs</span>' : '<div class="aibar" role="img" aria-label="' + esc(NAMES[k] + ' named ' + pc(e.share)) + '"><i style="width:' + (e.share * 100) + '%"></i>' + (e.share_ci ? '<b style="left:' + (e.share_ci[0] * 100) + '%;width:' + ((e.share_ci[1] - e.share_ci[0]) * 100) + '%"></b>' : '') + '</div>';
     h += '<tr><td>' + NAMES[k] + '</td><td class="nr">' + pc(e.share) + '</td><td style="width:34%">' + bar + '</td><td class="nr">' + pc(e.top1_rate) + (e.top1 != null ? '<span class="dimt"> ' + e.top1 + '</span>' : '') + '</td>'
        + '<td class="nr hide-s dimt">' + ci(e.share_ci) + '</td><td class="nr hide-s dimt">' + esc(String(e.last_run || '—').slice(5)) + '</td></tr>'; });
-  h += '</tbody></table><div class="m dimt" style="font-size:12px;margin-top:6px">Bar = named share, bracket = 95% range. Top pick = listed first or the only vendor. About ' + Math.round((o.noise_floor || 0.15) * 100) + '% of repeated prompts flip with no change.</div></div>';
+  h += '</tbody></table><div class="m dimt" style="font-size:12px;margin-top:6px">Bar = named share, bracket = 95% range. Top pick = listed first or the only vendor. Exa answer = Exa-grounded answer (open model via OpenRouter). About ' + Math.round((o.noise_floor || 0.15) * 100) + '% of repeated prompts flip with no change.</div></div>';
   // 14-day trend, one line per assistant (daily slices differ)
   var T = arr(o.trend), bw = el.clientWidth || 640, W = Math.round(Math.max(280, Math.min(720, bw > 900 ? bw * 0.44 : bw - 8))), H = 120, L = 26, R = 6, top = 8, bot = 18, n = Math.max(T.length, 2);
   function X(i){ return L + (W - L - R) * i / (n - 1); } function Y(v){ return top + (H - top - bot) * (1 - v); }
   var svg = '<svg class="aitrend" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Named share per day, last ' + T.length + ' days">';
   [0, .5, 1].forEach(function(g){ svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(g) + '" y2="' + Y(g) + '" stroke="rgba(120,220,255,.12)"/><text x="' + (L - 4) + '" y="' + (Y(g) + 3) + '" text-anchor="end">' + (g * 100) + '%</text>'; });
   if(T.length){ svg += '<text x="' + L + '" y="' + (H - 4) + '">' + esc(String(T[0].date).slice(5)) + '</text><text x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end">' + esc(String(T[T.length - 1].date).slice(5)) + '</text>'; }
-  var COL = {chatgpt:'var(--ice)', claude:'var(--warn)', grok:'#B7A6FF', perplexity:'#6FE3A6', exa:'#FF7AC6'};
+  var COL = {chatgpt:'var(--ice)', claude:'var(--warn)', grok:'#B7A6FF', perplexity:'#6FE3A6', exa:'#FF7AC6', exa_answer:'#FFB347'};
   KEYS.forEach(function(k){ var pts = []; T.forEach(function(t, i){ if(t[k]) pts.push([X(i), Y(t[k].share), t.date, t[k]]); });
     if(pts.length > 1) svg += '<polyline fill="none" stroke="' + COL[k] + '" stroke-width="1.5" points="' + pts.map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>';
     pts.forEach(function(p){ svg += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.5" fill="' + COL[k] + '"><title>' + esc(NAMES[k] + ' ' + p[2] + ': ' + pc(p[3].share) + ' of ' + p[3].n + ', top pick ' + p[3].top1) + '</title></circle>'; }); });
@@ -1423,12 +1454,12 @@ function renderRelayChip(){
 /* ───────── data load (once, then every 60 s) ───────── */
 function gj(u){ return fetch(u + '?cb=' + Date.now(), {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }); }
 function loadData(){
-  return Promise.all([gj('./ecosystem-status.json'), gj('./ecosystem-registry.json'), gj('./hermes-status.json'), gj('./harvard-corpus-stats.json'), gj('./b9-opportunities.json'), gj('./construct-mods.json'), gj('./b9-sales.json'), gj('./ai-shelf.json'), gj('./flywheels.json'), gj('./layer-counts.json'), gj('./kanban-live.json')])
-    .then(function(r){ if(r[0]) S.st = r[0]; if(r[1]) S.reg = r[1]; if(r[2]) S.hv = r[2]; if(r[3]) S.hc = r[3]; if(r[4]) S.op = r[4]; if(r[5]) S.md = r[5]; if(r[6]) S.sl = r[6]; if(r[7]) S.ai = r[7]; if(r[8]) S.fw = r[8]; if(r[9]) S.lc = r[9]; if(r[10]) S.kl = r[10]; S.loaded = new Date(); renderAll(); });
+  return Promise.all([gj('./ecosystem-status.json'), gj('./ecosystem-registry.json'), gj('./hermes-status.json'), gj('./harvard-corpus-stats.json'), gj('./b9-opportunities.json'), gj('./construct-mods.json'), gj('./b9-sales.json'), gj('./ai-shelf.json'), gj('./flywheels.json'), gj('./layer-counts.json'), gj('./kanban-live.json'), gj('./pivot.json')])
+    .then(function(r){ if(r[0]) S.st = r[0]; if(r[1]) S.reg = r[1]; if(r[2]) S.hv = r[2]; if(r[3]) S.hc = r[3]; if(r[4]) S.op = r[4]; if(r[5]) S.md = r[5]; if(r[6]) S.sl = r[6]; if(r[7]) S.ai = r[7]; if(r[8]) S.fw = r[8]; if(r[9]) S.lc = r[9]; if(r[10]) S.kl = r[10]; if(r[11]) S.pv = r[11]; S.loaded = new Date(); renderAll(); });
 }
 function renderAll(){
   var d = D();
-  [renderSys, renderGK, renderKB, renderTG, renderHV, renderPF, renderRT, renderVN, renderDC, renderMD, renderSL, renderOP, renderAI, renderFW, renderLC].forEach(function(f){ try{ f(d); }catch(e){ console.warn('panel render', e); } });
+  [renderSys, renderGK, renderKB, renderTG, renderHV, renderPF, renderRT, renderVN, renderDC, renderMD, renderSL, renderOP, renderPV, renderAI, renderFW, renderLC].forEach(function(f){ try{ f(d); }catch(e){ console.warn('panel render', e); } });
   try{ buildMap(); }catch(e){ console.warn('map render', e); }
   renderDataChip();
   try{ renderFresh(); }catch(e){ console.warn('freshness render', e); }
