@@ -307,7 +307,7 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
 .aitrend text{font:500 10px var(--f-mono);fill:var(--dim)}
 .aileg{display:flex;flex-wrap:wrap;gap:4px 12px;font:500 12px var(--f-mono);color:var(--muted)}
 .aileg span::before{content:"";display:inline-block;width:10px;height:2px;margin-right:6px;vertical-align:3px;background:currentColor}
-.aileg .chatgpt{color:var(--ice)} .aileg .claude{color:var(--warn)} .aileg .grok{color:#B7A6FF} .aileg .perplexity{color:#6FE3A6} .aileg .exa{color:#FF7AC6} .aileg .exa_answer{color:#FFB347}
+.aileg .chatgpt{color:var(--ice)} .aileg .claude{color:var(--warn)} .aileg .grok{color:#B7A6FF} .aileg .perplexity{color:#6FE3A6} .aileg .exa{color:#FF7AC6} .aileg .exa_answer{color:#FFB347} #p-pv .opgate{white-space:normal;max-width:100%}
 #b-ai .opgate{white-space:nowrap}
 .panel:not(.expanded) #b-ai .opgate.more{display:none}
 @media (max-width:900px){ .aigrid{grid-template-columns:minmax(0,1fr)} .stats.s7{grid-template-columns:repeat(4,minmax(0,1fr))} }
@@ -916,7 +916,7 @@ function renderPV(){
   if(fs.reading) h += '</div><div class="m dimt" style="font-size:12px;margin-top:6px">Why: ' + esc(fs.reading) + ' (' + esc((fs.seed_sites || []).join(', ')) + ').</div><div class="opgates" style="margin-top:6px">';
   if(uc.key_facts_block) h += '<span class="opgate">Key facts block<small>on every use-case page</small></span>';
   (mo.names || []).forEach(function(n){ h += '<span class="opgate">' + esc(n.replace(/^b9-/, '').replace(/-/g, ' ')) + '<small>Exa monitor</small></span>'; });
-  if(b.s_exa_answer_term) h += '<span class="opgate">S_exa_answer<small>equation term · weight 0 until a referral is seen</small></span>';
+  if(b.s_exa_answer_term) h += '<span class="opgate">S_exa_answer<small>w=0 until a referral</small></span>';
   h += '</div></div>';
   if((uc.latest_pages || []).length) h += '<div class="sec"><div class="lbl"><span>Newest use-case pages</span><span class="mono dimt">' + esc(uc.latest_batch_date || '') + '</span></div><div class="opgates">' + uc.latest_pages.map(function(p){ return '<span class="opgate">' + esc(p.replace('/shop/', '').replace(/\/$/, '').replace(/[-\/]/g, ' ')) + '</span>'; }).join('') + '</div></div>';
   el.innerHTML = h;
