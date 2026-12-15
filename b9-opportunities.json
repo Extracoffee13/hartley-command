@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-15T06:50:07-05:00",
- "data_updated": "2026-12-14T15:06:21-05:00",
+ "generated": "2026-12-15T15:35:27-05:00",
+ "data_updated": "2026-12-15T15:35:26-05:00",
  "source": "_b9_temp/_flywheel/B9_BIDS.json via b9_bids.py export",
  "summary": {
-  "open_bids": 7,
-  "targets": 6,
-  "red": 2,
+  "open_bids": 2,
+  "targets": 5,
+  "red": 0,
   "gates_open": 9,
   "gates_total": 9,
   "owner_actions": 8,
@@ -21,7 +21,7 @@
    "status": "blocked",
    "owner": "Bobby",
    "next": "Log in to SAM.gov with Login.gov > Workspace > Entities > filter Inactive > Renew. Free; ignore paid 'renewal services'. IRS + CAGE validation ~10-12 business days.",
-   "unlocks": 3
+   "unlocks": 2
   },
   {
    "id": "opengov_walton",
@@ -30,7 +30,7 @@
    "status": "blocked",
    "owner": "Bobby",
    "next": "Create the free account at Walton County Purchasing (mywaltonfl.gov/259/Purchasing), follow the gateway-signs ITB, then tell Claude so the documents can be read.",
-   "unlocks": 1
+   "unlocks": 0
   },
   {
    "id": "license",
@@ -39,7 +39,7 @@
    "status": "decide",
    "owner": "Bobby",
    "next": "Decide: (a) team as fabricating sub to a licensed GC who bids as prime [cleanest by 10/19], (b) B9 primes with a licensed sign/electrical partner who permits [ask Walton if allowed], (c) B9 gets the state Sign Specialty Electrical license [months].",
-   "unlocks": 1
+   "unlocks": 0
   },
   {
    "id": "surety",
@@ -48,7 +48,7 @@
    "status": "blocked",
    "owner": "Bobby",
    "next": "Call B9's insurance agent for a bid bond and P&P bond capacity (A.M. Best A- VII surety).",
-   "unlocks": 1
+   "unlocks": 0
   },
   {
    "id": "demandstar",
@@ -66,7 +66,7 @@
    "status": "blocked",
    "owner": "Bobby",
    "next": "Register in one sitting (~60-90 min total): W-9, bank details for COJ, NAICS 339950 / 238990.",
-   "unlocks": 3
+   "unlocks": 1
   },
   {
    "id": "refs",
@@ -75,7 +75,7 @@
    "status": "blocked",
    "owner": "Bobby",
    "next": "Give Claude three names, organisations, phone/email and one line on the job each.",
-   "unlocks": 3
+   "unlocks": 1
   },
   {
    "id": "capstmt",
@@ -84,7 +84,7 @@
    "status": "in_progress",
    "owner": "Claude",
    "next": "Drafted 2026-10-05; UEI added once SAM is active.",
-   "unlocks": 3
+   "unlocks": 2
   },
   {
    "id": "coi",
@@ -93,127 +93,10 @@
    "status": "blocked",
    "owner": "Bobby",
    "next": "Send the current COI PDF to the bid folder (_b9_temp/_bids/).",
-   "unlocks": 2
+   "unlocks": 0
   }
  ],
  "opportunities": [
-  {
-   "id": "parks-entrance-fl",
-   "name": "Parks Entrance Sign Rebranding (FL, agency unidentified)",
-   "kind": "county",
-   "agency": "unidentified",
-   "where": "Florida",
-   "due": "2026-10-08",
-   "days_left": -68,
-   "value": "",
-   "fit": 3,
-   "status": "watch",
-   "alarm": "amber",
-   "blocked_by": [
-    "Other FL portals"
-   ],
-   "next": "Three days out and agency still unknown after four attempts — likely no-bid. Identify the agency for the next cycle.",
-   "owner": "Claude",
-   "url": ""
-  },
-  {
-   "id": "mansfield-tx",
-   "name": "Park monument name signage, 10 parks",
-   "kind": "city",
-   "agency": "City of Mansfield, TX",
-   "where": "Mansfield, TX",
-   "due": "2026-10-09",
-   "days_left": -67,
-   "value": "",
-   "fit": 3,
-   "status": "watch",
-   "alarm": "",
-   "blocked_by": [],
-   "next": "Out of the six-state focus and four days out — no-bid unless Bobby wants Texas.",
-   "owner": "Bobby",
-   "url": ""
-  },
-  {
-   "id": "welcome-thanks-fl",
-   "name": "Welcome and Thank You Signage Project (FL, agency unidentified)",
-   "kind": "county",
-   "agency": "unidentified",
-   "where": "Florida",
-   "due": "2026-10-15",
-   "days_left": -61,
-   "value": "",
-   "fit": 3,
-   "status": "watch",
-   "alarm": "amber",
-   "blocked_by": [
-    "Other FL portals"
-   ],
-   "next": "Identify the agency; if it is on a portal B9 registers on this week, qualify it.",
-   "owner": "Claude",
-   "url": ""
-  },
-  {
-   "id": "walton-gateway",
-   "name": "Walton County gateway signs (6 locations)",
-   "kind": "county",
-   "agency": "Walton County BOCC",
-   "where": "US 98 E/W, SR 20 E/W, US 331 N, SR 83 N — FL Panhandle",
-   "due": "2026-10-19",
-   "days_left": -57,
-   "value": "~$344K (6 × $57,335 installed) + solar add-alternate",
-   "fit": 5,
-   "status": "qualify",
-   "alarm": "red",
-   "blocked_by": [
-    "Walton OpenGov",
-    "Licensing/permit answer",
-    "Bonding",
-    "Insurance COI",
-    "3 references"
-   ],
-   "next": "Register on Walton OpenGov today, pull the ITB, pre-bid date and Q&A deadline. Decide licensing route (GC prime or licensed partner). Line up 5% bid bond.",
-   "owner": "Bobby",
-   "url": "https://www.mywaltonfl.gov/259/Purchasing"
-  },
-  {
-   "id": "ihs-sisseton",
-   "name": "New LED sign — Woodrow Wilson Keeble Memorial Health Care Center",
-   "kind": "federal",
-   "agency": "Indian Health Service (HHS)",
-   "where": "Sisseton, SD",
-   "due": "2026-10-23",
-   "days_left": -53,
-   "value": "LED sign supply + install + removal",
-   "fit": 4,
-   "status": "qualify",
-   "alarm": "red",
-   "blocked_by": [
-    "SAM.gov",
-    "3 references",
-    "Capability statement",
-    "Insurance COI"
-   ],
-   "next": "SAM renewal must be submitted by ~10/6-7 to have a chance. Questions due 10/16 1 PM CT. Quote by email to the contracting officer, due 10/23 1 PM CT. LPTA; 3 references; price all-inclusive incl. travel.",
-   "owner": "Bobby",
-   "url": "https://sam.gov/opp/55c14221bf4640628a90be2246493346/view"
-  },
-  {
-   "id": "mill-creek",
-   "name": "Shoppes at Mill Creek Forest — retail expansion",
-   "kind": "private",
-   "agency": "Applicant via Kimley-Horn",
-   "where": "NW St. Johns County, FL",
-   "due": "2026-11-03",
-   "days_left": -42,
-   "value": "County Commission vote 3 Nov",
-   "fit": 3,
-   "status": "watch",
-   "alarm": "",
-   "blocked_by": [],
-   "next": "Watch the 3 Nov vote; then approach the owner via Kimley-Horn.",
-   "owner": "Claude",
-   "url": ""
-  },
   {
    "id": "rob-corey-ada",
    "name": "SUNY Cortland Corey Union - ADA room ID signage (B9-E261205-06)",
@@ -228,6 +111,23 @@
    "alarm": "",
    "blocked_by": [],
    "next": "Source photoluminescent R-3/R-4 and send separately.",
+   "owner": "Claude",
+   "url": ""
+  },
+  {
+   "id": "unf-monument",
+   "name": "University of North Florida monument sign bid",
+   "kind": "state-school",
+   "agency": "University of North Florida",
+   "where": "Jacksonville, FL",
+   "due": "2026-12-16",
+   "days_left": 1,
+   "value": "RFI answers received 12-15; price due end of day Wed 12/16.",
+   "fit": 5,
+   "status": "pricing",
+   "alarm": "",
+   "blocked_by": [],
+   "next": "Finish the cost sheet from the v2 deck and the RFI answers; Bobby reviews before it goes.",
    "owner": "Claude",
    "url": ""
   },
@@ -256,12 +156,46 @@
    "where": "Cortland, NY 13045",
    "due": "2026-12-23",
    "days_left": 8,
-   "value": "Rob: by Wed 12/23, 12/30 latest; we promised Fri 12/18 (ap@ thank-you 12-11). Furnish only, delivered by item, terms first, lead time, hold to 2027-02-12. Owner bid 2027-01-13. Electrical by others.",
+   "value": "Rob: by Wed 12/23, 12/30 latest; we promised Fri 12/18 (ap@ thank-you 12-11). Furnish only, delivered by item, terms first, lead time, hold to 2027-02-12. Owner bid 2027-01-13. Electrical by others. We promised Fri 12/18 (Rob asked for 12/23).",
    "fit": 4,
    "status": "pricing",
    "alarm": "",
    "blocked_by": [],
    "next": "Rebuild SIGN-1 plaque art and SIGN-2 logo from A-428 (Vector), maker pricing for bronze plaque, acrylic logo, halo letters; due to Rob Fri 12/18.",
+   "owner": "Claude",
+   "url": ""
+  },
+  {
+   "id": "rob-abington-ms",
+   "name": "Abington Middle School (PA) - interior signage, spec 10 14 23, Addendum 2 (677 signs)",
+   "kind": "state-school",
+   "agency": "School district via GC, through McC Industries (Rob McCann)",
+   "where": "Abington, PA",
+   "due": "2026-12-23",
+   "days_left": 8,
+   "value": "We promised Wed 12/23 (Rob's date 1/5, GC 1/11). Unit prices with assumptions where drawings are missing; freight as its own line; terms 50/25/25, not net 30.",
+   "fit": 4,
+   "status": "pricing",
+   "alarm": "",
+   "blocked_by": [],
+   "next": "Take-off from Addendum 2 A-701; price by line number.",
+   "owner": "Claude",
+   "url": ""
+  },
+  {
+   "id": "rob-central-heights-ks",
+   "name": "USD 288 Central Heights Gym & ELC (KS) - exterior flat-cut aluminum letters + panel backings",
+   "kind": "state-school",
+   "agency": "USD 288 via GC, through McC Industries (Rob McCann)",
+   "where": "Richmond, KS 66080",
+   "due": "2026-12-30",
+   "days_left": 15,
+   "value": "Rob's date Wed 12/30 (owner bid 1/12/2027). Furnish and install shown separately; tax exempt resale; freight to jobsite.",
+   "fit": 4,
+   "status": "pricing",
+   "alarm": "",
+   "blocked_by": [],
+   "next": "Size backings from the drawings; price letters + backings; installer question for Bobby.",
    "owner": "Claude",
    "url": ""
   },
@@ -419,28 +353,30 @@
  "pipeline": {
   "no_tracking_logged": {
    "count": 6,
-   "oldest_bdays": 9,
-   "asof": "2026-12-14T15:07:42+00:00"
+   "oldest_bdays": 10,
+   "asof": "2026-12-15T15:06:14+00:00"
   },
   "paid_not_placed_24h": {
-   "count": 24,
-   "oldest_h": 884,
-   "asof": "2026-12-14T18:37:01Z"
+   "count": 22,
+   "oldest_h": 908,
+   "asof": "2026-12-15T18:37:02Z",
+   "partner": 7,
+   "fabrication": 15
   },
-  "asof": "2026-12-14T15:06:21-05:00",
+  "asof": "2026-12-15T15:35:26-05:00",
   "window_days": 14,
   "project_docs_by_stage": {
    "ordered_or_paid": 5,
-   "sent": 23,
-   "drafted": 66
+   "sent": 24,
+   "drafted": 69
   },
-  "project_docs": 94,
-  "gov_scan_last": "2026-11-30",
+  "project_docs": 98,
+  "gov_scan_last": "2026-12-15",
   "open_carts_30d": 176,
   "paid_orders_7d": 45,
-  "bid_board_last_edit": "2026-12-11",
-  "closed_bids_on_board": 7,
+  "bid_board_last_edit": "2026-12-15T15:35:26-05:00",
+  "closed_bids_on_board": 1,
   "note": "stages counted from project-doc names (DRY/DRAFT = drafted, SENT = sent, ORDERED/PAID/PLACED = won); counts only"
  },
- "bid_board_updated": "2026-12-11"
+ "bid_board_updated": "2026-12-15T15:35:26-05:00"
 }

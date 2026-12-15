@@ -70,7 +70,7 @@ main{position:relative;z-index:1;display:grid;gap:var(--s3);padding:var(--s3);ma
 .colL{grid-area:left} .colR{grid-area:right} .core{grid-area:core;min-width:0}
 .colL,.colR{display:flex;flex-direction:column;gap:var(--s3);min-width:0}
 .lower{grid-area:lower;display:grid;gap:var(--s3);grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
-.subgrid{display:grid;gap:var(--s3);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.subgrid{display:grid;gap:var(--s3);grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start} .subgrid > .panel:only-child{grid-column:1 / -1}
 
 /* glass panels */
 .panel{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:var(--r);min-width:0;
@@ -98,7 +98,7 @@ main{position:relative;z-index:1;display:grid;gap:var(--s3);padding:var(--s3);ma
 
 /* stat tiles */
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r)}
-.stats.s3{grid-template-columns:repeat(3,minmax(0,1fr))} .stats.s5{grid-template-columns:repeat(5,minmax(0,1fr))} .stats.s6{grid-template-columns:repeat(6,minmax(0,1fr))} .stats.s7{grid-template-columns:repeat(7,minmax(0,1fr))} .stats.s8{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats.s3{grid-template-columns:repeat(3,minmax(0,1fr))} .stats.s5{grid-template-columns:repeat(5,minmax(0,1fr))} .stats.s6{grid-template-columns:repeat(6,minmax(0,1fr))} .stats.s7{grid-template-columns:repeat(7,minmax(0,1fr))} .stats.s8{grid-template-columns:repeat(4,minmax(0,1fr))} .stats.s9{grid-template-columns:repeat(5,minmax(0,1fr))} .stats.sx{grid-template-columns:repeat(5,minmax(0,1fr))}
 .stat{background:rgba(4,14,22,.92);padding:10px 10px 9px;min-width:0}
 .stat .v{font:500 21px/1.1 var(--f-mono);color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stat .v small{font-size:12px;color:var(--dim)}
@@ -307,7 +307,7 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
 .aitrend text{font:500 10px var(--f-mono);fill:var(--dim)}
 .aileg{display:flex;flex-wrap:wrap;gap:4px 12px;font:500 12px var(--f-mono);color:var(--muted)}
 .aileg span::before{content:"";display:inline-block;width:10px;height:2px;margin-right:6px;vertical-align:3px;background:currentColor}
-.aileg .chatgpt{color:var(--ice)} .aileg .claude{color:var(--warn)} .aileg .grok{color:#B7A6FF} .aileg .perplexity{color:#6FE3A6} .aileg .exa{color:#FF7AC6} .aileg .exa_answer{color:#FFB347} #p-pv .opgate{white-space:normal;max-width:100%}
+.aileg .chatgpt_api{color:var(--ice)} .aileg .chatgpt{color:#5E8FAF} .aileg .google_ai{color:#E6E36B} .aileg .grok_api{color:#B7A6FF} .aileg .grok{color:#7E73B8} .aileg .claude{color:var(--warn)} .aileg .perplexity{color:#6FE3A6} .aileg .exa{color:#FF7AC6} .aileg .exa_answer{color:#FFB347} #p-pv .opgate{white-space:normal;max-width:100%}
 #b-ai .opgate{white-space:nowrap}
 .panel:not(.expanded) #b-ai .opgate.more{display:none}
 @media (max-width:900px){ .aigrid{grid-template-columns:minmax(0,1fr)} .stats.s7{grid-template-columns:repeat(4,minmax(0,1fr))} }
@@ -352,7 +352,7 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
   .stats.s5{grid-template-columns:repeat(3,minmax(0,1fr))}
   .stats.s6{grid-template-columns:repeat(3,minmax(0,1fr))}
   .stats.s7{grid-template-columns:repeat(3,minmax(0,1fr))} .stats.s7 .stat:last-child{grid-column:span 3}
-  .stats.s8{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats.s8,.stats.s9,.stats.sx{grid-template-columns:repeat(2,minmax(0,1fr))}
   footer{padding:0 16px var(--s4)}
 }
 @media (prefers-reduced-motion:reduce){
@@ -437,7 +437,6 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
     <div class="hint" id="hint"><kbd>Space</kbd> hold to talk · <kbd>/</kbd> type · <kbd>?</kbd> help · <kbd>+</kbd><kbd>−</kbd><kbd>0</kbd> zoom · <kbd>1</kbd>–<kbd>9</kbd> <kbd>B</kbd> <kbd>W</kbd> panels · drag panel headers to move</div>
     <div class="subgrid">
       <section class="panel" id="p-pf" data-key="6"><div class="ph"><span class="pt">Hermes profiles</span><span class="ps">30-day cost</span><span class="pk">6</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-pf"></div></section>
-      <section class="panel" id="p-hv" data-key="5"><div class="ph"><span class="pt">Harvard corpus</span><span class="ps">Search before recommending</span><span class="pk">5</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-hv"></div></section>
     </div>
   </section>
 
@@ -458,7 +457,7 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
     <section class="panel" id="p-pv" data-key="p"><div class="ph"><span class="pt">Precision beats power</span><span class="ps">Exa + AI-answer pivot · measured daily · aggregates only</span><span class="pk">P</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-pv"></div></section>
   </div>
   <div class="opsrow">
-    <section class="panel" id="p-ai" data-key="a"><div class="ph"><span class="pt">AI shelf</span><span class="ps">Named &amp; top pick · ChatGPT · Claude · Grok · Perplexity · Exa · Exa answer · aggregates only</span><span class="pk">A</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-ai"></div></section>
+    <section class="panel" id="p-ai" data-key="a"><div class="ph"><span class="pt">AI shelf</span><span class="ps">Named &amp; top pick · ChatGPT · Claude · Google AI · Grok · Perplexity · Exa · Exa answer · aggregates only</span><span class="pk">A</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-ai"></div></section>
   </div>
   <div class="opsrow">
     <section class="panel" id="p-md" data-key="m"><div class="ph"><span class="pt">Mods · shared memory</span><span class="ps">Claude Code layer · rolling 7 days</span><span class="pk">M</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-md"></div></section>
@@ -473,7 +472,7 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
     <section class="panel" id="p-fw" data-key="f"><div class="ph"><span class="pt">Skills &amp; flywheels</span><span class="ps">Every domain · lessons, freshness, Hermes sync · aggregates only</span><span class="pk">F</span><button class="px" aria-label="Expand panel">⤢</button></div><div class="pb" id="b-fw"></div></section>
   </div>
 </main>
-<footer id="foot">V6 · reads ecosystem-status.json, ecosystem-registry.json, hermes-status.json, harvard-corpus-stats.json, b9-opportunities.json, construct-mods.json, b9-sales.json, ai-shelf.json, flywheels.json, layer-counts.json and kanban-live.json once on load, then every 60 s · every panel shows its data age: amber/red past its limit (status feeds 2 h / 6 h, daily feeds 26 h / 50 h, hand-curated 7 d / 14 d) · voice relay: 127.0.0.1:8787 on Bobby's Mac</footer>
+<footer id="foot">V6 · reads ecosystem-status.json, ecosystem-registry.json, hermes-status.json, b9-opportunities.json, construct-mods.json, b9-sales.json, ai-shelf.json, flywheels.json, layer-counts.json and kanban-live.json once on load, then every 60 s · every panel shows its data age: amber/red past its limit (status feeds 2 h / 6 h, daily feeds 26 h / 50 h, hand-curated 7 d / 14 d) · voice relay: 127.0.0.1:8787 on Bobby's Mac</footer>
 
 <div class="backdrop" id="backdrop"></div>
 <div class="help" id="help" role="dialog" aria-modal="true" aria-label="Help">
@@ -702,7 +701,7 @@ function renderKBL(){
   ks.forEach(function(k){ var b = by[k]; h += '<tr><td>' + esc(k) + '</td><td class="nr">' + num(b.open) + '</td><td class="nr ' + (b.stuck ? 'warn' : '') + '">' + num(b.stuck) + '</td><td class="nr">' + num(b.done) + '</td></tr>'; });
   h += '</table></div>';
   var xt = o.exec_today, cm = o.cards_today;
-  if(xt){ var xr = [['Hermes ran it (v6run / cx)', xt.hermes, ''], ['Direct fast-lane commands', xt.direct_fast_lane, xt.direct_fast_lane > xt.hermes ? 'warn' : ''], ['Direct verification reads', xt.direct_verify, ''], ['Handed to Claude', xt.claude, ''], ['Refused at owner gate', xt.refused, '']];
+  if(xt){ var xr = [['Hermes ran it (one-shot · v6run · cx)', xt.hermes, ''], ['Direct fast-lane commands', xt.direct_fast_lane, xt.direct_fast_lane > xt.hermes ? 'warn' : ''], ['Direct verification reads', xt.direct_verify, ''], ['Handed to Claude', xt.claude, ''], ['Refused at owner gate', xt.refused, '']];
     h += '<div class="sec"><div class="lbl"><span>Who executed today</span><span class="mono dimt">Hermes share ' + (xt.hermes_share_pct == null ? '—' : xt.hermes_share_pct + '%') + '</span></div><table class="tb">';
     xr.forEach(function(r){ h += '<tr><td>' + esc(r[0]) + '</td><td class="nr ' + r[2] + '">' + num(r[1] || 0) + '</td></tr>'; });
     h += '</table><div class="m dimt" style="font-size:12px">Hermes sessions today: ' + num(xt.hermes_sessions || 0) + ' · launcher and Gatekeeper-only jobs: ' + num(xt.launch_or_route || 0) + '. Target: Hermes executes, Claude verifies.</div></div>'; }
@@ -757,7 +756,6 @@ function renderTG(d){
     stat(num(dg.kanban_done), 'Cards done') +
     stat(num(dg.kanban_blocked), 'Cards stuck', dg.kanban_blocked ? 'w' : '') +
     stat(money(dg.spend_24h), 'Spend 24h') +
-    stat(num(dg.harvard_searches_24h), 'Harvard searches 24h', dg.harvard_searches_24h === 0 ? 'w' : '') +
   '</div>';
   h += '<div class="m" style="margin-top:8px;color:var(--muted)">Telegram: <span class="' + (tg === 'connected' ? 'ok' : 'warn') + '">' + esc(tg || '—') + '</span> · schedule: <span class="mono">' + esc(job ? cronHuman(job.schedule) : '—') + '</span> (Mac time) · also card alerts, and Bobby can message Hermes.</div>';
   $('#b-tg').innerHTML = h;
@@ -858,13 +856,13 @@ function renderMD(){
     stat(num(lv.routes_per_day), 'Gatekeeper / day (was 2.5)') +
   '</div>';
   h += '<div class="mdgrid"><div class="sec"><div class="lbl"><span>Mods</span><span class="mono dimt">' + (m.window ? 'last 7 days ' + esc(String(m.window.start||'').slice(5)) + ' → ' + esc(String(m.window.end||'').slice(5)) : 'trial ' + esc(String(t.start||'').slice(5)) + ' → ' + esc(String(t.end||'').slice(5))) + '</span></div><table class="mdtb"><tr><th>Mod</th><th class="hide-s">Does</th><th>Mac</th><th>Cowork</th></tr>';
-  arr(m.mods).forEach(function(x){ h += '<tr><td class="mono">' + esc(x.name) + '</td><td class="hide-s">' + esc(x.does) + '</td><td>' + yn(x.mac, 'loaded', 'off') + '</td><td>' + (x.cowork == null ? '<span class="dimt">n/a</span>' : yn(x.cowork, 'logging', 'not yet')) + '</td></tr>'; });
+  arr(m.mods).filter(function(x){ return !(x.mac === false && x.cowork == null); }).forEach(function(x){ h += '<tr><td class="mono">' + esc(x.name) + '</td><td class="hide-s">' + esc(x.does) + '</td><td>' + yn(x.mac, 'loaded', 'off') + '</td><td>' + (x.cowork == null ? '<span class="dimt">n/a</span>' : yn(x.cowork, 'logging', 'not yet')) + '</td></tr>'; });
   h += '</table></div><div class="sec"><div class="lbl"><span>Before → now</span><span class="mono dimt">n in brackets</span></div><table class="mdtb"><tr><th>Measure</th><th class="nr">Before</th><th class="nr">' + (m.window ? 'Last 7 days' : 'Trial') + '</th></tr>';
   var now = { correction_rate: pct(lv.correction_rate) + ' <span class="dimt">(' + num(lv.corrections) + '/' + num(lv.turns_logged) + ')</span>',
               unverified_claim_rate: pct(lv.unverified_claim_rate) + ' <span class="dimt">(' + num(lv.unverified_claims) + '/' + num(lv.claim_turns) + ')</span>',
               sources_rate: pct(lv.sources_rate) + ' <span class="dimt">(' + num(lv.sources) + '/' + num(lv.change_turns) + ')</span>',
               routes_per_day: num(lv.routes_per_day), dispatch: m.window ? '<span class="dimt">mod off 10-14</span>' : '~1 s <span class="dimt">(' + num(lv.hermes_slash_jobs) + ' jobs)</span>' };
-  arr(m.baseline).forEach(function(b){ h += '<tr><td>' + esc(b.k) + '<div class="m dimt" style="font-size:11px">' + esc(b.n) + '</div></td><td class="nr">' + esc(b.v) + '</td><td class="nr">' + (now[b.metric] || '—') + '</td></tr>'; });
+  arr(m.baseline).filter(function(b){ return !(m.window && b.metric === 'dispatch'); }).forEach(function(b){ h += '<tr><td>' + esc(b.k) + '<div class="m dimt" style="font-size:11px">' + esc(b.n) + '</div></td><td class="nr">' + esc(b.v) + '</td><td class="nr">' + (now[b.metric] || '—') + '</td></tr>'; });
   h += '</table></div></div>';
   h += '<div class="sec ladder">' + (m.window ? '<span class="lbl">Measured</span><span class="mono">' + esc(m.window.start) + ' → ' + esc(m.window.end) + ' <span class="dimt">· trial ' + esc(String(t.start||'').slice(5)) + '→' + esc(String(t.end||'').slice(5)) + ' is the "was" column</span></span>' +
     '<span class="lbl">launchd watch</span><span class="mono">' + esc(arr(m.launchd_watch).join(' ') || '—') + ' <span class="dimt">· ' + plural(arr(m.launchd_down).length, 'service') + ' down</span></span>'
@@ -888,8 +886,8 @@ function renderSL(){
        row('Phone', th.phone, la.phone) + row('Desktop', th.desktop, la.desktop) + '</tbody></table>' +
        '<div class="m dimt">Uploads this week: ' + (up.upload_cta_click || 0) + ' price-card clicks · ' + (up.artwork_upload_open || 0) + ' opened · ' + (up.artwork_placed || 0) + ' placed</div></div>';
   h += '<div class="sec"><div class="lbl"><span class="m">Levers</span></div><div class="opgates">';
-  lv.forEach(function(x){ var st = x.status === 'live' ? '' : (x.status === 'owner_action' ? 'blocked' : 'decide');
-    h += '<span class="opgate ' + esc(st) + '" title="' + esc(x.name + (x.measure ? ' — measured by ' + x.measure : '')) + '">' + esc(x.name) + '<small>' + esc(x.status === 'live' ? 'live since ' + (x.since || '').slice(5) : (x.status === 'owner_action' ? 'Bobby' : 'not now')) + '</small></span>'; });
+  lv.filter(function(x){ return x.status !== 'owner_no'; }).forEach(function(x){ var st = x.status === 'live' ? '' : (x.status === 'owner_action' ? 'blocked' : 'decide');
+    h += '<span class="opgate ' + esc(st) + '" title="' + esc(x.name + (x.measure ? ' — measured by ' + x.measure : '')) + '">' + esc(x.name) + '<small>' + esc(x.status === 'live' ? 'live since ' + (x.since || '').slice(5) : (x.status === 'owner_action' ? 'Bobby' : (x.status === 'applied' ? 'applied · waiting' : 'not now'))) + '</small></span>'; });
   h += '</div></div>';
   el.innerHTML = h;
 }
@@ -926,28 +924,31 @@ function renderAI(){
   var o = S.ai, el = $('#b-ai'); if(!el) return;
   if(!o){ el.innerHTML = '<div class="m dimt">' + (S.loaded ? 'ai-shelf.json not published yet.' : 'Waiting for data…') + '</div>'; return; }
   var E = o.engines || {}, ft = o.families_total || {}, tr = o.truth || {}, ex = o.experiments || {}, sev = tr.by_severity || {};
-  var NAMES = {chatgpt:'ChatGPT', claude:'Claude', grok:'Grok', perplexity:'Perplexity', exa:'Exa', exa_answer:'Exa answer'}, KEYS = ['chatgpt','claude','grok','perplexity','exa','exa_answer'];
+  // 2026-12-15: daily API lanes (ChatGPT, Grok, Google AI) are the headline; the browser lanes stay in the table with their last run date
+  var NAMES = {chatgpt_api:'ChatGPT', chatgpt:'ChatGPT · browser', claude:'Claude', google_ai:'Google AI', grok_api:'Grok', grok:'Grok · browser', perplexity:'Perplexity', exa:'Exa', exa_answer:'Exa answer'},
+      KEYS = ['chatgpt_api','chatgpt','claude','google_ai','grok_api','grok','perplexity','exa','exa_answer'].filter(function(k){ return E[k] && E[k].prompts; }),
+      TILE = ['chatgpt_api','claude','google_ai','grok_api','perplexity','exa','exa_answer'].filter(function(k){ return E[k] && E[k].prompts; });
   function pc(v){ return v == null ? '—' : Math.round(v * 100) + '%'; }
   function ci(c){ return c ? Math.round(c[0] * 100) + '–' + Math.round(c[1] * 100) + '%' : ''; }
   var crit = (sev.critical || 0) + (sev.high || 0);
-  var tiles = KEYS.map(function(k){ var e = E[k] || {}; return ['Named · ' + NAMES[k], pc(e.share) + '<small> ' + (e.named == null ? '' : e.named + '/' + e.prompts) + '</small>', e.share ? 'i' : (e.prompts ? 'w' : '')]; });
+  var tiles = TILE.map(function(k){ var e = E[k] || {}; return ['Named · ' + NAMES[k], pc(e.share) + '<small> ' + (e.named == null ? '' : e.named + '/' + e.prompts) + '</small>', e.share ? 'i' : (e.prompts ? 'w' : '')]; });
   tiles.push(['Families named', (ft.named == null ? '—' : ft.named) + '<small> / ' + (ft.measured || 0) + '</small>', ft.not_named ? 'w' : '']);
   tiles.push(['Truth issues', tr.date ? String(tr.total || 0) : '—', crit ? 'f' : (tr.total ? 'w' : '')]);
-  var h = '<div class="stats s' + tiles.length + '">' + tiles.map(function(t){ return '<div class="stat ' + t[2] + '"><div class="v">' + t[1] + '</div><div class="k">' + t[0] + '</div></div>'; }).join('') + '</div>';
+  var h = '<div class="stats s' + (tiles.length > 8 ? 'x' : tiles.length) + '">' + tiles.map(function(t){ return '<div class="stat ' + t[2] + '"><div class="v">' + t[1] + '</div><div class="k">' + t[0] + '</div></div>'; }).join('') + '</div>';
   h += '<div class="aigrid"><div class="sec opwrap"><div class="lbl"><span>Per engine</span><span class="mono dimt">' + esc(String(o.window_start || '').slice(5)) + ' → ' + esc(String(o.window_end || '').slice(5)) + '</span></div>'
      + '<table class="aieng"><thead><tr><th>Engine</th><th>Named</th><th></th><th>Top pick</th><th class="hide-s">95% range</th><th class="hide-s">Last run</th></tr></thead><tbody>';
   KEYS.forEach(function(k){ var e = E[k] || {};
     var bar = e.share == null ? '<span class="dimt">no runs</span>' : '<div class="aibar" role="img" aria-label="' + esc(NAMES[k] + ' named ' + pc(e.share)) + '"><i style="width:' + (e.share * 100) + '%"></i>' + (e.share_ci ? '<b style="left:' + (e.share_ci[0] * 100) + '%;width:' + ((e.share_ci[1] - e.share_ci[0]) * 100) + '%"></b>' : '') + '</div>';
     h += '<tr><td>' + NAMES[k] + '</td><td class="nr">' + pc(e.share) + '</td><td style="width:34%">' + bar + '</td><td class="nr">' + pc(e.top1_rate) + (e.top1 != null ? '<span class="dimt"> ' + e.top1 + '</span>' : '') + '</td>'
        + '<td class="nr hide-s dimt">' + ci(e.share_ci) + '</td><td class="nr hide-s dimt">' + esc(String(e.last_run || '—').slice(5)) + '</td></tr>'; });
-  h += '</tbody></table><div class="m dimt" style="font-size:12px;margin-top:6px">Bar = named share, bracket = 95% range. Top pick = listed first or the only vendor. Exa answer = Exa-grounded answer (open model via OpenRouter). About ' + Math.round((o.noise_floor || 0.15) * 100) + '% of repeated prompts flip with no change.</div></div>';
+  h += '</tbody></table><div class="m dimt" style="font-size:12px;margin-top:6px">Bar = named share, bracket = 95% range. Top pick = listed first or the only vendor. ChatGPT, Grok and Google AI = daily API runs (06:23 ET); browser rows = signed-in browser runs, shown with their last run. Exa answer = Exa-grounded answer (open model via OpenRouter). About ' + Math.round((o.noise_floor || 0.15) * 100) + '% of repeated prompts flip with no change.</div></div>';
   // 14-day trend, one line per assistant (daily slices differ)
   var T = arr(o.trend), bw = el.clientWidth || 640, W = Math.round(Math.max(280, Math.min(720, bw > 900 ? bw * 0.44 : bw - 8))), H = 120, L = 26, R = 6, top = 8, bot = 18, n = Math.max(T.length, 2);
   function X(i){ return L + (W - L - R) * i / (n - 1); } function Y(v){ return top + (H - top - bot) * (1 - v); }
   var svg = '<svg class="aitrend" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Named share per day, last ' + T.length + ' days">';
   [0, .5, 1].forEach(function(g){ svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(g) + '" y2="' + Y(g) + '" stroke="rgba(120,220,255,.12)"/><text x="' + (L - 4) + '" y="' + (Y(g) + 3) + '" text-anchor="end">' + (g * 100) + '%</text>'; });
   if(T.length){ svg += '<text x="' + L + '" y="' + (H - 4) + '">' + esc(String(T[0].date).slice(5)) + '</text><text x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end">' + esc(String(T[T.length - 1].date).slice(5)) + '</text>'; }
-  var COL = {chatgpt:'var(--ice)', claude:'var(--warn)', grok:'#B7A6FF', perplexity:'#6FE3A6', exa:'#FF7AC6', exa_answer:'#FFB347'};
+  var COL = {chatgpt_api:'var(--ice)', chatgpt:'#5E8FAF', claude:'var(--warn)', google_ai:'#E6E36B', grok_api:'#B7A6FF', grok:'#7E73B8', perplexity:'#6FE3A6', exa:'#FF7AC6', exa_answer:'#FFB347'};
   KEYS.forEach(function(k){ var pts = []; T.forEach(function(t, i){ if(t[k]) pts.push([X(i), Y(t[k].share), t.date, t[k]]); });
     if(pts.length > 1) svg += '<polyline fill="none" stroke="' + COL[k] + '" stroke-width="1.5" points="' + pts.map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>';
     pts.forEach(function(p){ svg += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.5" fill="' + COL[k] + '"><title>' + esc(NAMES[k] + ' ' + p[2] + ': ' + pc(p[3].share) + ' of ' + p[3].n + ', top pick ' + p[3].top1) + '</title></circle>'; }); });
@@ -1012,7 +1013,10 @@ function renderOP(){
       '<span class="opgate decide">sent to customer<small>' + num(pst.sent) + '</small></span>' +
       '<span class="opgate">ordered or paid<small>' + num(pst.ordered_or_paid) + '</small></span>' +
       '<span class="opgate">shop paid orders · 7 d<small>' + (pl.paid_orders_7d == null ? '—' : num(pl.paid_orders_7d)) + '</small></span>' +
-      (pl.paid_not_placed_24h ? '<span class="opgate' + (pl.paid_not_placed_24h.count ? ' decide' : '') + '">paid, not placed &gt; 24 h<small>' + num(pl.paid_not_placed_24h.count) + ' · oldest ' + num(pl.paid_not_placed_24h.oldest_h) + ' h</small></span>' : '') +
+      (pl.paid_not_placed_24h ? (pl.paid_not_placed_24h.partner != null
+        ? '<span class="opgate' + (pl.paid_not_placed_24h.partner ? ' decide' : '') + '" title="Paid orders for an outside maker not yet placed after 24 h (includes holds waiting on the customer)">maker orders not placed &gt; 24 h<small>' + num(pl.paid_not_placed_24h.partner) + '</small></span>'
+          + '<span class="opgate" title="Paid orders Brand 9 makes itself (routed HDU, cut vinyl) whose order status still reads queued">in-house jobs open<small>' + num(pl.paid_not_placed_24h.fabrication) + '</small></span>'
+        : '<span class="opgate' + (pl.paid_not_placed_24h.count ? ' decide' : '') + '">paid, not placed &gt; 24 h<small>' + num(pl.paid_not_placed_24h.count) + ' · oldest ' + num(pl.paid_not_placed_24h.oldest_h) + ' h</small></span>') : '') +
       (pl.no_tracking_logged ? '<span class="opgate' + (pl.no_tracking_logged.count ? ' decide' : '') + '">no tracking logged<small>' + num(pl.no_tracking_logged.count) + ' · oldest ' + num(pl.no_tracking_logged.oldest_bdays) + ' bd</small></span>' : '') +
       '<span class="opgate decide">open shop carts · 30 d<small>' + (pl.open_carts_30d == null ? '—' : num(pl.open_carts_30d)) + '</small></span>' +
       '<span class="opgate">gov scan (GPO + SAM)<small>' + esc(pl.gov_scan_last ? String(pl.gov_scan_last).slice(5) : 'none') + '</small></span>' +
@@ -1050,7 +1054,6 @@ var FRESH = [
   {id:'p-pf',  feed:'ecosystem-status.json', c:'hourly', t:function(){ return g(S.st || {},'generated'); }},
   {id:'p-kb',  feed:'kanban-live.json', c:'hourly', t:function(){ return S.kl ? S.kl.generated : newestCardIso(); }, what:'the work board'},
   {id:'p-tg',  feed:'digest record', c:'daily', t:function(){ return g(S.st || {},'digest.ts'); }},
-  {id:'p-hv',  feed:'harvard index', c:'daily', t:function(){ return g(S.hc || {},'_meta.computed_at_et') || g(S.st || {},'harvard.index_built'); }},
   {id:'p-rt',  feed:'routines snapshot (list_triggers)', c:'curated', t:function(){ return g(S.reg || {},'claude.routines_snapshot_ts') || g(S.reg || {},'claude.routines_snapshot_date'); }, what:'the routines snapshot'},
   {id:'p-vn',  feed:'ecosystem-registry.json (daily job)', c:'daily', t:function(){ return g(S.reg || {},'_meta.auto_refreshed') || g(S.reg || {},'_meta.updated'); }, what:'the daily registry refresh'},
   {id:'p-dc',  feed:'ecosystem-registry.json (daily job)', c:'daily', t:function(){ return g(S.reg || {},'_meta.auto_refreshed') || g(S.reg || {},'_meta.updated'); }, what:'the daily registry refresh'},
@@ -1280,7 +1283,6 @@ function buildMap(){
   var cron = d.cron, found = [
     'MCPs · skills <span>' + num(g(d.reg,'claude.skills_count')) + '</span>',
     'Memory <span>' + num(d.hv.memory_files) + '</span>',
-    'Harvard <span>' + num(d.harvard && d.harvard.articles) + '</span>',
     'Scheduled <span>' + num(cron.enabled) + ' on</span>',
     'Quality gate'
   ];
@@ -1459,7 +1461,7 @@ function loadData(){
 }
 function renderAll(){
   var d = D();
-  [renderSys, renderGK, renderKB, renderTG, renderHV, renderPF, renderRT, renderVN, renderDC, renderMD, renderSL, renderOP, renderPV, renderAI, renderFW, renderLC].forEach(function(f){ try{ f(d); }catch(e){ console.warn('panel render', e); } });
+  [renderSys, renderGK, renderKB, renderTG, renderPF, renderRT, renderVN, renderDC, renderMD, renderSL, renderOP, renderPV, renderAI, renderFW, renderLC].forEach(function(f){ try{ f(d); }catch(e){ console.warn('panel render', e); } });
   try{ buildMap(); }catch(e){ console.warn('map render', e); }
   renderDataChip();
   try{ renderFresh(); }catch(e){ console.warn('freshness render', e); }
@@ -1591,7 +1593,6 @@ function localAnswer(t){
     var stuck = d.buckets.filter(function(b){ return b.k === 'stuck'; })[0];
     if(stuck && stuck.v){ var sc = arr(d.kb.recent).filter(function(c){ return bucketOf(c.status) === 'stuck'; })[0];
       parts.push(plural(stuck.v,'Kanban card') + ' ' + (stuck.v === 1 ? 'is' : 'are') + ' stuck' + (sc ? (sc.check ? ': the checker card on “' : ': “') + sc.title.replace(/^Check: /,'') + (sc.title.length >= 68 ? '…' : '') + '”' : '')); nodes.push('kb-stuck'); panels.push('p-kb'); }
-    if(d.harvard && d.harvard.searches_30d === 0){ parts.push('the Harvard corpus has had no searches in 30 days'); panels.push('p-hv'); }
     if(d.digest && d.digest.error){ parts.push('the digest reported an error'); panels.push('p-tg'); nodes.push('tg'); }
     if(g(d.H,'gateway') && d.H.gateway !== 'running'){ parts.push('the Hermes gateway is ' + d.H.gateway); }
     if(g(d.H,'platforms.telegram') && d.H.platforms.telegram !== 'connected'){ parts.push('Telegram is ' + d.H.platforms.telegram); nodes.push('tg'); }
@@ -1602,7 +1603,7 @@ function localAnswer(t){
   }
   if(/harvard|corpus|article/.test(s) || (/search/.test(s) && !/web/.test(s))){
     var hv = d.harvard || {};
-    return { say:'Harvard has ' + num(hv.articles) + ' searchable articles and ' + (hv.searches_30d === 0 ? 'no searches' : num(hv.searches_30d) + ' searches') + ' in the last 30 days.' + (hv.searches_30d === 0 ? ' That is a warning: Keystone and Scout are meant to search it before recommending.' : ''), panels:['p-hv'], warn: hv.searches_30d === 0 };
+    return { say:'Harvard has ' + num(hv.articles) + ' searchable articles and ' + (hv.searches_30d === 0 ? 'no searches' : num(hv.searches_30d) + ' searches') + ' in the last 30 days.' + (hv.searches_30d === 0 ? ' That is a warning: Keystone and Scout are meant to search it before recommending.' : ''), panels:[] };
   }
   if(/digest|telegram|morning brief/.test(s)){
     var dg = d.digest; if(!dg) return { say:'There is no digest record in the data.', panels:['p-tg'], warn:true };
