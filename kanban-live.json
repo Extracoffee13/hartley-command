@@ -1,39 +1,39 @@
 {
- "generated": "2026-12-16T03:37:07-05:00",
+ "generated": "2026-12-16T03:52:16-05:00",
  "window": "7d",
  "source": "dispatch.jsonl + sched_status.jsonl + Hermes sessions",
  "counts": {
-  "waiting": 37,
+  "waiting": 36,
   "running": 0,
   "stuck": 4,
   "review": 1,
-  "done": 4733,
+  "done": 4750,
   "failed": 160,
-  "done_24h": 755
+  "done_24h": 763
  },
  "by_layer": {
-  "mac-schedule": {
-   "done": 524,
-   "open": 0,
-   "stuck": 2,
-   "failed": 0
-  },
   "mac-queue": {
-   "done": 3560,
+   "done": 3572,
    "open": 0,
    "stuck": 0,
    "failed": 160
   },
-  "board": {
-   "done": 56,
-   "open": 29,
+  "hermes": {
+   "done": 586,
+   "open": 2,
    "stuck": 0,
    "failed": 0
   },
-  "hermes": {
-   "done": 583,
-   "open": 2,
+  "board": {
+   "done": 57,
+   "open": 28,
    "stuck": 0,
+   "failed": 0
+  },
+  "mac-schedule": {
+   "done": 525,
+   "open": 0,
+   "stuck": 2,
    "failed": 0
   },
   "other": {
@@ -49,7 +49,7 @@
    "failed": 0
   }
  },
- "newest_activity": "2026-12-16T03:31:48-05:00",
+ "newest_activity": "2026-12-16T03:50:46-05:00",
  "recent": [
   {
    "label": "t_0a1ac55c",
@@ -87,13 +87,6 @@
    "when": "2026-12-14T19:20:16-05:00"
   },
   {
-   "label": "t_d2c22c7e",
-   "layer": "board",
-   "who": "ops-worker",
-   "status": "waiting",
-   "when": "2026-12-14T13:17:28-05:00"
-  },
-  {
    "label": "t_96d93110",
    "layer": "board",
    "who": "orchestrator",
@@ -108,76 +101,83 @@
    "when": "2026-12-14T05:57:13-05:00"
   },
   {
-   "label": "card-sync",
-   "layer": "mac-schedule",
-   "who": "research-analyst",
-   "status": "done",
-   "when": "2026-12-16T03:31:48-05:00"
+   "label": "t_0053c682",
+   "layer": "board",
+   "who": "ops-worker",
+   "status": "waiting",
+   "when": "2026-12-13T05:58:16-05:00"
   },
   {
-   "label": "q_anm2_1797409065",
+   "label": "q_s38v_1797411035",
    "layer": "mac-queue",
    "who": "q.sh",
    "status": "done",
-   "when": "2026-12-16T03:17:48-05:00"
+   "when": "2026-12-16T03:50:46-05:00"
   },
   {
-   "label": "site-integrity",
-   "layer": "mac-schedule",
+   "label": "q_s38_1797410970",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-16T03:50:10-05:00"
+  },
+  {
+   "label": "session",
+   "layer": "hermes",
+   "who": "orchestrator",
+   "status": "done",
+   "when": "2026-12-16T03:49:39-05:00"
+  },
+  {
+   "label": "q_irt80_1797410961",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-16T03:49:22-05:00"
+  },
+  {
+   "label": "t_d2c22c7e",
+   "layer": "board",
    "who": "ops-worker",
    "status": "done",
-   "when": "2026-12-16T03:17:05-05:00"
+   "when": "2026-12-16T03:47:17-05:00"
   },
   {
-   "label": "card-sync",
-   "layer": "mac-schedule",
-   "who": "orchestrator",
-   "status": "done",
-   "when": "2026-12-16T03:16:45-05:00"
-  },
-  {
-   "label": "card-sync",
-   "layer": "mac-schedule",
-   "who": "research-analyst",
-   "status": "done",
-   "when": "2026-12-16T03:01:41-05:00"
-  },
-  {
-   "label": "q_apw19_1797407814",
+   "label": "q_s43v_1797410830",
    "layer": "mac-queue",
    "who": "q.sh",
    "status": "done",
-   "when": "2026-12-16T02:57:12-05:00"
+   "when": "2026-12-16T03:47:11-05:00"
   },
   {
    "label": "card-sync",
    "layer": "mac-schedule",
    "who": "research-analyst",
    "status": "done",
-   "when": "2026-12-16T02:46:37-05:00"
+   "when": "2026-12-16T03:46:51-05:00"
   },
   {
-   "label": "card-sync",
-   "layer": "mac-schedule",
-   "who": "orchestrator",
+   "label": "q_s43_1797410754",
+   "layer": "mac-queue",
+   "who": "q.sh",
    "status": "done",
-   "when": "2026-12-16T02:31:33-05:00"
+   "when": "2026-12-16T03:46:36-05:00"
   }
  ],
  "exec_today": {
-  "hermes": 0,
-  "direct_fast_lane": 2,
+  "hermes": 3,
+  "direct_fast_lane": 9,
   "direct_verify": 0,
   "claude": 0,
   "refused": 0,
-  "launch_or_route": 5,
-  "hermes_sessions": 0,
-  "hermes_share_pct": 0.0
+  "launch_or_route": 7,
+  "hermes_sessions": 3,
+  "hermes_share_pct": 25.0
  },
  "cards_today": {
-  "cards_updated": 0,
-  "notes": 0,
-  "completed": 0,
+  "cards_updated": 1,
+  "notes": 15,
+  "completed": 1,
   "alerts_sent": 0
  }
 }
