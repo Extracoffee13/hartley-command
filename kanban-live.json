@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T08:09:37-05:00",
+ "generated": "2026-12-16T08:24:45-05:00",
  "window": "7d",
  "source": "dispatch.jsonl + sched_status.jsonl + Hermes sessions",
  "counts": {
@@ -7,13 +7,19 @@
   "running": 0,
   "stuck": 4,
   "review": 1,
-  "done": 4889,
+  "done": 4892,
   "failed": 162,
-  "done_24h": 795
+  "done_24h": 783
  },
  "by_layer": {
+  "mac-schedule": {
+   "done": 547,
+   "open": 0,
+   "stuck": 2,
+   "failed": 0
+  },
   "mac-queue": {
-   "done": 3674,
+   "done": 3676,
    "open": 0,
    "stuck": 0,
    "failed": 162
@@ -22,12 +28,6 @@
    "done": 602,
    "open": 2,
    "stuck": 0,
-   "failed": 0
-  },
-  "mac-schedule": {
-   "done": 546,
-   "open": 0,
-   "stuck": 2,
    "failed": 0
   },
   "board": {
@@ -49,7 +49,7 @@
    "failed": 0
   }
  },
- "newest_activity": "2026-12-16T08:09:08-05:00",
+ "newest_activity": "2026-12-16T08:18:19-05:00",
  "recent": [
   {
    "label": "t_0a1ac55c",
@@ -108,6 +108,27 @@
    "when": "2026-12-13T05:58:16-05:00"
   },
   {
+   "label": "card-sync",
+   "layer": "mac-schedule",
+   "who": "research-analyst",
+   "status": "done",
+   "when": "2026-12-16T08:18:19-05:00"
+  },
+  {
+   "label": "q_apw0811_1797426718",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-16T08:12:01-05:00"
+  },
+  {
+   "label": "q_s365probe_1797426703",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-16T08:11:51-05:00"
+  },
+  {
    "label": "q_rnr_1797426547",
    "layer": "mac-queue",
    "who": "q.sh",
@@ -141,27 +162,6 @@
    "who": "q.sh",
    "status": "done",
    "when": "2026-12-16T08:08:25-05:00"
-  },
-  {
-   "label": "session",
-   "layer": "hermes",
-   "who": "orchestrator",
-   "status": "done",
-   "when": "2026-12-16T08:07:29-05:00"
-  },
-  {
-   "label": "q_chat805_1797426400",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-16T08:07:29-05:00"
-  },
-  {
-   "label": "q_cdpz805_1797426355",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-16T08:06:21-05:00"
   }
  ],
  "exec_today": {
@@ -170,8 +170,8 @@
   "direct_verify": 0,
   "claude": 0,
   "refused": 0,
-  "launch_or_route": 25,
-  "hermes_sessions": 18,
+  "launch_or_route": 27,
+  "hermes_sessions": 19,
   "hermes_share_pct": 8.2
  },
  "cards_today": {
