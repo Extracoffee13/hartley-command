@@ -307,7 +307,7 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
 .aitrend text{font:500 10px var(--f-mono);fill:var(--dim)}
 .aileg{display:flex;flex-wrap:wrap;gap:4px 12px;font:500 12px var(--f-mono);color:var(--muted)}
 .aileg span::before{content:"";display:inline-block;width:10px;height:2px;margin-right:6px;vertical-align:3px;background:currentColor}
-.aileg .chatgpt_api{color:var(--ice)} .aileg .chatgpt{color:#5E8FAF} .aileg .google_ai{color:#E6E36B} .aileg .grok_api{color:#B7A6FF} .aileg .grok{color:#7E73B8} .aileg .claude{color:var(--warn)} .aileg .perplexity{color:#6FE3A6} .aileg .exa{color:#FF7AC6} .aileg .exa_answer{color:#FFB347} #p-pv .opgate{white-space:normal;max-width:100%}
+.aileg .chatgpt_api{color:var(--ice)} .aileg .chatgpt{color:#5E8FAF} .aileg .google_ai{color:#E6E36B} .aileg .grok_api{color:#B7A6FF} .aileg .grok{color:#7E73B8} .aileg .claude{color:var(--warn)} .aileg .perplexity{color:#6FE3A6} .aileg .exa{color:#FF7AC6} .aileg .exa_answer{color:#FFB347} .aileg .firecrawl{color:#FF8A5B} .aileg .tavily{color:#5BC0FF} #p-pv .opgate{white-space:normal;max-width:100%}
 #b-ai .opgate{white-space:nowrap}
 .panel:not(.expanded) #b-ai .opgate.more{display:none}
 @media (max-width:900px){ .aigrid{grid-template-columns:minmax(0,1fr)} .stats.s7{grid-template-columns:repeat(4,minmax(0,1fr))} }
@@ -925,9 +925,9 @@ function renderAI(){
   if(!o){ el.innerHTML = '<div class="m dimt">' + (S.loaded ? 'ai-shelf.json not published yet.' : 'Waiting for data…') + '</div>'; return; }
   var E = o.engines || {}, ft = o.families_total || {}, tr = o.truth || {}, ex = o.experiments || {}, sev = tr.by_severity || {};
   // 2026-12-15: daily API lanes (ChatGPT, Grok, Google AI) are the headline; the browser lanes stay in the table with their last run date
-  var NAMES = {chatgpt_api:'ChatGPT', chatgpt:'ChatGPT · browser', claude:'Claude', google_ai:'Google AI', grok_api:'Grok', grok:'Grok · browser', perplexity:'Perplexity', exa:'Exa', exa_answer:'Exa answer'},
-      KEYS = ['chatgpt_api','chatgpt','claude','google_ai','grok_api','grok','perplexity','exa','exa_answer'].filter(function(k){ return E[k] && E[k].prompts; }),
-      TILE = ['chatgpt_api','claude','google_ai','grok_api','perplexity','exa','exa_answer'].filter(function(k){ return E[k] && E[k].prompts; });
+  var NAMES = {chatgpt_api:'ChatGPT', chatgpt:'ChatGPT · browser', claude:'Claude', google_ai:'Google AI', grok_api:'Grok', grok:'Grok · browser', perplexity:'Perplexity', exa:'Exa', exa_answer:'Exa answer', firecrawl:'Firecrawl', tavily:'Tavily'},
+      KEYS = ['chatgpt_api','chatgpt','claude','google_ai','grok_api','grok','perplexity','exa','exa_answer','firecrawl','tavily'].filter(function(k){ return E[k] && E[k].prompts; }),
+      TILE = ['chatgpt_api','claude','google_ai','grok_api','perplexity','exa','exa_answer','firecrawl','tavily'].filter(function(k){ return E[k] && E[k].prompts; });
   function pc(v){ return v == null ? '—' : Math.round(v * 100) + '%'; }
   function ci(c){ return c ? Math.round(c[0] * 100) + '–' + Math.round(c[1] * 100) + '%' : ''; }
   var crit = (sev.critical || 0) + (sev.high || 0);
@@ -948,13 +948,18 @@ function renderAI(){
   var svg = '<svg class="aitrend" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Named share per day, last ' + T.length + ' days">';
   [0, .5, 1].forEach(function(g){ svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(g) + '" y2="' + Y(g) + '" stroke="rgba(120,220,255,.12)"/><text x="' + (L - 4) + '" y="' + (Y(g) + 3) + '" text-anchor="end">' + (g * 100) + '%</text>'; });
   if(T.length){ svg += '<text x="' + L + '" y="' + (H - 4) + '">' + esc(String(T[0].date).slice(5)) + '</text><text x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end">' + esc(String(T[T.length - 1].date).slice(5)) + '</text>'; }
-  var COL = {chatgpt_api:'var(--ice)', chatgpt:'#5E8FAF', claude:'var(--warn)', google_ai:'#E6E36B', grok_api:'#B7A6FF', grok:'#7E73B8', perplexity:'#6FE3A6', exa:'#FF7AC6', exa_answer:'#FFB347'};
+  var COL = {chatgpt_api:'var(--ice)', chatgpt:'#5E8FAF', claude:'var(--warn)', google_ai:'#E6E36B', grok_api:'#B7A6FF', grok:'#7E73B8', perplexity:'#6FE3A6', exa:'#FF7AC6', exa_answer:'#FFB347', firecrawl:'#FF8A5B', tavily:'#5BC0FF'};
   KEYS.forEach(function(k){ var pts = []; T.forEach(function(t, i){ if(t[k]) pts.push([X(i), Y(t[k].share), t.date, t[k]]); });
     if(pts.length > 1) svg += '<polyline fill="none" stroke="' + COL[k] + '" stroke-width="1.5" points="' + pts.map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>';
     pts.forEach(function(p){ svg += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.5" fill="' + COL[k] + '"><title>' + esc(NAMES[k] + ' ' + p[2] + ': ' + pc(p[3].share) + ' of ' + p[3].n + ', top pick ' + p[3].top1) + '</title></circle>'; }); });
   svg += '</svg>';
   h += '<div class="sec"><div class="lbl"><span>Named share · daily</span><span class="mono dimt">' + esc(o.source || '') + '</span></div>' + svg
      + '<div class="aileg">' + KEYS.map(function(k){ return '<span class="' + k + '">' + NAMES[k] + '</span>'; }).join('') + '</div></div></div>';
+  // new lanes + Jan 1 readiness (2026-12-16; lanes.json via publish_shelf.py, labels only)
+  var LN = arr(o.lanes);
+  if(LN.length){ h += '<div class="sec"><div class="lbl"><span>New lanes · Jan 1 readiness</span><span class="mono dimt">' + LN.filter(function(x){ return x.status === 'live'; }).length + ' live of ' + LN.length + '</span></div><div class="opgates">';
+    LN.forEach(function(x){ h += '<span class="opgate ' + (x.status === 'live' ? '' : 'decide') + '" style="white-space:normal;max-width:100%" title="' + esc(x.note || '') + '">' + esc(x.name) + '<small>' + esc(x.status) + (x.note ? ' · ' + esc(x.note) : '') + '</small></span>'; });
+    h += '</div></div>'; }
   // families: not named first
   var fams = arr(o.families).filter(function(f){ return f.measured; }).sort(function(a, b){ return (b.not_named / b.measured) - (a.not_named / a.measured) || b.measured - a.measured; });
   h += '<div class="sec"><div class="lbl"><span>Families · named / measured</span><span class="mono dimt">' + (ft.top1 || 0) + ' with a top pick · ' + (ft.never_measured || 0) + ' never measured</span></div><div class="opgates">';
