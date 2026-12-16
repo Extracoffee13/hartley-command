@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T03:06:47-05:00",
+ "generated": "2026-12-16T03:21:57-05:00",
  "window": "7d",
  "source": "dispatch.jsonl + sched_status.jsonl + Hermes sessions",
  "counts": {
@@ -7,22 +7,22 @@
   "running": 0,
   "stuck": 4,
   "review": 1,
-  "done": 4729,
+  "done": 4732,
   "failed": 160,
-  "done_24h": 754
+  "done_24h": 755
  },
  "by_layer": {
-  "mac-schedule": {
-   "done": 521,
-   "open": 0,
-   "stuck": 2,
-   "failed": 0
-  },
   "mac-queue": {
-   "done": 3559,
+   "done": 3560,
    "open": 0,
    "stuck": 0,
    "failed": 160
+  },
+  "mac-schedule": {
+   "done": 523,
+   "open": 0,
+   "stuck": 2,
+   "failed": 0
   },
   "board": {
    "done": 56,
@@ -49,7 +49,7 @@
    "failed": 0
   }
  },
- "newest_activity": "2026-12-16T03:01:41-05:00",
+ "newest_activity": "2026-12-16T03:17:48-05:00",
  "recent": [
   {
    "label": "t_0a1ac55c",
@@ -108,6 +108,27 @@
    "when": "2026-12-14T05:57:13-05:00"
   },
   {
+   "label": "q_anm2_1797409065",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-16T03:17:48-05:00"
+  },
+  {
+   "label": "site-integrity",
+   "layer": "mac-schedule",
+   "who": "ops-worker",
+   "status": "done",
+   "when": "2026-12-16T03:17:05-05:00"
+  },
+  {
+   "label": "card-sync",
+   "layer": "mac-schedule",
+   "who": "orchestrator",
+   "status": "done",
+   "when": "2026-12-16T03:16:45-05:00"
+  },
+  {
    "label": "card-sync",
    "layer": "mac-schedule",
    "who": "research-analyst",
@@ -141,27 +162,6 @@
    "who": "research-analyst",
    "status": "done",
    "when": "2026-12-16T02:16:28-05:00"
-  },
-  {
-   "label": "card-sync",
-   "layer": "mac-schedule",
-   "who": "research-analyst",
-   "status": "done",
-   "when": "2026-12-16T02:01:25-05:00"
-  },
-  {
-   "label": "q_tmm_1797404221",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-16T01:57:15-05:00"
-  },
-  {
-   "label": "q_tm_1797404189",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-16T01:56:32-05:00"
   }
  ],
  "exec_today": {
@@ -170,7 +170,7 @@
   "direct_verify": 0,
   "claude": 0,
   "refused": 0,
-  "launch_or_route": 4,
+  "launch_or_route": 5,
   "hermes_sessions": 0,
   "hermes_share_pct": 0.0
  },
