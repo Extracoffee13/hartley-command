@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T04:52:52-05:00",
+ "generated": "2026-12-16T05:08:01-05:00",
  "window": "7d",
  "source": "dispatch.jsonl + sched_status.jsonl + Hermes sessions",
  "counts": {
@@ -7,13 +7,19 @@
   "running": 0,
   "stuck": 4,
   "review": 1,
-  "done": 4803,
+  "done": 4806,
   "failed": 161,
-  "done_24h": 809
+  "done_24h": 811
  },
  "by_layer": {
+  "mac-schedule": {
+   "done": 530,
+   "open": 0,
+   "stuck": 2,
+   "failed": 0
+  },
   "mac-queue": {
-   "done": 3613,
+   "done": 3615,
    "open": 0,
    "stuck": 0,
    "failed": 161
@@ -22,12 +28,6 @@
    "done": 594,
    "open": 2,
    "stuck": 0,
-   "failed": 0
-  },
-  "mac-schedule": {
-   "done": 529,
-   "open": 0,
-   "stuck": 2,
    "failed": 0
   },
   "board": {
@@ -49,7 +49,7 @@
    "failed": 0
   }
  },
- "newest_activity": "2026-12-16T04:48:31-05:00",
+ "newest_activity": "2026-12-16T05:02:33-05:00",
  "recent": [
   {
    "label": "t_0a1ac55c",
@@ -108,6 +108,27 @@
    "when": "2026-12-13T05:58:16-05:00"
   },
   {
+   "label": "card-sync",
+   "layer": "mac-schedule",
+   "who": "research-analyst",
+   "status": "done",
+   "when": "2026-12-16T05:02:33-05:00"
+  },
+  {
+   "label": "q_apw1000b_1797415231",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-16T05:00:36-05:00"
+  },
+  {
+   "label": "q_apw1000_1797415199",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-16T05:00:20-05:00"
+  },
+  {
    "label": "q_hmtf3_1797414494",
    "layer": "mac-queue",
    "who": "q.sh",
@@ -141,38 +162,17 @@
    "who": "research-analyst",
    "status": "done",
    "when": "2026-12-16T04:47:30-05:00"
-  },
-  {
-   "label": "q_exs_1797414431",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-16T04:47:20-05:00"
-  },
-  {
-   "label": "q_hmtk5_1797414393",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-16T04:46:44-05:00"
-  },
-  {
-   "label": "session",
-   "layer": "hermes",
-   "who": "ops-worker",
-   "status": "done",
-   "when": "2026-12-16T04:46:43-05:00"
   }
  ],
  "exec_today": {
   "hermes": 4,
-  "direct_fast_lane": 41,
+  "direct_fast_lane": 42,
   "direct_verify": 0,
   "claude": 0,
   "refused": 0,
-  "launch_or_route": 16,
-  "hermes_sessions": 10,
-  "hermes_share_pct": 8.9
+  "launch_or_route": 17,
+  "hermes_sessions": 11,
+  "hermes_share_pct": 8.7
  },
  "cards_today": {
   "cards_updated": 1,
