@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T08:09:03-05:00",
+ "generated": "2026-12-17T08:24:11-05:00",
  "window": "7d",
  "source": "dispatch.jsonl + sched_status.jsonl + Hermes sessions",
  "counts": {
@@ -7,27 +7,27 @@
   "running": 0,
   "stuck": 4,
   "review": 1,
-  "done": 5769,
+  "done": 5771,
   "failed": 178,
-  "done_24h": 885
+  "done_24h": 883
  },
  "by_layer": {
   "mac-queue": {
-   "done": 4321,
+   "done": 4322,
    "open": 0,
    "stuck": 0,
    "failed": 178
+  },
+  "mac-schedule": {
+   "done": 661,
+   "open": 0,
+   "stuck": 2,
+   "failed": 0
   },
   "hermes": {
    "done": 718,
    "open": 2,
    "stuck": 0,
-   "failed": 0
-  },
-  "mac-schedule": {
-   "done": 660,
-   "open": 0,
-   "stuck": 2,
    "failed": 0
   },
   "board": {
@@ -49,7 +49,7 @@
    "failed": 0
   }
  },
- "newest_activity": "2026-12-17T08:05:53-05:00",
+ "newest_activity": "2026-12-17T08:10:30-05:00",
  "recent": [
   {
    "label": "t_b2a51ba3",
@@ -108,6 +108,20 @@
    "when": "2026-12-13T05:58:16-05:00"
   },
   {
+   "label": "q_b4m1217_1797513027",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-17T08:10:30-05:00"
+  },
+  {
+   "label": "card-sync",
+   "layer": "mac-schedule",
+   "who": "research-analyst",
+   "status": "done",
+   "when": "2026-12-17T08:10:20-05:00"
+  },
+  {
    "label": "q_cr1217_1797512733",
    "layer": "mac-queue",
    "who": "q.sh",
@@ -148,31 +162,17 @@
    "who": "q.sh",
    "status": "done",
    "when": "2026-12-17T08:02:01-05:00"
-  },
-  {
-   "label": "card-sync",
-   "layer": "mac-schedule",
-   "who": "research-analyst",
-   "status": "done",
-   "when": "2026-12-17T07:55:16-05:00"
-  },
-  {
-   "label": "card-sync",
-   "layer": "mac-schedule",
-   "who": "research-analyst",
-   "status": "done",
-   "when": "2026-12-17T07:40:13-05:00"
   }
  ],
  "exec_today": {
   "hermes": 4,
-  "direct_fast_lane": 31,
+  "direct_fast_lane": 32,
   "direct_verify": 0,
   "claude": 0,
   "refused": 0,
   "launch_or_route": 3,
   "hermes_sessions": 5,
-  "hermes_share_pct": 11.4
+  "hermes_share_pct": 11.1
  },
  "cards_today": {
   "cards_updated": 0,
