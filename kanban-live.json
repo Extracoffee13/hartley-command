@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T20:16:46-05:00",
+ "generated": "2026-12-16T20:31:54-05:00",
  "window": "7d",
  "source": "dispatch.jsonl + sched_status.jsonl + Hermes sessions",
  "counts": {
@@ -7,32 +7,32 @@
   "running": 0,
   "stuck": 4,
   "review": 1,
-  "done": 5607,
-  "failed": 175,
-  "done_24h": 960
+  "done": 5616,
+  "failed": 176,
+  "done_24h": 964
  },
  "by_layer": {
   "mac-queue": {
-   "done": 4230,
+   "done": 4237,
    "open": 0,
    "stuck": 0,
-   "failed": 175
-  },
-  "hermes": {
-   "done": 699,
-   "open": 2,
-   "stuck": 0,
-   "failed": 0
-  },
-  "mac-schedule": {
-   "done": 608,
-   "open": 0,
-   "stuck": 2,
-   "failed": 0
+   "failed": 176
   },
   "board": {
    "done": 60,
    "open": 27,
+   "stuck": 0,
+   "failed": 0
+  },
+  "mac-schedule": {
+   "done": 609,
+   "open": 0,
+   "stuck": 2,
+   "failed": 0
+  },
+  "hermes": {
+   "done": 700,
+   "open": 2,
    "stuck": 0,
    "failed": 0
   },
@@ -49,8 +49,15 @@
    "failed": 0
   }
  },
- "newest_activity": "2026-12-16T20:14:06-05:00",
+ "newest_activity": "2026-12-16T20:28:03-05:00",
  "recent": [
+  {
+   "label": "t_b2a51ba3",
+   "layer": "board",
+   "who": "ops-worker",
+   "status": "waiting",
+   "when": "2026-12-16T20:22:17-05:00"
+  },
   {
    "label": "t_62bc2995",
    "layer": "board",
@@ -101,82 +108,75 @@
    "when": "2026-12-13T05:58:16-05:00"
   },
   {
-   "label": "t_dc458fc4",
-   "layer": "board",
-   "who": "orchestrator",
-   "status": "waiting",
-   "when": "2026-12-13T05:50:52-05:00"
-  },
-  {
-   "label": "q_b4c_1797470032",
+   "label": "q_tm2_1797470877",
    "layer": "mac-queue",
    "who": "q.sh",
    "status": "done",
-   "when": "2026-12-16T20:14:06-05:00"
+   "when": "2026-12-16T20:28:03-05:00"
+  },
+  {
+   "label": "q_tm_1797470867",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-16T20:27:51-05:00"
+  },
+  {
+   "label": "q_r74_1797470557",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-16T20:22:47-05:00"
+  },
+  {
+   "label": "q_nowv_1797470526",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-16T20:22:32-05:00"
+  },
+  {
+   "label": "card-sync",
+   "layer": "mac-schedule",
+   "who": "research-analyst",
+   "status": "done",
+   "when": "2026-12-16T20:22:09-05:00"
+  },
+  {
+   "label": "q_now_1797470458",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-16T20:21:16-05:00"
   },
   {
    "label": "session",
    "layer": "hermes",
    "who": "ops-worker",
    "status": "done",
-   "when": "2026-12-16T20:14:04-05:00"
+   "when": "2026-12-16T20:21:15-05:00"
   },
   {
-   "label": "q_b4b_1797470007",
+   "label": "q_cp2_1797470391",
    "layer": "mac-queue",
    "who": "q.sh",
    "status": "done",
-   "when": "2026-12-16T20:13:38-05:00"
-  },
-  {
-   "label": "q_w07_1797469961",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-16T20:12:48-05:00"
-  },
-  {
-   "label": "q_arti_1797469879",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-16T20:11:50-05:00"
-  },
-  {
-   "label": "session",
-   "layer": "hermes",
-   "who": "ops-worker",
-   "status": "done",
-   "when": "2026-12-16T20:11:49-05:00"
-  },
-  {
-   "label": "q_oh4_1797469823",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-16T20:10:32-05:00"
-  },
-  {
-   "label": "q_oh_1797469809",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-16T20:10:20-05:00"
+   "when": "2026-12-16T20:19:55-05:00"
   }
  ],
  "exec_today": {
-  "hermes": 102,
-  "direct_fast_lane": 484,
+  "hermes": 103,
+  "direct_fast_lane": 491,
   "direct_verify": 0,
   "claude": 0,
   "refused": 0,
   "launch_or_route": 106,
-  "hermes_sessions": 116,
-  "hermes_share_pct": 17.4
+  "hermes_sessions": 117,
+  "hermes_share_pct": 17.3
  },
  "cards_today": {
-  "cards_updated": 7,
-  "notes": 26,
+  "cards_updated": 8,
+  "notes": 29,
   "completed": 2,
   "alerts_sent": 2
  }
