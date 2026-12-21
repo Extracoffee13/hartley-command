@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T17:50:11-05:00",
+ "generated": "2026-12-21T18:05:21-05:00",
  "window": "7d",
  "source": "dispatch.jsonl + sched_status.jsonl + Hermes sessions",
  "counts": {
@@ -7,22 +7,22 @@
   "running": 0,
   "stuck": 0,
   "review": 0,
-  "done": 5017,
+  "done": 5019,
   "failed": 132,
-  "done_24h": 893
+  "done_24h": 875
  },
  "by_layer": {
+  "mac-queue": {
+   "done": 3552,
+   "open": 0,
+   "stuck": 0,
+   "failed": 132
+  },
   "mac-schedule": {
    "done": 775,
    "open": 0,
    "stuck": 0,
    "failed": 0
-  },
-  "mac-queue": {
-   "done": 3550,
-   "open": 0,
-   "stuck": 0,
-   "failed": 132
   },
   "hermes": {
    "done": 667,
@@ -37,7 +37,7 @@
    "failed": 0
   }
  },
- "newest_activity": "2026-12-21T17:41:54-05:00",
+ "newest_activity": "2026-12-21T17:57:01-05:00",
  "recent": [
   {
    "label": "t_b2a51ba3",
@@ -96,6 +96,27 @@
    "when": "2026-12-16T19:51:59-05:00"
   },
   {
+   "label": "q_rd3_1797893815",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-21T17:57:01-05:00"
+  },
+  {
+   "label": "card-sync",
+   "layer": "mac-schedule",
+   "who": "orchestrator",
+   "status": "done",
+   "when": "2026-12-21T17:56:57-05:00"
+  },
+  {
+   "label": "q_wt2_1797893806",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-21T17:56:51-05:00"
+  },
+  {
    "label": "card-sync",
    "layer": "mac-schedule",
    "who": "research-analyst",
@@ -129,36 +150,15 @@
    "who": "q.sh",
    "status": "done",
    "when": "2026-12-21T17:30:39-05:00"
-  },
-  {
-   "label": "q_tdas_1797892221",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-21T17:30:29-05:00"
-  },
-  {
-   "label": "card-sync",
-   "layer": "mac-schedule",
-   "who": "research-analyst",
-   "status": "done",
-   "when": "2026-12-21T17:26:50-05:00"
-  },
-  {
-   "label": "q_tdc_1797891831",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-21T17:23:55-05:00"
   }
  ],
  "exec_today": {
   "hermes": 87,
-  "direct_fast_lane": 365,
+  "direct_fast_lane": 366,
   "direct_verify": 0,
   "claude": 0,
   "refused": 0,
-  "launch_or_route": 86,
+  "launch_or_route": 87,
   "hermes_sessions": 94,
   "hermes_share_pct": 19.2
  },
