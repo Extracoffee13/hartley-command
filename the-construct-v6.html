@@ -909,7 +909,7 @@ function renderPV(){
       ['Checkouts with a push/pivot · 7 d', (cov == null ? '—' : Math.round(cov * 100) + '%') + '<small> ' + nn(pp.checkouts_7d_covered) + '/' + nn(pp.checkouts_7d) + '</small>', cov == null ? '' : (cov >= 0.8 ? 'i' : 'w')],
       ['Passes · 7 d', nn(pp.passes_7d) + '<small> ' + nn(pp.live_7d) + ' live</small>', pp.passes_7d ? 'i' : 'w'],
       ['Answers added · 7 d', nn(pp.answers_7d), ''],
-      ['Answers per pass · 30 d', nn(pp.k_answers_per_pass_30d), ''],
+      ['Buyer question answered live · 7 d', (pp.checkout_answered_coverage_7d == null ? '—' : Math.round(pp.checkout_answered_coverage_7d * 100) + '%') + '<small> ' + nn(pp.checkouts_7d_answered) + '/' + nn(pp.checkouts_7d) + ' checkouts</small>', pp.checkout_answered_coverage_7d >= 0.8 ? 'i' : 'w'],
       ['Engines told · 7 d', nn(en.indexnow) + '<small> IndexNow · ' + nn(en.brave) + ' Brave</small>', ''],
       ['Models in the loop', nn((pm.route || 0) + (pm.execute || 0) + (pm.conduct || 0) + (pm.measure || 0)) + '<small> ' + nn(pm.measure) + ' measure</small>', '']];
     h += '<div class="sec"><div class="lbl"><span>Push/pivot flywheel</span><span class="mono dimt">last pass ' + esc(pp.last_pass || '—') + '</span></div>'
