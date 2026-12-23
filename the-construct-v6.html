@@ -909,6 +909,21 @@ function renderPV(){
     ['QR in buyer art (F_qr)', (fq.share_pct == null ? '—' : fq.share_pct + '%') + '<small> ' + nn(fq.n) + '/' + nn(fq.of) + '</small>', '']];
   var h = '<div class="m" style="margin-bottom:8px">' + esc(o.subtitle || '') + '</div>';
   h += '<div class="stats s8">' + tiles.map(function(t){ return '<div class="stat ' + t[2] + '"><div class="v">' + t[1] + '</div><div class="k">' + t[0] + '</div></div>'; }).join('') + '</div>';
+  /* Push/pivot flywheel (2026-12-23, Bobby: "a true flywheel"): pivot.json blocks.pushpivot from _flywheel/pushpivot/pp_ledger.py (aggregates only) */
+  var pp = b.pushpivot;
+  if(pp && !pp.error){
+    var pm = pp.models || {}, cov = pp.checkout_coverage_7d, en = pp.engines_7d || {};
+    var pt = [
+      ['Checkouts with a push/pivot · 7 d', (cov == null ? '—' : Math.round(cov * 100) + '%') + '<small> ' + nn(pp.checkouts_7d_covered) + '/' + nn(pp.checkouts_7d) + '</small>', cov == null ? '' : (cov >= 0.8 ? 'i' : 'w')],
+      ['Passes · 7 d', nn(pp.passes_7d) + '<small> ' + nn(pp.live_7d) + ' live</small>', pp.passes_7d ? 'i' : 'w'],
+      ['Answers added · 7 d', nn(pp.answers_7d), ''],
+      ['Answers per pass · 30 d', nn(pp.k_answers_per_pass_30d), ''],
+      ['Engines told · 7 d', nn(en.indexnow) + '<small> IndexNow · ' + nn(en.brave) + ' Brave</small>', ''],
+      ['Models in the loop', nn((pm.route || 0) + (pm.execute || 0) + (pm.conduct || 0) + (pm.measure || 0)) + '<small> ' + nn(pm.measure) + ' measure</small>', '']];
+    h += '<div class="sec"><div class="lbl"><span>Push/pivot flywheel</span><span class="mono dimt">last pass ' + esc(pp.last_pass || '—') + '</span></div>'
+       + '<div class="stats s6">' + pt.map(function(t){ return '<div class="stat ' + t[2] + '"><div class="v">' + t[1] + '</div><div class="k">' + t[0] + '</div></div>'; }).join('') + '</div>'
+       + '<div class="m dimt" style="font-size:12px;margin-top:6px">Rule: ' + esc(pp.rule || '') + '. Open checkouts are the queue: pp_ledger.py signals.</div></div>';
+  }
   h += '<div class="sec"><div class="lbl"><span>What the numbers say</span><span class="mono dimt">' + esc(fmtET(o.generated)) + '</span></div><div class="opgates">';
   if(fs.seeds != null) h += '<span class="opgate ' + (fs.b9_in_top25 ? '' : 'decide') + '" title="' + esc((fs.seed_sites || []).join(', ')) + '">findSimilar vs ' + (fs.seed_sites || []).length + ' big sites<small>' + nn(fs.b9_in_top25) + '/' + nn(fs.seeds) + '</small></span>';
   if(fs.reading) h += '</div><div class="m dimt" style="font-size:12px;margin-top:6px">Why: ' + esc(fs.reading) + ' (' + esc((fs.seed_sites || []).join(', ')) + ').</div><div class="opgates" style="margin-top:6px">';
