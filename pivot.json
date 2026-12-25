@@ -1,7 +1,7 @@
 {
  "title": "Precision beats power",
  "subtitle": "Exa + AI-answer precision: win the exact buyer question, not the category",
- "generated": "2026-12-25T20:31Z",
+ "generated": "2026-12-25T20:35Z",
  "blocks": {
   "exa_answer": {
    "date": "2026-12-25",
@@ -88,6 +88,102 @@
     "measure": 14
    },
    "rule": "every paid order and buyer question -> same-day answer at engine price on every page that fits -> every engine told -> measured"
+  },
+  "worldwide": {
+   "what": "Worldwide shipping, duties paid",
+   "launch_ts": 1798779600,
+   "launch": "2027-01-01 00:00 ET",
+   "countries": 34,
+   "countries_list": "UK, Ireland, all EU except Croatia (19 + Croatia pending), Switzerland, Norway, Australia, New Zealand, Japan, Mexico, UAE",
+   "carriers": "cheaper of FedEx International Connect Plus (duties billed to Brand 9) or USPS Priority Mail International with USPS DDP (UK + 15 EU)",
+   "rule": "one delivery price with import duties, VAT/GST and fees included; nothing to pay on arrival",
+   "samples": {
+    "UK": {
+     "aluminum_12x18": 142,
+     "acm_24x36": 233,
+     "decal_12x12": 113
+    },
+    "Germany": {
+     "aluminum_12x18": 153,
+     "acm_24x36": 243,
+     "decal_12x12": 133
+    },
+    "Australia": {
+     "aluminum_12x18": 169,
+     "acm_24x36": 260,
+     "decal_12x12": 105
+    }
+   },
+   "page": "https://brand9signs.com/shop/worldwide/",
+   "deploys": [
+    "_shop1225intl",
+    "_shop1225ddp",
+    "_shop1225ddp2"
+   ],
+   "open_items": [
+    {
+     "name": "UK VAT registration",
+     "who": "Bobby",
+     "why": "UK consumer orders of GBP 135 or less need Brand 9 registered with HMRC"
+    },
+    {
+     "name": "Right-size small boxes",
+     "who": "agent",
+     "why": "12x18 rigid signs ride in the medium box; a 2 lb small box cuts UK delivery about $20 with no margin change"
+    },
+    {
+     "name": "Merchant Center other countries",
+     "who": "Bobby",
+     "why": "account setting"
+    },
+    {
+     "name": "Canada duties paid",
+     "who": "decide",
+     "why": "Canada surtax on some US goods since Sep 2026; Canada ships duties unpaid today"
+    },
+    {
+     "name": "Croatia",
+     "who": "agent",
+     "why": "needs a FedEx zone M rate"
+    }
+   ],
+   "updated": "2026-12-25T20:40Z",
+   "days_to_launch": 7,
+   "open": false,
+   "measure": null
+  },
+  "autoresearch": {
+   "lane": "demand forecast (lane 1)",
+   "experiments": 2,
+   "keeps": 2,
+   "baseline_wmape": 0.765896,
+   "best_wmape": 0.656545,
+   "best_version": "002",
+   "best_idea": "v1: total = half last week + half 3-week average; family = 3-week share (recency without one-week noise)",
+   "last_run": "2026-12-25T20:22:31Z",
+   "forecast_total_7d": 60.0,
+   "forecast_top": [
+    [
+     "aluminum-signs",
+     18.5
+    ],
+    [
+     "acm-signs",
+     18.2
+    ],
+    [
+     "die-cut-graphics",
+     6.8
+    ],
+    [
+     "feather-flags",
+     4.0
+    ]
+   ],
+   "lanes_next": [
+    "answer wording scored by AI engines (lane 2)",
+    "international duty estimates vs carrier bills (lane 3, after Jan 1)"
+   ]
   }
  }
 }

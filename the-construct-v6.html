@@ -916,6 +916,35 @@ function renderPV(){
        + '<div class="stats s6">' + pt.map(function(t){ return '<div class="stat ' + t[2] + '"><div class="v">' + t[1] + '</div><div class="k">' + t[0] + '</div></div>'; }).join('') + '</div>'
        + '<div class="m dimt" style="font-size:12px;margin-top:6px">Rule: ' + esc(pp.rule || '') + '. Open checkouts are the queue: pp_ledger.py signals.</div></div>';
   }
+  /* Worldwide shipping, duties paid (2026-12-25, Bobby: "Build it out", "match that", "keep pushing forward on the international scaling"): pivot.json blocks.worldwide */
+  var ww = b.worldwide;
+  if(ww && !ww.error){
+    var wm = ww.measure || {}, sm = ww.samples || {}, uk = sm.UK || {};
+    var wt = [
+      [ww.open ? 'Worldwide shipping · open' : 'Worldwide opens in', ww.open ? 'LIVE' : nn(ww.days_to_launch) + '<small> days · ' + esc(ww.launch || '') + '</small>', ww.open ? 'i' : ''],
+      ['Countries, duties paid', nn(ww.countries), 'i'],
+      ['UK delivery · $35 aluminum 12×18', '$' + nn(uk.aluminum_12x18) + '<small> · decal $' + nn(uk.decal_12x12) + '</small>', uk.aluminum_12x18 > 100 ? 'w' : ''],
+      ['International orders paid', nn(wm.paid_orders == null ? (ww.open ? 0 : null) : wm.paid_orders), ''],
+      ['Duty estimate vs carrier bill', wm.estimate_error_pct == null ? '—<small> from first bills</small>' : nn(wm.estimate_error_pct) + '%', '']];
+    h += '<div class="sec"><div class="lbl"><span>Worldwide shipping, duties paid</span><span class="mono dimt">' + esc((ww.deploys || []).slice(-1)[0] || '') + '</span></div>'
+       + '<div class="stats s5">' + wt.map(function(t){ return '<div class="stat ' + t[2] + '"><div class="v">' + t[1] + '</div><div class="k">' + t[0] + '</div></div>'; }).join('') + '</div>'
+       + '<div class="opgates" style="margin-top:6px">' + (ww.open_items || []).map(function(x){ return '<span class="opgate ' + (x.who === 'Bobby' ? 'blocked' : (x.who === 'decide' ? 'decide' : '')) + '" title="' + esc(x.why || '') + '">' + esc(x.name) + '<small>' + esc(x.who === 'agent' ? 'in progress' : x.who) + '</small></span>'; }).join('') + '</div>'
+       + '<div class="m dimt" style="font-size:12px;margin-top:6px">Rule: ' + esc(ww.rule || '') + '. Carriers: ' + esc(ww.carriers || '') + '.</div></div>';
+  }
+  /* Autoresearch self-improvement (2026-12-25, Karpathy pattern, Bobby: "go"): pivot.json blocks.autoresearch */
+  var ar = b.autoresearch;
+  if(ar && !ar.error){
+    var imp = (ar.baseline_wmape && ar.best_wmape) ? Math.round((1 - ar.best_wmape / ar.baseline_wmape) * 100) : null;
+    var at = [
+      ['Forecast error (best)', (ar.best_wmape == null ? '—' : Math.round(ar.best_wmape * 1000) / 10 + '%') + '<small> v' + esc(ar.best_version || '') + '</small>', 'i'],
+      ['Better than baseline', (imp == null ? '—' : imp + '%') + '<small> from ' + (ar.baseline_wmape == null ? '—' : Math.round(ar.baseline_wmape * 1000) / 10 + '%') + '</small>', imp > 0 ? 'i' : 'w'],
+      ['Experiments · kept', nn(ar.experiments) + '<small> · ' + nn(ar.keeps) + ' kept</small>', ''],
+      ['Forecast · next 7 days', nn(ar.forecast_total_7d) + '<small> paid lines</small>', '']];
+    h += '<div class="sec"><div class="lbl"><span>Autoresearch · ' + esc(ar.lane || '') + '</span><span class="mono dimt">last run ' + esc((ar.last_run || '—').replace('T', ' ').slice(0, 16)) + '</span></div>'
+       + '<div class="stats s8">' + at.map(function(t){ return '<div class="stat ' + t[2] + '"><div class="v">' + t[1] + '</div><div class="k">' + t[0] + '</div></div>'; }).join('') + '</div>'
+       + '<div class="opgates" style="margin-top:6px">' + (ar.forecast_top || []).map(function(x){ return '<span class="opgate">' + esc(String(x[0]).replace(/-/g, ' ')) + '<small>' + esc(String(x[1])) + ' next 7 d</small></span>'; }).join('') + (ar.lanes_next || []).map(function(x){ return '<span class="opgate decide">' + esc(x) + '<small>next</small></span>'; }).join('') + '</div>'
+       + '<div class="m dimt" style="font-size:12px;margin-top:6px">One locked score, one editable file, keep or revert every night. Best idea: ' + esc(ar.best_idea || '') + '.</div></div>';
+  }
   h += '<div class="sec"><div class="lbl"><span>What the numbers say</span><span class="mono dimt">' + esc(fmtET(o.generated)) + '</span></div><div class="opgates">';
   if(fs.seeds != null) h += '<span class="opgate ' + (fs.b9_in_top25 ? '' : 'decide') + '" title="' + esc((fs.seed_sites || []).join(', ')) + '">findSimilar vs ' + (fs.seed_sites || []).length + ' big sites<small>' + nn(fs.b9_in_top25) + '/' + nn(fs.seeds) + '</small></span>';
   if(fs.reading) h += '</div><div class="m dimt" style="font-size:12px;margin-top:6px">Why: ' + esc(fs.reading) + ' (' + esc((fs.seed_sites || []).join(', ')) + ').</div><div class="opgates" style="margin-top:6px">';
