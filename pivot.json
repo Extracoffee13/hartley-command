@@ -1,7 +1,7 @@
 {
  "title": "Precision beats power",
  "subtitle": "Exa + AI-answer precision: win the exact buyer question, not the category",
- "generated": "2026-12-25T22:17Z",
+ "generated": "2026-12-25T22:33Z",
  "blocks": {
   "exa_answer": {
    "date": "2026-12-25",
@@ -95,13 +95,14 @@
    "launch": "2027-01-01 00:00 ET",
    "countries": 34,
    "countries_list": "UK, Ireland, all EU except Croatia (19 + Croatia pending), Switzerland, Norway, Australia, New Zealand, Japan, Mexico, UAE",
-   "carriers": "cheaper of FedEx International Connect Plus (duties billed to Brand 9) or USPS Priority Mail International with USPS DDP (UK + 15 EU)",
+   "carriers": "cheaper of FedEx International Connect Plus (duties billed to Brand 9) or USPS Priority Mail International with USPS DDP (15 EU; UK only for goods GBP 135-900 per USPS IMM tz_018)",
    "rule": "one delivery price with import duties, VAT/GST and fees included; nothing to pay on arrival",
    "samples": {
     "UK": {
-     "aluminum_12x18": 142,
-     "acm_24x36": 233,
-     "decal_12x12": 113
+     "aluminum_12x18": 178,
+     "acm_24x36": 247,
+     "decal_12x12": 127,
+     "license_plate_6x12": 127
     },
     "Germany": {
      "aluminum_12x18": 153,
@@ -118,18 +119,16 @@
    "deploys": [
     "_shop1225intl",
     "_shop1225ddp",
-    "_shop1225ddp2"
+    "_shop1225ddp2",
+    "_shop1225wc_c",
+    "_shop1225am2",
+    "_shop1225uk"
    ],
    "open_items": [
     {
      "name": "UK VAT registration",
      "who": "Bobby",
      "why": "UK consumer orders of GBP 135 or less need Brand 9 registered with HMRC"
-    },
-    {
-     "name": "Right-size small boxes",
-     "who": "agent",
-     "why": "12x18 rigid signs ride in the medium box; a 2 lb small box cuts UK delivery about $20 with no margin change"
     },
     {
      "name": "Merchant Center other countries",
@@ -145,9 +144,55 @@
      "name": "Croatia",
      "who": "agent",
      "why": "needs a FedEx zone M rate"
+    },
+    {
+     "name": "Right-size boxes (vendor boxes, tags 24x15x3)",
+     "who": "agent",
+     "why": "FedEx account rates for real vendor boxes need a FedEx sign-in; USPS rates in hand (Notice 123)"
     }
    ],
-   "updated": "2026-12-25T20:40Z",
+   "updated": "2026-12-25T22:20:11Z",
+   "country_pages": {
+    "count": 34,
+    "base": "https://brand9signs.com/shop/worldwide/<slug>/",
+    "lib": "shop/api/ww-country-lib.php",
+    "license_plate_row": true
+   },
+   "americana": {
+    "hub": "https://brand9signs.com/shop/americana/",
+    "pages": 6
+   },
+   "uk_usps_band": {
+    "rule": "USPS DDP to GB only for goods GBP 135-900; FedEx otherwise",
+    "source": "pe.usps.com/text/imm/tz_018.htm",
+    "deploy": "_shop1225uk",
+    "tests": "23/23"
+   },
+   "ai_shelf": {
+    "worldwide_prompts": 108,
+    "countries": 34,
+    "per_country": 3,
+    "americana": 6,
+    "src": "worldwide-1225",
+    "universe_total": 3099,
+    "baseline_2026_12_25": {
+     "prompts_run": 10,
+     "perplexity_named": 2,
+     "chatgpt_api_named": 0,
+     "named_on": [
+      "license plate to Germany (perplexity)",
+      "license plate to Australia (perplexity)"
+     ],
+     "files": "shelf/baseline_ww_1225/",
+     "cost_usd": 0.518
+    }
+   },
+   "sitemap_llms": {
+    "sitemap_ww_urls": 35,
+    "sitemap_americana_urls": 7,
+    "llms_full_ww": 35,
+    "llms_full_americana": 7
+   },
    "days_to_launch": 7,
    "open": false,
    "measure": null
