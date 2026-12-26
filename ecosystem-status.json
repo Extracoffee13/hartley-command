@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T23:00:33+00:00",
+ "generated": "2026-12-26T00:00:33+00:00",
  "writer": "ecosystem-status-writer",
  "hermes": {
   "version": "1.0.0",
@@ -18,21 +18,21 @@
    {
     "name": "ops-worker",
     "model": "deepseek/deepseek-v4-flash",
-    "sessions_30d": 1091,
-    "cost_30d": 14.42,
+    "sessions_30d": 1105,
+    "cost_30d": 14.45,
     "retire": false
    },
    {
     "name": "orchestrator",
     "model": "deepseek/deepseek-v4-pro",
-    "sessions_30d": 545,
-    "cost_30d": 17.62,
+    "sessions_30d": 552,
+    "cost_30d": 17.71,
     "retire": false
    },
    {
     "name": "publisher",
     "model": "deepseek/deepseek-v4-flash",
-    "sessions_30d": 56,
+    "sessions_30d": 58,
     "cost_30d": 0.42,
     "retire": false
    },
@@ -52,11 +52,11 @@
    }
   ],
   "usage_30d": {
-   "sessions": 1845,
-   "cost_usd": 33.96,
-   "input_tokens": 26762837,
-   "output_tokens": 2342863,
-   "cache_read_tokens": 210757944
+   "sessions": 1868,
+   "cost_usd": 34.08,
+   "input_tokens": 27014407,
+   "output_tokens": 2357873,
+   "cache_read_tokens": 211297336
   },
   "cron": {
    "total": 320,
@@ -132,7 +132,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-25T17:30",
+     "last_run": "2026-12-25T18:30",
      "schedule": "*/30 * * * *",
      "error": ""
     },
@@ -142,7 +142,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-25T17:45",
+     "last_run": "2026-12-25T18:45",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -152,7 +152,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-25T18:00",
+     "last_run": "2026-12-25T19:00",
      "schedule": "0 * * * *",
      "error": ""
     },
@@ -212,7 +212,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-25T17:45",
+     "last_run": "2026-12-25T18:45",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -242,7 +242,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-25T17:00",
+     "last_run": "2026-12-25T18:00",
      "schedule": "0 * * * *",
      "error": ""
     },
@@ -262,7 +262,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-25T17:45",
+     "last_run": "2026-12-25T19:00",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -322,7 +322,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-25T18:00",
+     "last_run": "2026-12-25T19:00",
      "schedule": "*/5 * * * *",
      "error": ""
     },
@@ -352,7 +352,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-25T18:00",
+     "last_run": "2026-12-25T19:00",
      "schedule": "* * * * *",
      "error": ""
     },
@@ -382,7 +382,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-25T17:45",
+     "last_run": "2026-12-25T18:45",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -422,7 +422,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-25T17:45",
+     "last_run": "2026-12-25T18:45",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -432,7 +432,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-25T18:00",
+     "last_run": "2026-12-25T19:00",
      "schedule": "*/30 * * * *",
      "error": ""
     },
@@ -452,7 +452,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-25T17:45",
+     "last_run": "2026-12-25T18:45",
      "schedule": "*/15 * * * *",
      "error": ""
     },
@@ -462,7 +462,7 @@
      "enabled": true,
      "script": true,
      "status": "ok",
-     "last_run": "2026-12-25T17:55",
+     "last_run": "2026-12-25T18:55",
      "schedule": "*/5 * * * *",
      "error": ""
     }
@@ -480,19 +480,19 @@
    "jev_p50_ms": 307
   },
   "decisions": {
-   "total": 19240,
-   "last_24h": 1049,
+   "total": 19373,
+   "last_24h": 1166,
    "to_claude": 0,
    "by_mode": {
     "testing": 37,
-    "jev-primary": 19199,
+    "jev-primary": 19332,
     "jev-down->laya-vote": 4
    },
    "picks": {
-    "publisher": 125,
-    "ops-worker": 9930,
-    "orchestrator": 1897,
-    "research-analyst": 1417,
+    "publisher": 127,
+    "ops-worker": 10029,
+    "orchestrator": 1923,
+    "research-analyst": 1423,
     "vector-design": 107
    }
   },
