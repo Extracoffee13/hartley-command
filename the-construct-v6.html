@@ -945,6 +945,22 @@ function renderPV(){
        + '<div class="opgates" style="margin-top:6px">' + (ar.forecast_top || []).map(function(x){ return '<span class="opgate">' + esc(String(x[0]).replace(/-/g, ' ')) + '<small>' + esc(String(x[1])) + ' next 7 d</small></span>'; }).join('') + (ar.lanes_next || []).map(function(x){ return '<span class="opgate decide">' + esc(x) + '<small>next</small></span>'; }).join('') + '</div>'
        + '<div class="m dimt" style="font-size:12px;margin-top:6px">One locked score, one editable file, keep or revert every night. Best idea: ' + esc(ar.best_idea || '') + '.</div></div>';
   }
+  /* AI agents reading our pages (2026-12-26, B9-AS4-1226): pivot.json blocks.agent_read (markdown copies + agent search, 7 days, aggregates only) */
+  var ag = b.agent_read;
+  if(ag && !ag.error){
+    var byA = ag.md_fetches_by_agent || [], bot = function(n){ for(var i=0;i<byA.length;i++) if(byA[i][0]===n) return byA[i][1]; return 0; };
+    var oai = bot('GPTBot') + bot('OAI-SearchBot') + bot('ChatGPT-User'), cla = bot('ClaudeBot') + bot('Claude-User'), ppx = bot('PerplexityBot') + bot('Perplexity-User');
+    var gt = [
+      ['Markdown pages read by bots · 7 d', nn(ag.md_fetches_total), ag.md_fetches_total ? 'i' : 'w'],
+      ['OpenAI · Claude · Perplexity', nn(oai) + '<small> · ' + nn(cla) + ' · ' + nn(ppx) + '</small>', (oai + cla + ppx) ? 'i' : ''],
+      ['Google · Bing', nn(bot('Googlebot')) + '<small> · ' + nn(bot('Bingbot')) + '</small>', ''],
+      ['Agent searches · 7 d', nn(ag.agent_search_ok) + '<small> of ' + nn(ag.agent_search_queries) + '</small>', ag.agent_search_ok ? 'i' : ''],
+      ['Top hit is a product page', ag.agent_search_product_top_share == null ? '—' : Math.round(ag.agent_search_product_top_share * 100) + '%', '']];
+    h += '<div class="sec"><div class="lbl"><span>AI agents reading our pages</span><span class="mono dimt">' + esc((ag.generated || '').replace('T', ' ')) + '</span></div>'
+       + '<div class="stats s5">' + gt.map(function(t){ return '<div class="stat ' + t[2] + '"><div class="v">' + t[1] + '</div><div class="k">' + t[0] + '</div></div>'; }).join('') + '</div>'
+       + '<div class="opgates" style="margin-top:6px">' + (ag.agent_search_top_queries || []).map(function(x){ return '<span class="opgate">' + esc(String(x[0])) + '<small>' + esc(String(x[1])) + '×</small></span>'; }).join('') + '</div>'
+       + '<div class="m dimt" style="font-size:12px;margin-top:6px">Markdown copies at /&lt;page&gt;index.md and agent search at /agent-search/. Frequent questions whose top hit is the wrong page become push/pivot answers.</div></div>';
+  }
   h += '<div class="sec"><div class="lbl"><span>What the numbers say</span><span class="mono dimt">' + esc(fmtET(o.generated)) + '</span></div><div class="opgates">';
   if(fs.seeds != null) h += '<span class="opgate ' + (fs.b9_in_top25 ? '' : 'decide') + '" title="' + esc((fs.seed_sites || []).join(', ')) + '">findSimilar vs ' + (fs.seed_sites || []).length + ' big sites<small>' + nn(fs.b9_in_top25) + '/' + nn(fs.seeds) + '</small></span>';
   if(fs.reading) h += '</div><div class="m dimt" style="font-size:12px;margin-top:6px">Why: ' + esc(fs.reading) + ' (' + esc((fs.seed_sites || []).join(', ')) + ').</div><div class="opgates" style="margin-top:6px">';
