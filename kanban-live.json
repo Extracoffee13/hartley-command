@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T03:09:12-05:00",
+ "generated": "2026-12-26T03:24:23-05:00",
  "window": "7d",
  "source": "dispatch.jsonl + sched_status.jsonl + Hermes sessions",
  "counts": {
@@ -7,11 +7,17 @@
   "running": 0,
   "stuck": 46,
   "review": 0,
-  "done": 6712,
+  "done": 6714,
   "failed": 161,
-  "done_24h": 1628
+  "done_24h": 1625
  },
  "by_layer": {
+  "mac-schedule": {
+   "done": 1244,
+   "open": 0,
+   "stuck": 0,
+   "failed": 0
+  },
   "mac-queue": {
    "done": 3566,
    "open": 0,
@@ -30,12 +36,6 @@
    "stuck": 16,
    "failed": 0
   },
-  "mac-schedule": {
-   "done": 1242,
-   "open": 0,
-   "stuck": 0,
-   "failed": 0
-  },
   "board": {
    "done": 16,
    "open": 28,
@@ -49,7 +49,7 @@
    "failed": 0
   }
  },
- "newest_activity": "2026-12-26T03:02:07-05:00",
+ "newest_activity": "2026-12-26T03:20:06-05:00",
  "recent": [
   {
    "label": "v6_1226_024814_6006",
@@ -108,6 +108,34 @@
    "when": "2026-12-25T20:27:12-05:00"
   },
   {
+   "label": "ap-watch",
+   "layer": "mac-schedule",
+   "who": "orchestrator",
+   "status": "done",
+   "when": "2026-12-26T03:20:06-05:00"
+  },
+  {
+   "label": "site-integrity",
+   "layer": "mac-schedule",
+   "who": "ops-worker",
+   "status": "done",
+   "when": "2026-12-26T03:17:00-05:00"
+  },
+  {
+   "label": "card-sync",
+   "layer": "mac-schedule",
+   "who": "research-analyst",
+   "status": "done",
+   "when": "2026-12-26T03:11:15-05:00"
+  },
+  {
+   "label": "ap-watch",
+   "layer": "mac-schedule",
+   "who": "orchestrator",
+   "status": "done",
+   "when": "2026-12-26T03:10:00-05:00"
+  },
+  {
    "label": "q_asfin1_122608014327621",
    "layer": "mac-queue",
    "who": "q.sh",
@@ -134,34 +162,6 @@
    "who": "verify",
    "status": "done",
    "when": "2026-12-26T03:01:34-05:00"
-  },
-  {
-   "label": "q_asppq1_12260801232588",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-26T03:01:34-05:00"
-  },
-  {
-   "label": "q_aspost1_122608005515498",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-26T03:01:16-05:00"
-  },
-  {
-   "label": "session",
-   "layer": "hermes",
-   "who": "ops-worker",
-   "status": "done",
-   "when": "2026-12-26T03:01:13-05:00"
-  },
-  {
-   "label": "v6_1226_030104_dc21",
-   "layer": "hermes",
-   "who": "ops-worker",
-   "status": "done",
-   "when": "2026-12-26T03:01:13-05:00"
   }
  ],
  "exec_today": {
