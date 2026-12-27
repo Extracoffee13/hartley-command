@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T15:17:46-05:00",
+ "generated": "2026-12-27T15:32:55-05:00",
  "window": "7d",
  "source": "dispatch.jsonl + sched_status.jsonl + Hermes sessions",
  "counts": {
@@ -7,16 +7,22 @@
   "running": 1,
   "stuck": 67,
   "review": 0,
-  "done": 7288,
-  "failed": 207,
+  "done": 7262,
+  "failed": 206,
   "done_24h": 711
  },
  "by_layer": {
-  "mac-queue": {
-   "done": 3603,
+  "mac-schedule": {
+   "done": 1459,
    "open": 0,
    "stuck": 0,
-   "failed": 207
+   "failed": 0
+  },
+  "mac-queue": {
+   "done": 3586,
+   "open": 0,
+   "stuck": 0,
+   "failed": 206
   },
   "other": {
    "done": 255,
@@ -25,15 +31,9 @@
    "failed": 0
   },
   "hermes": {
-   "done": 1956,
+   "done": 1949,
    "open": 6,
    "stuck": 43,
-   "failed": 0
-  },
-  "mac-schedule": {
-   "done": 1458,
-   "open": 0,
-   "stuck": 0,
    "failed": 0
   },
   "owner": {
@@ -43,13 +43,13 @@
    "failed": 0
   },
   "board": {
-   "done": 16,
+   "done": 13,
    "open": 28,
    "stuck": 0,
    "failed": 0
   }
  },
- "newest_activity": "2026-12-27T15:17:02-05:00",
+ "newest_activity": "2026-12-27T15:23:53-05:00",
  "recent": [
   {
    "label": "v6_1227_120445_045e",
@@ -108,6 +108,20 @@
    "when": "2026-12-27T08:28:39-05:00"
   },
   {
+   "label": "ap-watch",
+   "layer": "mac-schedule",
+   "who": "orchestrator",
+   "status": "done",
+   "when": "2026-12-27T15:23:53-05:00"
+  },
+  {
+   "label": "card-sync",
+   "layer": "mac-schedule",
+   "who": "research-analyst",
+   "status": "done",
+   "when": "2026-12-27T15:20:55-05:00"
+  },
+  {
    "label": "q_cppull1_122720164610731",
    "layer": "mac-queue",
    "who": "q.sh",
@@ -148,20 +162,6 @@
    "who": "orchestrator",
    "status": "done",
    "when": "2026-12-27T15:13:49-05:00"
-  },
-  {
-   "label": "q_gkpush1_12272011416594",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-27T15:11:50-05:00"
-  },
-  {
-   "label": "q_vat2dep_122720101431110",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-27T15:11:14-05:00"
   }
  ],
  "exec_today": {
