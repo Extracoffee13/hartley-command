@@ -1,39 +1,39 @@
 {
- "generated": "2026-12-27T11:15:08-05:00",
+ "generated": "2026-12-27T11:30:18-05:00",
  "window": "7d",
  "source": "dispatch.jsonl + sched_status.jsonl + Hermes sessions",
  "counts": {
   "waiting": 54,
-  "running": 1,
-  "stuck": 64,
+  "running": 3,
+  "stuck": 65,
   "review": 0,
-  "done": 7252,
-  "failed": 200,
-  "done_24h": 731
+  "done": 7256,
+  "failed": 201,
+  "done_24h": 714
  },
  "by_layer": {
-  "mac-schedule": {
-   "done": 1434,
-   "open": 0,
-   "stuck": 0,
+  "hermes": {
+   "done": 1936,
+   "open": 8,
+   "stuck": 43,
    "failed": 0
   },
   "mac-queue": {
-   "done": 3619,
+   "done": 3621,
    "open": 0,
    "stuck": 0,
-   "failed": 200
+   "failed": 201
+  },
+  "mac-schedule": {
+   "done": 1435,
+   "open": 0,
+   "stuck": 0,
+   "failed": 0
   },
   "other": {
    "done": 248,
    "open": 4,
    "stuck": 22,
-   "failed": 0
-  },
-  "hermes": {
-   "done": 1935,
-   "open": 6,
-   "stuck": 42,
    "failed": 0
   },
   "owner": {
@@ -49,8 +49,29 @@
    "failed": 0
   }
  },
- "newest_activity": "2026-12-27T11:12:16-05:00",
+ "newest_activity": "2026-12-27T11:30:04-05:00",
  "recent": [
+  {
+   "label": "session",
+   "layer": "hermes",
+   "who": "ops-worker",
+   "status": "running",
+   "when": "2026-12-27T11:30:04-05:00"
+  },
+  {
+   "label": "v6_1227_113002_1a14",
+   "layer": "hermes",
+   "who": "ops-worker",
+   "status": "running",
+   "when": "2026-12-27T11:30:03-05:00"
+  },
+  {
+   "label": "v6_1227_112901_ac9b",
+   "layer": "hermes",
+   "who": "ops-worker",
+   "status": "stuck",
+   "when": "2026-12-27T11:29:26-05:00"
+  },
   {
    "label": "v6_1227_083859_2e25",
    "layer": "other",
@@ -87,25 +108,39 @@
    "when": "2026-12-27T08:28:39-05:00"
   },
   {
-   "label": "v6_1227_053216_c279",
-   "layer": "other",
-   "who": "verify",
-   "status": "stuck",
-   "when": "2026-12-27T05:32:18-05:00"
+   "label": "q_pgg1_12271629396454",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-27T11:29:43-05:00"
   },
   {
-   "label": "v6_1227_052837_672e",
+   "label": "session",
    "layer": "hermes",
    "who": "ops-worker",
-   "status": "stuck",
-   "when": "2026-12-27T05:28:44-05:00"
+   "status": "done",
+   "when": "2026-12-27T11:29:26-05:00"
   },
   {
-   "label": "v6_1227_052347_5fc1",
-   "layer": "hermes",
-   "who": "ops-worker",
-   "status": "stuck",
-   "when": "2026-12-27T05:24:12-05:00"
+   "label": "q_gkpg1_122716284511598",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-27T11:28:52-05:00"
+  },
+  {
+   "label": "ap-watch",
+   "layer": "mac-schedule",
+   "who": "orchestrator",
+   "status": "done",
+   "when": "2026-12-27T11:22:20-05:00"
+  },
+  {
+   "label": "card-sync",
+   "layer": "mac-schedule",
+   "who": "research-analyst",
+   "status": "done",
+   "when": "2026-12-27T11:19:49-05:00"
   },
   {
    "label": "ap-watch",
@@ -127,52 +162,17 @@
    "who": "verify",
    "status": "done",
    "when": "2026-12-27T11:08:47-05:00"
-  },
-  {
-   "label": "q_gkatt1_122716082725461",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-27T11:08:31-05:00"
-  },
-  {
-   "label": "q_rd10628_122716075726674",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-27T11:07:59-05:00"
-  },
-  {
-   "label": "q_apm1227f_122716072931298",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-27T11:07:40-05:00"
-  },
-  {
-   "label": "q_gkap2_122716072524185",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-27T11:07:28-05:00"
-  },
-  {
-   "label": "card-sync",
-   "layer": "mac-schedule",
-   "who": "research-analyst",
-   "status": "done",
-   "when": "2026-12-27T11:04:44-05:00"
   }
  ],
  "exec_today": {
-  "hermes": 53,
-  "direct_fast_lane": 24,
+  "hermes": 54,
+  "direct_fast_lane": 25,
   "direct_verify": 20,
   "claude": 0,
   "refused": 0,
-  "launch_or_route": 91,
-  "hermes_sessions": 54,
-  "hermes_share_pct": 54.6
+  "launch_or_route": 93,
+  "hermes_sessions": 55,
+  "hermes_share_pct": 54.5
  },
  "cards_today": {
   "cards_updated": 0,
