@@ -1,34 +1,34 @@
 {
- "generated": "2026-12-28T06:42:56-05:00",
+ "generated": "2026-12-28T06:58:09-05:00",
  "window": "7d",
  "source": "dispatch.jsonl + sched_status.jsonl + Hermes sessions",
  "counts": {
   "waiting": 56,
-  "running": 3,
+  "running": 1,
   "stuck": 72,
   "review": 0,
-  "done": 7452,
-  "failed": 216,
-  "done_24h": 855
+  "done": 7447,
+  "failed": 215,
+  "done_24h": 858
  },
  "by_layer": {
   "hermes": {
    "done": 2036,
-   "open": 8,
+   "open": 6,
    "stuck": 47,
    "failed": 0
   },
-  "mac-queue": {
-   "done": 3524,
-   "open": 0,
-   "stuck": 0,
-   "failed": 216
-  },
   "mac-schedule": {
-   "done": 1549,
+   "done": 1550,
    "open": 0,
    "stuck": 0,
    "failed": 0
+  },
+  "mac-queue": {
+   "done": 3518,
+   "open": 0,
+   "stuck": 0,
+   "failed": 215
   },
   "other": {
    "done": 331,
@@ -49,22 +49,8 @@
    "failed": 0
   }
  },
- "newest_activity": "2026-12-28T06:42:45-05:00",
+ "newest_activity": "2026-12-28T06:57:21-05:00",
  "recent": [
-  {
-   "label": "session",
-   "layer": "hermes",
-   "who": "ops-worker",
-   "status": "running",
-   "when": "2026-12-28T06:41:23-05:00"
-  },
-  {
-   "label": "v6_1228_064121_668b",
-   "layer": "hermes",
-   "who": "ops-worker",
-   "status": "running",
-   "when": "2026-12-28T06:41:21-05:00"
-  },
   {
    "label": "v6_1228_063013_6522",
    "layer": "hermes",
@@ -108,71 +94,85 @@
    "when": "2026-12-27T18:50:57-05:00"
   },
   {
-   "label": "session",
+   "label": "v6_1227_154027_bc0e",
    "layer": "hermes",
    "who": "ops-worker",
-   "status": "done",
-   "when": "2026-12-28T06:42:45-05:00"
+   "status": "stuck",
+   "when": "2026-12-27T15:40:34-05:00"
   },
   {
-   "label": "v6_1228_063916_3a58",
+   "label": "v6_1227_120445_045e",
+   "layer": "other",
+   "who": "verify",
+   "status": "stuck",
+   "when": "2026-12-27T12:04:48-05:00"
+  },
+  {
+   "label": "session",
    "layer": "hermes",
-   "who": "ops-worker",
+   "who": "research-analyst",
    "status": "done",
-   "when": "2026-12-28T06:42:45-05:00"
+   "when": "2026-12-28T06:57:21-05:00"
+  },
+  {
+   "label": "growth-data",
+   "layer": "mac-schedule",
+   "who": "research-analyst",
+   "status": "done",
+   "when": "2026-12-28T06:57:04-05:00"
   },
   {
    "label": "card-sync",
    "layer": "mac-schedule",
    "who": "research-analyst",
    "status": "done",
-   "when": "2026-12-28T06:40:04-05:00"
+   "when": "2026-12-28T06:55:07-05:00"
+  },
+  {
+   "label": "dashboard-daily",
+   "layer": "mac-schedule",
+   "who": "ops-worker",
+   "status": "done",
+   "when": "2026-12-28T06:50:05-05:00"
   },
   {
    "label": "ap-watch",
    "layer": "mac-schedule",
    "who": "orchestrator",
    "status": "done",
-   "when": "2026-12-28T06:39:50-05:00"
+   "when": "2026-12-28T06:49:54-05:00"
   },
   {
-   "label": "q_ca2812_122811383814651",
+   "label": "q_du2812c_122811464423107",
    "layer": "mac-queue",
    "who": "q.sh",
    "status": "done",
-   "when": "2026-12-28T06:38:46-05:00"
+   "when": "2026-12-28T06:46:50-05:00"
   },
   {
-   "label": "q_tem2812_12281137597547",
+   "label": "q_du2812b_12281145437524",
    "layer": "mac-queue",
    "who": "q.sh",
    "status": "done",
-   "when": "2026-12-28T06:38:05-05:00"
+   "when": "2026-12-28T06:46:35-05:00"
   },
   {
-   "label": "q_te2812b_122811374217106",
+   "label": "q_du2812_122811441114524",
    "layer": "mac-queue",
    "who": "q.sh",
    "status": "done",
-   "when": "2026-12-28T06:37:45-05:00"
-  },
-  {
-   "label": "q_te2812_122811371721415",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-28T06:37:25-05:00"
+   "when": "2026-12-28T06:45:33-05:00"
   }
  ],
  "exec_today": {
-  "hermes": 12,
-  "direct_fast_lane": 9,
+  "hermes": 13,
+  "direct_fast_lane": 13,
   "direct_verify": 2,
   "claude": 0,
   "refused": 0,
-  "launch_or_route": 15,
+  "launch_or_route": 16,
   "hermes_sessions": 13,
-  "hermes_share_pct": 52.2
+  "hermes_share_pct": 46.4
  },
  "cards_today": {
   "cards_updated": 0,
