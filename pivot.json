@@ -1,7 +1,7 @@
 {
  "title": "Precision beats power",
  "subtitle": "Exa + AI-answer precision: win the exact buyer question, not the category",
- "generated": "2026-12-29T03:38Z",
+ "generated": "2026-12-29T03:54Z",
  "blocks": {
   "exa_answer": {
    "date": "2026-12-28",
@@ -97,9 +97,9 @@
    "what": "Worldwide shipping, duties paid",
    "launch_ts": 1798779600,
    "launch": "2027-01-01 00:00 ET",
-   "countries": 34,
-   "countries_list": "UK, Ireland, all EU except Croatia (19 + Croatia pending), Switzerland, Norway, Australia, New Zealand, Japan, Mexico, UAE",
-   "carriers": "cheaper of FedEx International Connect Plus (duties billed to Brand 9) or USPS Priority Mail International with USPS DDP (15 EU; UK only for goods GBP 135-900 per USPS IMM tz_018)",
+   "countries": 41,
+   "countries_list": "UK, Ireland, all 27 EU member states incl. Croatia, Switzerland, Norway, Australia, New Zealand, Japan, Mexico, UAE, Hong Kong, Brazil, Argentina, Chile, Colombia, Peru (41; Canada ships today separately)",
+   "carriers": "cheapest of GlobalPost Plus (duties and taxes billed to Brand 9; 30 countries incl. HR, HK; 5-8 business days), USPS Priority Mail International with USPS DDP, or FedEx International Connect Plus (duties billed to Brand 9); AT/PL await GlobalPost Plus - Duties & Taxes Included rates",
    "rule": "one delivery price with import duties, VAT/GST and fees included; nothing to pay on arrival",
    "samples": {
     "UK": {
@@ -156,7 +156,7 @@
      "status": "done"
     }
    ],
-   "updated": "2026-12-26T01:43:02+0000",
+   "updated": "2026-12-29T03:50:54+0000",
    "country_pages": {
     "count": 34,
     "base": "https://brand9signs.com/shop/worldwide/<slug>/",
@@ -274,6 +274,28 @@
      }
     ],
     "file": "_flywheel/equation/EQ_INTL_v08_1226.md"
+   },
+   "handling": "$5 per order under $100 goods, $15 at $100 and over",
+   "uk_vat": "UK VAT charged at sale for Great Britain goods up to GBP 135 (no border charges)",
+   "showcase": {
+    "hub_columns": [
+     "12x18 aluminum sign",
+     "24x36 replaced by 24x18 ACM (12-29)",
+     "12x12 decal",
+     "6x12 license plate",
+     "7 ft feather flag kit (12-29)"
+    ],
+    "uk_delivered": {
+     "alu_12x18": "$91.20",
+     "acm_24x18": "$119.86",
+     "flag_kit": "$194.40"
+    }
+   },
+   "mcp_display_path": "get_price/show_price_card with country price display items in a measured WS box (feather flag kit etc.) via the cart's own steps (12-29)",
+   "b9kpi_intl": {
+    "script": "_flywheel/equation/b9kpi_intl.py",
+    "output": "_flywheel/equation/KPI_INTL_<date>.json/.md",
+    "since": "2026-12-29"
    },
    "days_to_launch": 4,
    "open": false,
@@ -456,6 +478,199 @@
      "acm signs 2",
      2
     ]
+   ]
+  },
+  "b9kpi_intl": {
+   "label": "B9KPI international",
+   "file_date": "2026-12-28",
+   "window": [
+    "2026-11-30",
+    "2026-12-27"
+   ],
+   "countries": 41,
+   "intl_orders_paid": 0,
+   "intl_cart_starts": 0,
+   "totals": {
+    "engaged_28d": 160,
+    "engaged_per_day": 5.71,
+    "gsc_impressions_28d": 5714,
+    "gsc_clicks_28d": 28,
+    "kpi_expected_orders_per_day": 0.489
+   },
+   "C_note": "ASSUMED (US purchases per engaged session) until international orders exist (launch 2027-01-01)",
+   "top_countries": [
+    {
+     "cc": "BR",
+     "name": "Brazil",
+     "engaged_28d": 51,
+     "gsc_impressions_28d": 780,
+     "S": null,
+     "alu_12x18_delivered": 32200,
+     "flag_kit_delivered": 68200,
+     "carrier": "FedEx",
+     "kpi": 0.157,
+     "lever": "delivery cost: no GlobalPost duties-paid service; keep FedEx, push light items (flags, plates)"
+    },
+    {
+     "cc": "AR",
+     "name": "Argentina",
+     "engaged_28d": 15,
+     "gsc_impressions_28d": 293,
+     "S": null,
+     "alu_12x18_delivered": 20700,
+     "flag_kit_delivered": 42500,
+     "carrier": "FedEx",
+     "kpi": 0.046,
+     "lever": "delivery cost: no GlobalPost duties-paid service; keep FedEx, push light items (flags, plates)"
+    },
+    {
+     "cc": "GB",
+     "name": "United Kingdom",
+     "engaged_28d": 13,
+     "gsc_impressions_28d": 1635,
+     "S": 0.1,
+     "alu_12x18_delivered": 9120,
+     "flag_kit_delivered": 19440,
+     "carrier": "GlobalPost",
+     "kpi": 0.04,
+     "lever": "shelf share 10%: answer the missing buyer prompts on the country page"
+    },
+    {
+     "cc": "FR",
+     "name": "France",
+     "engaged_28d": 13,
+     "gsc_impressions_28d": 152,
+     "S": 0.4,
+     "alu_12x18_delivered": 10000,
+     "flag_kit_delivered": 20400,
+     "carrier": "GlobalPost",
+     "kpi": 0.04,
+     "lever": "GSC 152 impressions, 1 clicks: title/meta on the pages that hold them"
+    },
+    {
+     "cc": "DE",
+     "name": "Germany",
+     "engaged_28d": 11,
+     "gsc_impressions_28d": 182,
+     "S": 0.4,
+     "alu_12x18_delivered": 9900,
+     "flag_kit_delivered": 20400,
+     "carrier": "GlobalPost",
+     "kpi": 0.034,
+     "lever": ""
+    },
+    {
+     "cc": "CO",
+     "name": "Colombia",
+     "engaged_28d": 10,
+     "gsc_impressions_28d": 189,
+     "S": null,
+     "alu_12x18_delivered": 20400,
+     "flag_kit_delivered": 41800,
+     "carrier": "FedEx",
+     "kpi": 0.031,
+     "lever": "delivery cost: no GlobalPost duties-paid service; keep FedEx, push light items (flags, plates)"
+    },
+    {
+     "cc": "CL",
+     "name": "Chile",
+     "engaged_28d": 7,
+     "gsc_impressions_28d": 104,
+     "S": null,
+     "alu_12x18_delivered": 20400,
+     "flag_kit_delivered": 41800,
+     "carrier": "FedEx",
+     "kpi": 0.021,
+     "lever": "delivery cost: no GlobalPost duties-paid service; keep FedEx, push light items (flags, plates)"
+    },
+    {
+     "cc": "MX",
+     "name": "Mexico",
+     "engaged_28d": 6,
+     "gsc_impressions_28d": 259,
+     "S": 1.0,
+     "alu_12x18_delivered": 8100,
+     "flag_kit_delivered": 20100,
+     "carrier": "GlobalPost",
+     "kpi": 0.018,
+     "lever": ""
+    },
+    {
+     "cc": "ES",
+     "name": "Spain",
+     "engaged_28d": 5,
+     "gsc_impressions_28d": 98,
+     "S": 0.333,
+     "alu_12x18_delivered": 10400,
+     "flag_kit_delivered": 20600,
+     "carrier": "GlobalPost",
+     "kpi": 0.015,
+     "lever": "shelf share 33%: answer the missing buyer prompts on the country page"
+    },
+    {
+     "cc": "AE",
+     "name": "United Arab Emirates",
+     "engaged_28d": 4,
+     "gsc_impressions_28d": 213,
+     "S": 0.333,
+     "alu_12x18_delivered": 15500,
+     "flag_kit_delivered": 30400,
+     "carrier": "FedEx",
+     "kpi": 0.012,
+     "lever": "delivery cost: no GlobalPost duties-paid service; keep FedEx, push light items (flags, plates)"
+    }
+   ],
+   "top_cities": [
+    {
+     "city": "Puteaux",
+     "cc": "FR",
+     "engaged_28d": 7
+    },
+    {
+     "city": "Sao Paulo",
+     "cc": "BR",
+     "engaged_28d": 5
+    },
+    {
+     "city": "Bogota",
+     "cc": "CO",
+     "engaged_28d": 4
+    },
+    {
+     "city": "Frankfurt am Main",
+     "cc": "DE",
+     "engaged_28d": 4
+    },
+    {
+     "city": "Salvador",
+     "cc": "BR",
+     "engaged_28d": 4
+    },
+    {
+     "city": "London",
+     "cc": "GB",
+     "engaged_28d": 4
+    },
+    {
+     "city": "Buenos Aires",
+     "cc": "AR",
+     "engaged_28d": 3
+    },
+    {
+     "city": "Vilnius",
+     "cc": "LT",
+     "engaged_28d": 3
+    },
+    {
+     "city": "Santiago",
+     "cc": "CL",
+     "engaged_28d": 2
+    },
+    {
+     "city": "Slough",
+     "cc": "GB",
+     "engaged_28d": 2
+    }
    ]
   }
  }

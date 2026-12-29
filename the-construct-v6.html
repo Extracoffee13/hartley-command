@@ -931,6 +931,24 @@ function renderPV(){
        + '<div class="opgates" style="margin-top:6px">' + (ww.open_items || []).map(function(x){ return '<span class="opgate ' + (x.who === 'Bobby' ? 'blocked' : (x.who === 'decide' ? 'decide' : '')) + '" title="' + esc(x.why || '') + '">' + esc(x.name) + '<small>' + esc(x.who === 'agent' ? 'in progress' : x.who) + '</small></span>'; }).join('') + '</div>'
        + '<div class="m dimt" style="font-size:12px;margin-top:6px">Rule: ' + esc(ww.rule || '') + '. Carriers: ' + esc(ww.carriers || '') + '.</div></div>';
   }
+  /* B9KPI international (2026-12-29, equation v0.9): pivot.json blocks.b9kpi_intl — per-country and per-city KPI, aggregates only */
+  var ki = b.b9kpi_intl;
+  if(ki && !ki.error){
+    var kt = ki.totals || {};
+    var ks = [
+      ['Countries measured', nn(ki.countries), 'i'],
+      ['Engaged visits · 28 d', nn(kt.engaged_28d) + '<small> · ' + nn(kt.engaged_per_day) + '/day</small>', ''],
+      ['Google impressions · clicks', nn(kt.gsc_impressions_28d) + '<small> · ' + nn(kt.gsc_clicks_28d) + ' clicks</small>', ''],
+      ['International orders paid', nn(ki.intl_orders_paid), ''],
+      ['KPI orders/day (C assumed)', nn(kt.kpi_expected_orders_per_day), 'w']];
+    var usd = function(c){ return c == null ? '—' : '$' + (c / 100).toFixed(2); };
+    h += '<div class="sec"><div class="lbl"><span>B9KPI international · country and city</span><span class="mono dimt">' + esc(ki.file_date || '') + ' · ' + esc((ki.window || []).join('..')) + '</span></div>'
+       + '<div class="stats s5">' + ks.map(function(t){ return '<div class="stat ' + t[2] + '"><div class="v">' + t[1] + '</div><div class="k">' + t[0] + '</div></div>'; }).join('') + '</div>'
+       + '<div class="m" style="font-size:12px;margin-top:6px;overflow-x:auto"><table style="width:100%;border-collapse:collapse"><tr class="dimt"><td>Country</td><td>Engaged</td><td>Google imp.</td><td>Shelf</td><td>12×18 alu</td><td>Flag kit</td><td>Carrier</td><td>Top lever</td></tr>'
+       + (ki.top_countries || []).map(function(r){ return '<tr><td>' + esc(r.name) + '</td><td>' + nn(r.engaged_28d) + '</td><td>' + nn(r.gsc_impressions_28d) + '</td><td>' + (r.S == null ? '—' : Math.round(r.S * 100) + '%') + '</td><td>' + usd(r.alu_12x18_delivered) + '</td><td>' + usd(r.flag_kit_delivered) + '</td><td>' + esc(r.carrier || '') + '</td><td class="dimt">' + esc((r.lever || '').slice(0, 70)) + '</td></tr>'; }).join('')
+       + '</table></div>'
+       + '<div class="m dimt" style="font-size:12px;margin-top:6px">Top cities: ' + (ki.top_cities || []).map(function(c){ return esc(c.city) + ' (' + esc(c.cc) + ') ' + nn(c.engaged_28d); }).join(' · ') + '. ' + esc(ki.C_note || '') + '.</div></div>';
+  }
   /* Autoresearch self-improvement (2026-12-25, Karpathy pattern, Bobby: "go"): pivot.json blocks.autoresearch */
   var ar = b.autoresearch;
   if(ar && !ar.error){
