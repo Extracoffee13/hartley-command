@@ -307,7 +307,7 @@ footer{position:relative;z-index:1;padding:0 var(--s3) var(--s4);max-width:1680p
 .aitrend text{font:500 10px var(--f-mono);fill:var(--dim)}
 .aileg{display:flex;flex-wrap:wrap;gap:4px 12px;font:500 12px var(--f-mono);color:var(--muted)}
 .aileg span::before{content:"";display:inline-block;width:10px;height:2px;margin-right:6px;vertical-align:3px;background:currentColor}
-.aileg .chatgpt_api{color:var(--ice)} .aileg .chatgpt{color:#5E8FAF} .aileg .google_ai{color:#E6E36B} .aileg .grok_api{color:#B7A6FF} .aileg .grok{color:#7E73B8} .aileg .claude{color:var(--warn)} .aileg .perplexity{color:#6FE3A6} .aileg .exa{color:#FF7AC6} .aileg .exa_answer{color:#FFB347} .aileg .firecrawl{color:#FF8A5B} .aileg .tavily{color:#5BC0FF} #p-pv .opgate{white-space:normal;max-width:100%}
+.aileg .chatgpt_api{color:var(--ice)} .aileg .chatgpt{color:#5E8FAF} .aileg .google_ai{color:#E6E36B} .aileg .grok_api{color:#FFFFFF} .aileg .grok{color:#7E73B8} .aileg .claude{color:var(--warn)} .aileg .perplexity{color:#6FE3A6} .aileg .exa{color:#FF7AC6} .aileg .exa_answer{color:#FFB347} .aileg .firecrawl{color:#FF8A5B} .aileg .tavily{color:#5BC0FF} #p-pv .opgate{white-space:normal;max-width:100%}
 #b-ai .opgate{white-space:nowrap}
 .panel:not(.expanded) #b-ai .opgate.more{display:none}
 @media (max-width:900px){ .aigrid{grid-template-columns:minmax(0,1fr)} .stats.s7{grid-template-columns:repeat(4,minmax(0,1fr))} }
@@ -1018,7 +1018,7 @@ function renderAI(){
   var svg = '<svg class="aitrend" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Named share per day, last ' + T.length + ' days">';
   [0, .5, 1].forEach(function(g){ svg += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(g) + '" y2="' + Y(g) + '" stroke="rgba(120,220,255,.12)"/><text x="' + (L - 4) + '" y="' + (Y(g) + 3) + '" text-anchor="end">' + (g * 100) + '%</text>'; });
   if(T.length){ svg += '<text x="' + L + '" y="' + (H - 4) + '">' + esc(String(T[0].date).slice(5)) + '</text><text x="' + (W - R) + '" y="' + (H - 4) + '" text-anchor="end">' + esc(String(T[T.length - 1].date).slice(5)) + '</text>'; }
-  var COL = {chatgpt_api:'var(--ice)', chatgpt:'#5E8FAF', claude:'var(--warn)', google_ai:'#E6E36B', grok_api:'#B7A6FF', grok:'#7E73B8', perplexity:'#6FE3A6', exa:'#FF7AC6', exa_answer:'#FFB347', firecrawl:'#FF8A5B', tavily:'#5BC0FF'};
+  var COL = {chatgpt_api:'var(--ice)', chatgpt:'#5E8FAF', claude:'var(--warn)', google_ai:'#E6E36B', grok_api:'#FFFFFF', grok:'#7E73B8', perplexity:'#6FE3A6', exa:'#FF7AC6', exa_answer:'#FFB347', firecrawl:'#FF8A5B', tavily:'#5BC0FF'};
   KEYS.forEach(function(k){ var pts = []; T.forEach(function(t, i){ if(t[k]) pts.push([X(i), Y(t[k].share), t.date, t[k]]); });
     if(pts.length > 1) svg += '<polyline fill="none" stroke="' + COL[k] + '" stroke-width="1.5" points="' + pts.map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>';
     pts.forEach(function(p){ svg += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.5" fill="' + COL[k] + '"><title>' + esc(NAMES[k] + ' ' + p[2] + ': ' + pc(p[3].share) + ' of ' + p[3].n + ', top pick ' + p[3].top1) + '</title></circle>'; }); });
