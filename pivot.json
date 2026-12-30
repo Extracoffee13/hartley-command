@@ -1,7 +1,7 @@
 {
  "title": "Precision beats power",
  "subtitle": "Exa + AI-answer precision: win the exact buyer question, not the category",
- "generated": "2026-12-30T04:10Z",
+ "generated": "2026-12-30T04:25Z",
  "blocks": {
   "exa_answer": {
    "date": "2026-12-29",
@@ -61,9 +61,9 @@
    "line": "S_exa_answer (v1.2, leading indicator, w=0): named 6/15, cited first 1 (exa_answer_2026-12-28.jsonl)."
   },
   "pushpivot": {
-   "passes_total": 105,
-   "passes_7d": 50,
-   "passes_30d": 94,
+   "passes_total": 106,
+   "passes_7d": 51,
+   "passes_30d": 95,
    "live_7d": 36,
    "answers_7d": 115,
    "orders_in_passes_30d": 213,
@@ -84,7 +84,7 @@
    "checkouts_7d_answered": 52,
    "answered_coverage_7d": 1.0,
    "checkout_answered_coverage_7d": 1.0,
-   "k_answers_per_pass_30d": 4.36,
+   "k_answers_per_pass_30d": 4.32,
    "models": {
     "execute": 4,
     "route": 2,
@@ -303,13 +303,13 @@
   },
   "autoresearch": {
    "lane": "demand forecast (lane 1)",
-   "experiments": 12,
-   "keeps": 6,
+   "experiments": 18,
+   "keeps": 7,
    "baseline_wmape": 0.765896,
    "best_wmape": 0.630372,
-   "best_version": "010",
-   "best_idea": "Poisson median for every family: the score is absolute error, minimized by the median; v9 only zeroed families under ln ",
-   "last_run": "2026-12-29T04:14:51Z",
+   "best_version": "013",
+   "best_idea": "remove code that does not help: the Poisson median floor(lam + 1/3 - 0.02/lam) already forecasts 0 below ln 2, so the se",
+   "last_run": "2026-12-30T04:17:07Z",
    "forecast_total_7d": 64.0,
    "forecast_top": [
     [
