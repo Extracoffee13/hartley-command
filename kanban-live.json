@@ -1,22 +1,22 @@
 {
- "generated": "2026-12-30T15:52:04-05:00",
+ "generated": "2026-12-30T16:07:17-05:00",
  "window": "7d",
  "source": "dispatch.jsonl + sched_status.jsonl + Hermes sessions",
  "counts": {
   "waiting": 48,
   "running": 1,
-  "stuck": 98,
+  "stuck": 99,
   "review": 0,
-  "done": 8540,
-  "failed": 248,
-  "done_24h": 1650
+  "done": 8568,
+  "failed": 249,
+  "done_24h": 1653
  },
  "by_layer": {
   "mac-queue": {
-   "done": 3842,
+   "done": 3857,
    "open": 0,
    "stuck": 0,
-   "failed": 248
+   "failed": 249
   },
   "mac-schedule": {
    "done": 1777,
@@ -25,9 +25,9 @@
    "failed": 0
   },
   "hermes": {
-   "done": 2571,
+   "done": 2584,
    "open": 7,
-   "stuck": 73,
+   "stuck": 74,
    "failed": 0
   },
   "board": {
@@ -49,8 +49,15 @@
    "failed": 0
   }
  },
- "newest_activity": "2026-12-30T15:48:10-05:00",
+ "newest_activity": "2026-12-30T16:05:46-05:00",
  "recent": [
+  {
+   "label": "v6_1230_155412_7431",
+   "layer": "hermes",
+   "who": "orchestrator",
+   "status": "stuck",
+   "when": "2026-12-30T15:54:32-05:00"
+  },
   {
    "label": "v6_1230_145206_7331",
    "layer": "hermes",
@@ -101,78 +108,71 @@
    "when": "2026-12-30T01:36:38-05:00"
   },
   {
-   "label": "v6_1230_012037_4f51",
-   "layer": "hermes",
-   "who": "ops-worker",
-   "status": "stuck",
-   "when": "2026-12-30T01:22:46-05:00"
-  },
-  {
-   "label": "q_aps1230_1548_1230204756171",
+   "label": "q_mo1230_pull_12302105342835",
    "layer": "mac-queue",
    "who": "q.sh",
    "status": "done",
-   "when": "2026-12-30T15:48:10-05:00"
+   "when": "2026-12-30T16:05:46-05:00"
+  },
+  {
+   "label": "q_mo1230_rd4_12302105136070",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-30T16:05:24-05:00"
+  },
+  {
+   "label": "q_mo1230_rd3_12302104527627",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-30T16:05:03-05:00"
+  },
+  {
+   "label": "q_mo1230_rd2_123021043210795",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-30T16:04:42-05:00"
+  },
+  {
+   "label": "q_mo1230_rd1_123021041624045",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-30T16:04:22-05:00"
+  },
+  {
+   "label": "q_aps1230_1603_1230210350243",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-30T16:04:05-05:00"
+  },
+  {
+   "label": "q_lca1_vfy_123020574214949",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-30T15:57:59-05:00"
   },
   {
    "label": "ap-watch",
    "layer": "mac-schedule",
    "who": "orchestrator",
    "status": "done",
-   "when": "2026-12-30T15:47:36-05:00"
-  },
-  {
-   "label": "q_el1230_dry_12302046386970",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-30T15:46:56-05:00"
-  },
-  {
-   "label": "session",
-   "layer": "hermes",
-   "who": "orchestrator",
-   "status": "done",
-   "when": "2026-12-30T15:46:54-05:00"
-  },
-  {
-   "label": "v6_1230_154642_1d6a",
-   "layer": "hermes",
-   "who": "orchestrator",
-   "status": "done",
-   "when": "2026-12-30T15:46:54-05:00"
-  },
-  {
-   "label": "q_el1230_mid_12302046083938",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-30T15:46:12-05:00"
-  },
-  {
-   "label": "q_el1230_tpl_12302045565716",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-30T15:46:02-05:00"
-  },
-  {
-   "label": "q_el1230_fx2_123020453318162",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-30T15:45:44-05:00"
+   "when": "2026-12-30T15:57:45-05:00"
   }
  ],
  "exec_today": {
-  "hermes": 227,
-  "direct_fast_lane": 333,
+  "hermes": 234,
+  "direct_fast_lane": 341,
   "direct_verify": 0,
   "claude": 0,
   "refused": 0,
-  "launch_or_route": 336,
-  "hermes_sessions": 229,
-  "hermes_share_pct": 40.5
+  "launch_or_route": 345,
+  "hermes_sessions": 237,
+  "hermes_share_pct": 40.7
  },
  "cards_today": {
   "cards_updated": 0,
