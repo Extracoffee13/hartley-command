@@ -931,23 +931,22 @@ function renderPV(){
        + '<div class="opgates" style="margin-top:6px">' + (ww.open_items || []).map(function(x){ return '<span class="opgate ' + (x.who === 'Bobby' ? 'blocked' : (x.who === 'decide' ? 'decide' : '')) + '" title="' + esc(x.why || '') + '">' + esc(x.name) + '<small>' + esc(x.who === 'agent' ? 'in progress' : x.who) + '</small></span>'; }).join('') + '</div>'
        + '<div class="m dimt" style="font-size:12px;margin-top:6px">Rule: ' + esc(ww.rule || '') + '. Carriers: ' + esc(ww.carriers || '') + '.</div></div>';
   }
-  /* White space W (2026-12-30, equation v2.3): pivot.json blocks.white_space — product family x buyer segment x location x channel; demand x (1 - coverage) x margin weight */
+  /* White space W (2026-12-30, equation v2.4): pivot.json blocks.white_space - need states read from behavior: people in a situation, what they do, how often we serve them vs a reference group */
   var wsb = b.white_space;
   if(wsb && !wsb.error){
     var wi = wsb.inputs || {};
+    var pct = function(x){ return x == null ? '\u2014' : (Math.round(x * 1000) / 10) + '%'; };
     var wst = [
-      ['Cells scored', nn(wsb.cells_scored), 'i'],
-      ['W total', nn(wsb.W_total), ''],
-      ['Orders/day if top 25 covered', nn(wsb.expected_orders_day_top25), 'w'],
-      ['Buy / partner candidates', nn(wsb.buy_partner_count) + '<small> · names kept off the public page</small>', ''],
-      ['Unmeasured channels', nn((wsb.unmeasured || []).length), '']];
-    var pct = function(x){ return x == null ? '—' : Math.round(x * 100) + '%'; };
-    h += '<div class="sec"><div class="lbl"><span>White space (W) · where demand is and we are not</span><span class="mono dimt">' + esc(wsb.file_date || '') + ' · R ' + esc(String(wi.R)) + ' · C ' + esc(String(wi.C_ai)) + '/' + esc(String(wi.C_google)) + '</span></div>'
-       + '<div class="stats s5">' + wst.map(function(t){ return '<div class="stat ' + t[2] + '"><div class="v">' + t[1] + '</div><div class="k">' + t[0] + '</div></div>'; }).join('') + '</div>'
-       + '<div class="m" style="font-size:12px;margin-top:6px;overflow-x:auto"><table style="width:100%;border-collapse:collapse"><tr class="dimt"><td>Family</td><td>Segment</td><td>Location</td><td>Channel</td><td>Demand/day</td><td>Coverage</td><td>W</td><td>Lever</td></tr>'
-       + (wsb.top || []).map(function(r){ return '<tr><td>' + esc(r.family) + '</td><td>' + esc(r.segment) + '</td><td>' + esc(r.location) + '</td><td>' + esc(r.channel) + '</td><td>' + nn(r.demand) + '</td><td>' + pct(r.coverage) + '</td><td>' + nn(r.W) + '</td><td class="dimt">' + esc((r.lever || '').slice(0, 90)) + '</td></tr>'; }).join('')
+      ['Need states found', nn(wsb.need_states_n), 'i'],
+      ['W $/day unmet', '$' + nn(Math.round(wsb.W_total || 0)), ''],
+      ['Orders/day if served like the reference', nn(wsb.E_total_upper) + '<small> upper bound, groups overlap</small>', 'w'],
+      ['Buyers in window', nn(wi.paid_buyers_28d) + '<small> ' + esc(String(wi.window_days || 28)) + ' d</small>', '']];
+    h += '<div class="sec"><div class="lbl"><span>White space (W) \u00b7 unmet needs read from what people do</span><span class="mono dimt">' + esc(wsb.file_date || '') + ' \u00b7 ' + esc(wsb.version || '') + '</span></div>'
+       + '<div class="stats s8">' + wst.map(function(t){ return '<div class="stat ' + t[2] + '"><div class="v">' + t[1] + '</div><div class="k">' + t[0] + '</div></div>'; }).join('') + '</div>'
+       + '<div class="m" style="font-size:12px;margin-top:6px;overflow-x:auto"><table style="width:100%;border-collapse:collapse"><tr class="dimt"><td>People and situation</td><td>What they do (28 d)</td><td>Served</td><td>Reference</td><td>Orders/day</td><td>$/day</td><td>Lever</td></tr>'
+       + (wsb.top || []).map(function(r){ return '<tr><td>' + esc(r.people) + '</td><td class="dimt">' + esc(r.behavior) + '</td><td>' + pct(r.served) + '</td><td>' + pct(r.ref) + '<small> ' + esc(r.ref_group) + (r.assumed ? ' (assumed)' : '') + '</small></td><td>' + nn(r.E) + '</td><td>' + nn(Math.round(r.W)) + '</td><td class="dimt">' + esc(r.lever_type) + ': ' + esc((r.lever || '').slice(0, 110)) + '</td></tr>'; }).join('')
        + '</table></div>'
-       + '<div class="m dimt" style="font-size:12px;margin-top:6px">By channel: ' + (wsb.by_channel || []).map(function(c){ return esc(c.channel) + ' W ' + nn(c.W); }).join(' · ') + '. Not measured yet: ' + esc((wsb.unmeasured || []).join('; ')) + '.</div></div>';
+       + '<div class="m dimt" style="font-size:12px;margin-top:6px">Aggregate counts only. W = people per day x (reference rate - our rate) x value per order.</div></div>';
   }
   /* B9KPI international (2026-12-29, equation v0.9): pivot.json blocks.b9kpi_intl — per-country and per-city KPI, aggregates only */
   var ki = b.b9kpi_intl;
