@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T16:52:48-05:00",
+ "generated": "2026-12-30T17:07:58-05:00",
  "window": "7d",
  "source": "dispatch.jsonl + sched_status.jsonl + Hermes sessions",
  "counts": {
@@ -7,25 +7,25 @@
   "running": 1,
   "stuck": 98,
   "review": 0,
-  "done": 8564,
+  "done": 8534,
   "failed": 250,
-  "done_24h": 1639
+  "done_24h": 1611
  },
  "by_layer": {
+  "mac-queue": {
+   "done": 3850,
+   "open": 0,
+   "stuck": 0,
+   "failed": 250
+  },
   "mac-schedule": {
    "done": 1777,
    "open": 0,
    "stuck": 0,
    "failed": 0
   },
-  "mac-queue": {
-   "done": 3862,
-   "open": 0,
-   "stuck": 0,
-   "failed": 250
-  },
   "hermes": {
-   "done": 2575,
+   "done": 2557,
    "open": 7,
    "stuck": 73,
    "failed": 0
@@ -49,7 +49,7 @@
    "failed": 0
   }
  },
- "newest_activity": "2026-12-30T16:48:28-05:00",
+ "newest_activity": "2026-12-30T17:03:24-05:00",
  "recent": [
   {
    "label": "v6_1230_155412_7431",
@@ -108,6 +108,27 @@
    "when": "2026-12-30T01:36:38-05:00"
   },
   {
+   "label": "q_aps1230_1702_1230220308342",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-30T17:03:24-05:00"
+  },
+  {
+   "label": "ap-watch",
+   "layer": "mac-schedule",
+   "who": "orchestrator",
+   "status": "done",
+   "when": "2026-12-30T16:58:37-05:00"
+  },
+  {
+   "label": "card-sync",
+   "layer": "mac-schedule",
+   "who": "research-analyst",
+   "status": "done",
+   "when": "2026-12-30T16:56:20-05:00"
+  },
+  {
    "label": "ap-watch",
    "layer": "mac-schedule",
    "who": "orchestrator",
@@ -141,27 +162,6 @@
    "who": "ops-worker",
    "status": "done",
    "when": "2026-12-30T16:44:46-05:00"
-  },
-  {
-   "label": "q_mm1230_gk_12302143565726",
-   "layer": "mac-queue",
-   "who": "q.sh",
-   "status": "done",
-   "when": "2026-12-30T16:44:06-05:00"
-  },
-  {
-   "label": "card-sync",
-   "layer": "mac-schedule",
-   "who": "research-analyst",
-   "status": "done",
-   "when": "2026-12-30T16:41:15-05:00"
-  },
-  {
-   "label": "ap-watch",
-   "layer": "mac-schedule",
-   "who": "orchestrator",
-   "status": "done",
-   "when": "2026-12-30T16:38:19-05:00"
   }
  ],
  "exec_today": {
@@ -170,7 +170,7 @@
   "direct_verify": 0,
   "claude": 0,
   "refused": 0,
-  "launch_or_route": 356,
+  "launch_or_route": 357,
   "hermes_sessions": 243,
   "hermes_share_pct": 40.5
  },
