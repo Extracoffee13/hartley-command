@@ -1,7 +1,7 @@
 {
  "title": "Precision beats power",
  "subtitle": "Exa + AI-answer precision: win the exact buyer question, not the category",
- "generated": "2026-12-30T07:12Z",
+ "generated": "2026-12-30T07:27Z",
  "blocks": {
   "exa_answer": {
    "date": "2026-12-29",
@@ -61,9 +61,9 @@
    "line": "S_exa_answer (v1.2, leading indicator, w=0): named 6/15, cited first 1 (exa_answer_2026-12-28.jsonl)."
   },
   "pushpivot": {
-   "passes_total": 106,
-   "passes_7d": 48,
-   "passes_30d": 91,
+   "passes_total": 107,
+   "passes_7d": 49,
+   "passes_30d": 92,
    "live_7d": 33,
    "answers_7d": 110,
    "orders_in_passes_30d": 208,
@@ -84,7 +84,7 @@
    "checkouts_7d_answered": 52,
    "answered_coverage_7d": 1.0,
    "checkout_answered_coverage_7d": 1.0,
-   "k_answers_per_pass_30d": 4.25,
+   "k_answers_per_pass_30d": 4.21,
    "models": {
     "execute": 4,
     "route": 2,
@@ -671,6 +671,193 @@
      "cc": "GB",
      "engaged_28d": 2
     }
+   ]
+  },
+  "white_space": {
+   "label": "White space (W)",
+   "file_date": "2026-12-30",
+   "cells_scored": 438,
+   "W_total": 10.632,
+   "expected_orders_day_top25": 0.23,
+   "inputs": {
+    "R": 0.05,
+    "C_ai": 0.008,
+    "C_google": 0.0545,
+    "CTR_top": 0.0067,
+    "gsc_rows_28d": 3914,
+    "shelf_answers_14d": 2053
+   },
+   "top": [
+    {
+     "family": "window-graphics",
+     "segment": "any buyer",
+     "location": "US, no place named",
+     "channel": "Marketplaces (Etsy/Amazon/Walmart)",
+     "demand": 0.47,
+     "coverage": 0.0,
+     "W": 0.6115,
+     "E": 0.0038,
+     "lever": "Marketplace presence for window-graphics (Etsy/Amazon listing or partner with a seller already there)"
+    },
+    {
+     "family": "stickers",
+     "segment": "unspecified buyer",
+     "location": "US, no place named",
+     "channel": "Google",
+     "demand": 0.351,
+     "coverage": 0.0,
+     "W": 0.5937,
+     "E": 0.0192,
+     "lever": "Google: answer + size/use-case block on /shop/stickers/ for \"volleyball stickers\" (avg pos 21.2)"
+    },
+    {
+     "family": "aluminum-signs",
+     "segment": "any buyer",
+     "location": "US, no place named",
+     "channel": "Marketplaces (Etsy/Amazon/Walmart)",
+     "demand": 0.378,
+     "coverage": 0.0,
+     "W": 0.4765,
+     "E": 0.003,
+     "lever": "Marketplace presence for aluminum-signs (Etsy/Amazon listing or partner with a seller already there)"
+    },
+    {
+     "family": "acm-signs",
+     "segment": "any buyer",
+     "location": "US, no place named",
+     "channel": "Marketplaces (Etsy/Amazon/Walmart)",
+     "demand": 0.42,
+     "coverage": 0.0,
+     "W": 0.4408,
+     "E": 0.0034,
+     "lever": "Marketplace presence for acm-signs (Etsy/Amazon listing or partner with a seller already there)"
+    },
+    {
+     "family": "all products",
+     "segment": "any buyer",
+     "location": "intl: United Kingdom",
+     "channel": "Google (country)",
+     "demand": 0.396,
+     "coverage": 0.1,
+     "W": 0.356,
+     "E": 0.0306,
+     "lever": "shelf share 10%: answer the missing buyer prompts on the country page"
+    },
+    {
+     "family": "sign-maker",
+     "segment": "unspecified buyer",
+     "location": "US, no place named",
+     "channel": "Google",
+     "demand": 0.304,
+     "coverage": 0.0,
+     "W": 0.3044,
+     "E": 0.0166,
+     "lever": "Google: answer + size/use-case block on /shop/sign-maker/ for \"custom signs\" (avg pos 42.3)"
+    },
+    {
+     "family": "acrylic-signs",
+     "segment": "unspecified buyer",
+     "location": "US, no place named",
+     "channel": "Google",
+     "demand": 0.212,
+     "coverage": 0.0,
+     "W": 0.3016,
+     "E": 0.0116,
+     "lever": "Google: answer + size/use-case block on /shop/acrylic-signs/ for \"acrylic signs\" (avg pos 66.8)"
+    },
+    {
+     "family": "pole-banners",
+     "segment": "unspecified buyer",
+     "location": "US, no place named",
+     "channel": "Google",
+     "demand": 0.295,
+     "coverage": 0.0,
+     "W": 0.2946,
+     "E": 0.0161,
+     "lever": "Google: answer + size/use-case block on /shop/pole-banners/ for \"pole banners\" (avg pos 45.4)"
+    },
+    {
+     "family": "nameplates",
+     "segment": "unspecified buyer",
+     "location": "US, no place named",
+     "channel": "Google",
+     "demand": 0.25,
+     "coverage": 0.0,
+     "W": 0.2502,
+     "E": 0.0136,
+     "lever": "Google: answer + size/use-case block on /shop/nameplates/ for \"metal nameplates\" (avg pos 32.2)"
+    },
+    {
+     "family": "foam-board-signs",
+     "segment": "unspecified buyer",
+     "location": "US, no place named",
+     "channel": "Google",
+     "demand": 0.25,
+     "coverage": 0.0,
+     "W": 0.2499,
+     "E": 0.0136,
+     "lever": "Google: answer + size/use-case block on /shop/foam-board-signs/ for \"custom foam board signs\" (avg pos 35.8)"
+    },
+    {
+     "family": "ada-signs",
+     "segment": "unspecified buyer",
+     "location": "US, no place named",
+     "channel": "Google",
+     "demand": 0.323,
+     "coverage": 0.25,
+     "W": 0.2498,
+     "E": 0.0132,
+     "lever": "Google: answer + size/use-case block on /shop/ada-signs/ for \"ada signs\" (avg pos 47.7)"
+    },
+    {
+     "family": "wall-decals",
+     "segment": "unspecified buyer",
+     "location": "US, no place named",
+     "channel": "Google",
+     "demand": 0.154,
+     "coverage": 0.0,
+     "W": 0.2406,
+     "E": 0.0084,
+     "lever": "Google: answer + size/use-case block on /shop/wall-decals/ for \"wall graphics\" (avg pos 70.6)"
+    }
+   ],
+   "by_channel": [
+    {
+     "channel": "Google",
+     "W": 5.766,
+     "expected_orders_day": 0.274,
+     "cells": 267
+    },
+    {
+     "channel": "Marketplaces (Etsy/Amazon/Walmart)",
+     "W": 2.783,
+     "expected_orders_day": 0.019,
+     "cells": 18
+    },
+    {
+     "channel": "Google (country)",
+     "W": 1.052,
+     "expected_orders_day": 0.091,
+     "cells": 41
+    },
+    {
+     "channel": "ChatGPT",
+     "W": 0.702,
+     "expected_orders_day": 0.004,
+     "cells": 67
+    },
+    {
+     "channel": "Claude",
+     "W": 0.329,
+     "expected_orders_day": 0.002,
+     "cells": 45
+    }
+   ],
+   "buy_partner_count": 12,
+   "unmeasured": [
+    "Voice assistants (Siri, Alexa, Google Assistant)",
+    "Bing per family",
+    "Gemini, Grok, Google AI Mode visits"
    ]
   }
  }

@@ -931,6 +931,24 @@ function renderPV(){
        + '<div class="opgates" style="margin-top:6px">' + (ww.open_items || []).map(function(x){ return '<span class="opgate ' + (x.who === 'Bobby' ? 'blocked' : (x.who === 'decide' ? 'decide' : '')) + '" title="' + esc(x.why || '') + '">' + esc(x.name) + '<small>' + esc(x.who === 'agent' ? 'in progress' : x.who) + '</small></span>'; }).join('') + '</div>'
        + '<div class="m dimt" style="font-size:12px;margin-top:6px">Rule: ' + esc(ww.rule || '') + '. Carriers: ' + esc(ww.carriers || '') + '.</div></div>';
   }
+  /* White space W (2026-12-30, equation v2.3): pivot.json blocks.white_space — product family x buyer segment x location x channel; demand x (1 - coverage) x margin weight */
+  var wsb = b.white_space;
+  if(wsb && !wsb.error){
+    var wi = wsb.inputs || {};
+    var wst = [
+      ['Cells scored', nn(wsb.cells_scored), 'i'],
+      ['W total', nn(wsb.W_total), ''],
+      ['Orders/day if top 25 covered', nn(wsb.expected_orders_day_top25), 'w'],
+      ['Buy / partner candidates', nn(wsb.buy_partner_count) + '<small> · names kept off the public page</small>', ''],
+      ['Unmeasured channels', nn((wsb.unmeasured || []).length), '']];
+    var pct = function(x){ return x == null ? '—' : Math.round(x * 100) + '%'; };
+    h += '<div class="sec"><div class="lbl"><span>White space (W) · where demand is and we are not</span><span class="mono dimt">' + esc(wsb.file_date || '') + ' · R ' + esc(String(wi.R)) + ' · C ' + esc(String(wi.C_ai)) + '/' + esc(String(wi.C_google)) + '</span></div>'
+       + '<div class="stats s5">' + wst.map(function(t){ return '<div class="stat ' + t[2] + '"><div class="v">' + t[1] + '</div><div class="k">' + t[0] + '</div></div>'; }).join('') + '</div>'
+       + '<div class="m" style="font-size:12px;margin-top:6px;overflow-x:auto"><table style="width:100%;border-collapse:collapse"><tr class="dimt"><td>Family</td><td>Segment</td><td>Location</td><td>Channel</td><td>Demand/day</td><td>Coverage</td><td>W</td><td>Lever</td></tr>'
+       + (wsb.top || []).map(function(r){ return '<tr><td>' + esc(r.family) + '</td><td>' + esc(r.segment) + '</td><td>' + esc(r.location) + '</td><td>' + esc(r.channel) + '</td><td>' + nn(r.demand) + '</td><td>' + pct(r.coverage) + '</td><td>' + nn(r.W) + '</td><td class="dimt">' + esc((r.lever || '').slice(0, 90)) + '</td></tr>'; }).join('')
+       + '</table></div>'
+       + '<div class="m dimt" style="font-size:12px;margin-top:6px">By channel: ' + (wsb.by_channel || []).map(function(c){ return esc(c.channel) + ' W ' + nn(c.W); }).join(' · ') + '. Not measured yet: ' + esc((wsb.unmeasured || []).join('; ')) + '.</div></div>';
+  }
   /* B9KPI international (2026-12-29, equation v0.9): pivot.json blocks.b9kpi_intl — per-country and per-city KPI, aggregates only */
   var ki = b.b9kpi_intl;
   if(ki && !ki.error){
