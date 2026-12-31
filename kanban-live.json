@@ -1,31 +1,31 @@
 {
- "generated": "2026-12-31T08:19:07-05:00",
+ "generated": "2026-12-31T08:34:18-05:00",
  "window": "7d",
  "source": "dispatch.jsonl + sched_status.jsonl + Hermes sessions",
  "counts": {
   "waiting": 48,
-  "running": 3,
+  "running": 1,
   "stuck": 115,
   "review": 0,
-  "done": 8792,
+  "done": 8795,
   "failed": 268,
-  "done_24h": 1446
+  "done_24h": 1455
  },
  "by_layer": {
-  "hermes": {
-   "done": 2543,
-   "open": 10,
-   "stuck": 90,
-   "failed": 0
-  },
   "mac-queue": {
    "done": 4119,
    "open": 0,
    "stuck": 0,
    "failed": 268
   },
+  "hermes": {
+   "done": 2545,
+   "open": 8,
+   "stuck": 90,
+   "failed": 0
+  },
   "mac-schedule": {
-   "done": 1775,
+   "done": 1776,
    "open": 0,
    "stuck": 0,
    "failed": 0
@@ -49,22 +49,8 @@
    "failed": 0
   }
  },
- "newest_activity": "2026-12-31T08:18:30-05:00",
+ "newest_activity": "2026-12-31T08:34:11-05:00",
  "recent": [
-  {
-   "label": "session",
-   "layer": "hermes",
-   "who": "ops-worker",
-   "status": "running",
-   "when": "2026-12-31T08:18:30-05:00"
-  },
-  {
-   "label": "v6_1231_081829_3d60",
-   "layer": "hermes",
-   "who": "ops-worker",
-   "status": "running",
-   "when": "2026-12-31T08:18:29-05:00"
-  },
   {
    "label": "v6_1231_064449_6d44",
    "layer": "hermes",
@@ -108,71 +94,85 @@
    "when": "2026-12-31T06:10:49-05:00"
   },
   {
-   "label": "q_atl1231_aikchk_12311318043",
+   "label": "v6_1231_060537_afeb",
+   "layer": "hermes",
+   "who": "ops-worker",
+   "status": "stuck",
+   "when": "2026-12-31T06:05:45-05:00"
+  },
+  {
+   "label": "v6_1231_055923_d5ad",
+   "layer": "hermes",
+   "who": "ops-worker",
+   "status": "stuck",
+   "when": "2026-12-31T06:04:26-05:00"
+  },
+  {
+   "label": "q_sw1231a_rd2_12311333541535",
    "layer": "mac-queue",
    "who": "q.sh",
    "status": "done",
-   "when": "2026-12-31T08:18:09-05:00"
+   "when": "2026-12-31T08:34:11-05:00"
   },
   {
-   "label": "card-sync",
-   "layer": "mac-schedule",
-   "who": "research-analyst",
-   "status": "done",
-   "when": "2026-12-31T08:15:39-05:00"
-  },
-  {
-   "label": "q_atl1231_launch_m_123113135",
+   "label": "q_mis1231_e_1798724042_12311",
    "layer": "mac-queue",
    "who": "q.sh",
    "status": "done",
-   "when": "2026-12-31T08:14:12-05:00"
+   "when": "2026-12-31T08:34:04-05:00"
+  },
+  {
+   "label": "q_mis1231_d_1798724000_12311",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-31T08:33:53-05:00"
+  },
+  {
+   "label": "q_hk1231s_send2_123113331427",
+   "layer": "mac-queue",
+   "who": "q.sh",
+   "status": "done",
+   "when": "2026-12-31T08:33:46-05:00"
   },
   {
    "label": "session",
    "layer": "hermes",
-   "who": "ops-worker",
+   "who": "orchestrator",
    "status": "done",
-   "when": "2026-12-31T08:14:06-05:00"
+   "when": "2026-12-31T08:33:28-05:00"
   },
   {
-   "label": "v6_1231_081401_1c19",
+   "label": "v6_1231_083320_cda9",
    "layer": "hermes",
-   "who": "ops-worker",
+   "who": "orchestrator",
    "status": "done",
-   "when": "2026-12-31T08:14:06-05:00"
+   "when": "2026-12-31T08:33:28-05:00"
   },
   {
    "label": "ap-watch",
    "layer": "mac-schedule",
    "who": "orchestrator",
    "status": "done",
-   "when": "2026-12-31T08:13:08-05:00"
+   "when": "2026-12-31T08:33:26-05:00"
   },
   {
-   "label": "q_atl1231_launch_l_123113125",
+   "label": "q_mis1231_c_1798723971_12311",
    "layer": "mac-queue",
    "who": "q.sh",
    "status": "done",
-   "when": "2026-12-31T08:13:06-05:00"
-  },
-  {
-   "label": "session",
-   "layer": "hermes",
-   "who": "ops-worker",
-   "status": "done",
-   "when": "2026-12-31T08:13:01-05:00"
+   "when": "2026-12-31T08:33:06-05:00"
   }
  ],
  "exec_today": {
-  "hermes": 44,
-  "direct_fast_lane": 79,
+  "hermes": 48,
+  "direct_fast_lane": 86,
   "direct_verify": 3,
   "claude": 0,
   "refused": 0,
-  "launch_or_route": 62,
-  "hermes_sessions": 46,
-  "hermes_share_pct": 34.9
+  "launch_or_route": 69,
+  "hermes_sessions": 48,
+  "hermes_share_pct": 35.0
  },
  "cards_today": {
   "cards_updated": 0,
