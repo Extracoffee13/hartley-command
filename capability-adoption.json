@@ -1,48 +1,104 @@
 {
-  "generated": "2026-08-02",
-  "note": "From the 2026-08-02 ecosystem audit \u2014 candidate additions triaged on net gain (cost / results / PRAGMA-client).",
-  "items": [
-    {
-      "tool": "MCP (Model Context Protocol)",
-      "layer": "connectivity",
-      "verdict": "ADOPT",
-      "status": "in use \u2014 double down",
-      "note": "free universal tool spine; already running"
-    },
-    {
-      "tool": "LiteLLM / Portkey (pick one)",
-      "layer": "gateway",
-      "verdict": "PILOT",
-      "status": "queued",
-      "note": "self-host OSS gateway over OpenRouter+Ollama \u2192 cost attribution, fallbacks; resellable to PRAGMA clients"
-    },
-    {
-      "tool": "LangGraph (OSS core)",
-      "layer": "orchestration",
-      "verdict": "PILOT",
-      "status": "queued",
-      "note": "durable/branching workflows Hermes' linear kanban lacks"
-    },
-    {
-      "tool": "Alter",
-      "layer": "security",
-      "verdict": "PILOT",
-      "status": "watch/build",
-      "note": "agent credential authz \u2014 real gap when Hermes acts on client GBP/social/WP; likely build-vs-buy"
-    },
-    {
-      "tool": "Granola",
-      "layer": "interface",
-      "verdict": "PILOT",
-      "status": "queued",
-      "note": "sales/discovery call capture; fold into PRAGMA assistant later"
-    },
-    {
-      "tool": "EXA",
-      "layer": "search",
-      "verdict": "WATCH",
-      "status": "lower priority",
-      "note": "key-free search (Reddit RSS+GSC+browser) already replaced paid search 2026-07-08"
-    }
-  ]
+ "generated": "2026-12-30T21:42:41-05:00",
+ "note": "From the 2026-08-02 ecosystem audit \u2014 candidate additions triaged on net gain (cost / results / PRAGMA-client).",
+ "items": [
+  {
+   "tool": "MCP (Model Context Protocol)",
+   "layer": "connectivity",
+   "verdict": "ADOPT",
+   "status": "in use \u2014 double down",
+   "note": "free universal tool spine; already running"
+  },
+  {
+   "tool": "LiteLLM / Portkey (pick one)",
+   "layer": "gateway",
+   "verdict": "PILOT",
+   "status": "queued",
+   "note": "self-host OSS gateway over OpenRouter+Ollama \u2192 cost attribution, fallbacks; resellable to PRAGMA clients"
+  },
+  {
+   "tool": "LangGraph (OSS core)",
+   "layer": "orchestration",
+   "verdict": "PILOT",
+   "status": "queued",
+   "note": "durable/branching workflows Hermes' linear kanban lacks"
+  },
+  {
+   "tool": "Alter",
+   "layer": "security",
+   "verdict": "PILOT",
+   "status": "watch/build",
+   "note": "agent credential authz \u2014 real gap when Hermes acts on client GBP/social/WP; likely build-vs-buy"
+  },
+  {
+   "tool": "Granola",
+   "layer": "interface",
+   "verdict": "PILOT",
+   "status": "queued",
+   "note": "sales/discovery call capture; fold into PRAGMA assistant later"
+  },
+  {
+   "tool": "EXA",
+   "layer": "search",
+   "verdict": "WATCH",
+   "status": "lower priority",
+   "note": "key-free search (Reddit RSS+GSC+browser) already replaced paid search 2026-07-08"
+  },
+  {
+   "tool": "Ruflo (ruvnet/ruflo, ex claude-flow)",
+   "layer": "plugins-frameworks",
+   "verdict": "SKIP",
+   "status": "reviewed 2026-12-30",
+   "note": "agent-swarm harness; duplicates Gatekeeper + Hermes + Claude subagents; needs Node 20, writes hooks and broad Bash permissions; Mac has no node"
+  },
+  {
+   "tool": "Claude SEO (AgriciDaniel/claude-seo)",
+   "layer": "plugins-frameworks",
+   "verdict": "ADD (markdown)",
+   "status": "5 skills vendored 2026-12-30",
+   "note": "claude-seo-geo/-schema/-sxo/-local/-programmatic in Hermes; plugin hooks and scripts not installed"
+  },
+  {
+   "tool": "Claude SEO and GEO Site Audit (directory plugin)",
+   "layer": "plugins-frameworks",
+   "verdict": "OPTIONAL",
+   "status": "install card shown",
+   "note": "one /site-audit command; overlaps searchfit-seo seo-audit"
+  },
+  {
+   "tool": "Superpowers (obra/superpowers)",
+   "layer": "plugins-frameworks",
+   "verdict": "ALREADY COVERED",
+   "status": "5 skills vendored 2026-10-29",
+   "note": "verification-before-completion, systematic-debugging, dispatching-parallel-agents, writing-skills, brainstorming; directory plugin optional"
+  },
+  {
+   "tool": "Agent Skills (anthropics/skills)",
+   "layer": "plugins-frameworks",
+   "verdict": "ALREADY COVERED",
+   "status": "docx, pdf, pptx, xlsx, skill-creator, doc-coauthoring installed",
+   "note": "frontend-design / webapp-testing overlap Vector gate + Playwright"
+  },
+  {
+   "tool": "Autoresearch (karpathy/autoresearch)",
+   "layer": "plugins-frameworks",
+   "verdict": "ALREADY COVERED",
+   "status": "pattern in b9-autoresearch-flywheel",
+   "note": "repo itself trains an LLM on an NVIDIA GPU; not applicable"
+  },
+  {
+   "tool": "crewAI (crewAIInc/crewAI)",
+   "layer": "plugins-frameworks",
+   "verdict": "SKIP",
+   "status": "reviewed 2026-12-30",
+   "note": "Python multi-agent framework; duplicates Hermes; anonymous telemetry on by default"
+  },
+  {
+   "tool": "Claude Cookbooks (anthropics/claude-cookbooks)",
+   "layer": "plugins-frameworks",
+   "verdict": "REFERENCE",
+   "status": "read, nothing installed",
+   "note": "evals, tool_evaluation, observability notebooks for shelf and skill evals"
+  }
+ ]
 }
